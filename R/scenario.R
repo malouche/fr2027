@@ -136,7 +136,7 @@ plot.fr_scenario <- function(x, n = 6, ...) {
   f <- file.path(fr_data_dir(), "simulation_sample.csv")
   if (!file.exists(f)) {
     stop("No simulation sample in the cache, so scenarios are unavailable. ",
-         "The data source must provide simulation_sample.csv (see inst/pipeline).", call. = FALSE)
+         "The data source must provide simulation_sample.csv and sample_meta.json.", call. = FALSE)
   }
   d <- utils::read.csv(f, stringsAsFactors = FALSE)
   sims <- sort(unique(d$sim)); cands <- unique(d$candidate_id)

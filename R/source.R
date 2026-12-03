@@ -42,6 +42,24 @@ fr_source <- function(source = NULL) {
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
+#' Synthetic demo data shipped with the package
+#'
+#' The path of a folder of synthetic tables with the same layout as the real
+#' export: fictional candidates (`cand_a` to `cand_k`), pollsters and events.
+#' Use it to try the package, run the examples and build the vignette without
+#' the real data. Nothing in it is a real poll or forecast.
+#'
+#' @return A path (character), to pass to [fr_update()].
+#' @examples
+#' old <- options(fr2027.cache = tempfile("fr2027_demo_"))
+#' fr_update(fr_demo())
+#' fr_info()
+#' options(old)
+#' @export
+fr_demo <- function() {
+  system.file("extdata", "demo", package = "fr2027", mustWork = TRUE)
+}
+
 #' Download (or copy) the latest published tables into the local cache
 #'
 #' This is the one command that brings everything up to date. It stages every
@@ -57,10 +75,10 @@ fr_source <- function(source = NULL) {
 #' @param quiet Suppress the progress message.
 #' @return Invisibly, the paths of the files now in the cache.
 #' @examples
-#' \dontrun{
-#' fr_update("~/Documents/GitHub/FR2027_ElectoralClimate/dashboard/data")
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
+#' fr_update(fr_demo())    # the synthetic demo data; use the real source instead
 #' fr_info()
-#' }
+#' options(old)
 #' @export
 fr_update <- function(source = NULL, quiet = FALSE) {
   source <- fr_source(source)

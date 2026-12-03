@@ -10,7 +10,7 @@ test_that("fr_update leaves the cache untouched when a required file is missing"
   local_fr_cache()
   before <- fr_info()$retrieved_at
   bad <- withr::local_tempdir()
-  file.copy(list.files(testthat::test_path("fixtures"), full.names = TRUE), bad)
+  file.copy(list.files(fr_demo(), full.names = TRUE), bad)
   unlink(file.path(bad, "candidates.csv"))
   expect_error(fr_update(bad, quiet = TRUE), "unchanged")
   expect_identical(fr_info()$retrieved_at, before)

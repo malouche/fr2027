@@ -1,0 +1,37 @@
+url: https://malouche.github.io/fr2027/
+
+template:
+  bootstrap: 5
+
+home:
+  title: "fr2027: polls, forecasts and scenarios for the 2027 French presidential election"
+
+navbar:
+  structure:
+    left: [intro, reference, news]
+    right: [search, github]
+
+reference:
+  - title: Get the data
+    desc: Bring the local copy up to date and see what is in it.
+    contents:
+      - fr_update
+      - fr_info
+      - fr_data_dir
+      - fr_demo
+  - title: Query the data
+    contents:
+      - fr_candidates
+      - fr_polls
+      - fr_poll_average
+      - fr_forecast
+      - fr_forecast_history
+      - fr_runoff
+      - fr_events
+      - fr_sources
+  - title: Scenarios
+    contents:
+      - fr_scenario
+  - title: Package
+    contents:
+      - fr2027-package

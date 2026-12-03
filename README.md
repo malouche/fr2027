@@ -4,8 +4,27 @@ Polls, forecasts and scenarios for the 2027 French presidential election
 (first round 18 April 2027, run-off 2 May 2027), from the
 [FR2027 Electoral Climate](https://github.com/malouche/FR2027_ElectoralClimate) project.
 
-> **Status: local scaffold (0.0.0.9000), not published.** The data source is not public
-> yet; see "Data source" below.
+> **Status: development version (0.0.0.9000).** The real data are not public yet
+> (see "Data source" below). Until they are, you can try everything on the synthetic
+> demo data that ships with the package. Documentation: <https://malouche.github.io/fr2027/>.
+
+## Installation
+
+```r
+# install.packages("remotes")
+remotes::install_github("malouche/fr2027")
+```
+
+## Try it on the demo data
+
+```r
+library(fr2027)
+fr_update(fr_demo())     # synthetic tables: fictional candidates cand_a ... cand_k
+fr_scenario(drop = "cand_c")
+```
+
+The [Get started](https://malouche.github.io/fr2027/articles/fr2027.html) article walks
+through every function on these data.
 
 `fr2027` is a client. It does not collect data or fit models. It downloads the tables
 the project publishes into a local cache and gives you functions to query them and to

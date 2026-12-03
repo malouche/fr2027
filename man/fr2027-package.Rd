@@ -8,6 +8,15 @@
 \description{
 A client for the FR2027 Electoral Climate project. It downloads the published tables (national voting-intention polls, the state-space poll average, daily first-round and run-off forecasts, candidate metadata and the event calendar) into a local cache, and lets you query them. A scenario engine conditions a joint sample of simulated first-round results on hypotheses (a candidate withdraws, a finalist pairing, a shift in support) and returns the implied probabilities of qualifying and winning.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://malouche.github.io/fr2027/}
+  \item \url{https://github.com/malouche/fr2027}
+  \item Report bugs at \url{https://github.com/malouche/fr2027/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Dhafer Malouche \email{dhafer.malouche@qu.edu.qa} (\href{https://orcid.org/0000-0002-0494-7141}{ORCID})
 

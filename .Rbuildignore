@@ -4,5 +4,7 @@
 ^README\.Rmd$
 ^\.github$
 ^cran-comments\.md$
-^tests/testthat/fixtures/README\.md$
 ^data-raw$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

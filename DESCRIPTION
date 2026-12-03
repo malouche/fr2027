@@ -12,10 +12,13 @@ Description: A client for the FR2027 Electoral Climate project. It downloads
     hypotheses (a candidate withdraws, a finalist pairing, a shift in support)
     and returns the implied probabilities of qualifying and winning.
 License: MIT + file LICENSE
+URL: https://malouche.github.io/fr2027/, https://github.com/malouche/fr2027
+BugReports: https://github.com/malouche/fr2027/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)
 Imports: graphics, stats, tools, utils, jsonlite
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

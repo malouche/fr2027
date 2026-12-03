@@ -1,7 +1,7 @@
 # =============================================================================
-# data-raw/make_fixtures.R: synthetic test fixtures for fr2027
+# data-raw/make_demo.R: synthetic demo data for fr2027 (examples, vignette, tests)
 #
-# Builds every file of tests/testthat/fixtures from scratch, with fictional
+# Builds every file of inst/extdata/demo (see fr_demo()) from scratch, with fictional
 # candidates (cand_a ... cand_j), fictional pollsters and a made-up event
 # calendar. Nothing here comes from real polls, markets or the FR2027 models;
 # the files only have the same columns and the same internal coherence as the
@@ -14,11 +14,11 @@
 #   - each simulation sums to 100; some pairings are left out of the run-off
 #     table on purpose, so that the "uncovered pairing" path is exercised.
 #
-# Run from the package root:  Rscript data-raw/make_fixtures.R
+# Run from the package root:  Rscript data-raw/make_demo.R
 # =============================================================================
 
 set.seed(20270418)
-out <- file.path("tests", "testthat", "fixtures")
+out <- file.path("inst", "extdata", "demo")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 unlink(list.files(out, pattern = "\\.(csv|json)$", full.names = TRUE))
 
@@ -26,7 +26,7 @@ as_of    <- as.Date("2026-11-30")
 election <- as.Date("2027-04-18")
 dates    <- seq(as.Date("2026-09-01"), as_of, by = "day")
 n_sim    <- 1000L
-SRC      <- "SYNTHETIC test data (fr2027 data-raw/make_fixtures.R); not real polls"
+SRC      <- "SYNTHETIC demo data (fr2027 data-raw/make_demo.R); not real polls"
 
 # ---- candidates --------------------------------------------------------------
 core <- paste0("cand_", letters[1:10])
@@ -263,6 +263,6 @@ wcsv(smp_long, "simulation_sample.csv")
 writeLines(jsonlite::toJSON(meta, auto_unbox = TRUE, pretty = TRUE, null = "null"), file.path(out, "metadata.json"))
 writeLines(jsonlite::toJSON(sample_meta, auto_unbox = TRUE, pretty = TRUE), file.path(out, "sample_meta.json"))
 
-cat("fixtures written to", out, "\n")
+cat("demo data written to", out, "\n")
 print(pb[order(-pb$p_win), c("candidate_id", "p_first", "p_qualify", "p_win")], row.names = FALSE)
 print(round(utils::head(sort(p_pair, decreasing = TRUE), 8), 3))

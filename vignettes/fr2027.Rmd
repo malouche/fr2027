@@ -1,0 +1,203 @@
+---
+title: "Getting started with fr2027"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with fr2027}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2)
+old <- options(fr2027.cache = tempfile("fr2027_vignette_"))
+```
+
+`fr2027` is a client for the FR2027 Electoral Climate project. The project
+collects the national polls for the 2027 French presidential election, fits a
+poll average and a forecast every day, and publishes the results as tables.
+The package copies those tables to your computer, lets you query them, and runs
+what-if scenarios on the simulated first round. It does not collect data or fit
+models itself.
+
+> **About the numbers on this page.** This vignette runs on the synthetic demo
+> data that ships with the package (`fr_demo()`): fictional candidates
+> `cand_a` to `cand_k`, fictional pollsters, invented events. None of it is a
+> real poll or forecast. With the real data, the same code gives the real
+> numbers.
+
+```{r}
+library(fr2027)
+```
+
+## One command to get everything
+
+`fr_update()` copies (from a folder) or downloads (from a URL) every published
+table into a local cache. It fetches everything into a staging folder first and
+only replaces the cache when all the required files have arrived, so a failed
+update never leaves you with half old, half new data.
+
+```{r}
+fr_update(fr_demo())
+fr_info()
+```
+
+With the real data you would point it at the project's export instead:
+
+```{r, eval = FALSE}
+fr_update("https://example.org/fr2027/data")   # or a local folder
+# set it once and forget it
+options(fr2027.source = "https://example.org/fr2027/data")
+fr_update()
+```
+
+Run `fr_update()` again whenever you want fresh numbers. The data are as fresh
+as the project's last export; `fr_info()` gives the date of the forecast and
+how many days old it is.
+
+## Candidates and polls
+
+```{r}
+cand <- fr_candidates()
+cand[, c("candidate_id", "name", "party", "bloc", "lineup")]
+```
+
+The identifiers in `candidate_id` are what every other function takes.
+`fr_polls()` returns one row per poll, hypothesis and candidate:
+
+```{r}
+p <- fr_polls(candidate = "cand_a", since = "2026-11-01")
+head(p[, c("fieldwork_end", "pollster", "sample_size", "candidate_id", "share")])
+```
+
+`fr_poll_average()` is the daily output of the project's state-space poll
+model: a posterior mean and a 90% interval for each candidate's support.
+
+```{r poll-average}
+top <- c("cand_a", "cand_b", "cand_c", "cand_d")
+col <- setNames(cand$colour, cand$candidate_id)[top]
+avg <- fr_poll_average(top)
+polls <- fr_polls(top)
+
+plot(range(avg$date), c(0, 35), type = "n", xlab = "",
+     ylab = "First-round voting intention (%)", main = "Poll average and polls")
+for (k in top) {
+  a <- avg[avg$candidate_id == k, ]
+  polygon(c(a$date, rev(a$date)), c(a$q05, rev(a$q95)),
+          col = adjustcolor(col[k], 0.25), border = NA)
+  lines(a$date, a$mean, col = col[k], lwd = 2)
+  q <- polls[polls$candidate_id == k, ]
+  points(q$fieldwork_end, q$share, col = adjustcolor(col[k], 0.6), pch = 16, cex = 0.6)
+}
+legend("bottom", legend = top, col = col, lwd = 2, bty = "n", horiz = TRUE)
+```
+
+## The forecast
+
+`fr_forecast()` gives the latest forecast: the expected first-round share and
+the probabilities of finishing first, reaching the run-off and being elected.
+The `source` column says where an estimate comes from: the polls model, the
+prediction-markets model, or a pool of the two. Market rows are model
+estimates, never raw prices.
+
+```{r}
+f <- fr_forecast(target = c("qualify", "win"), source = "polls")
+f[f$value > 0.01, c("candidate_id", "target", "value")]
+```
+
+`fr_forecast_history()` has the same quantities day by day:
+
+```{r history}
+h <- fr_forecast_history(top)
+plot(range(h$date), c(0, 1), type = "n", xlab = "",
+     ylab = "P(elected)", main = "Probability of winning over time")
+for (k in top) with(h[h$candidate_id == k, ], lines(date, p_win, col = col[k], lwd = 2))
+legend("topleft", legend = top, col = col, lwd = 2, bty = "n", horiz = TRUE)
+```
+
+`fr_runoff()` lists the run-off pairings, how likely each one is, and the
+probability that each side wins it. `polled = TRUE` keeps the pairings that
+pollsters have tested; the others rest on the model's prior.
+
+```{r}
+fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins", "p_b_wins")]
+```
+
+## Scenarios
+
+`fr_scenario()` starts from a joint sample of simulated election-day results
+(one row per simulation, one column per candidate) and applies your
+hypotheses to every simulation. Because the shares are simulated jointly, a
+candidate's gain is another's loss within the same simulated election.
+
+With no arguments it reproduces the published forecast:
+
+```{r}
+fr_scenario()
+```
+
+### A candidate does not run
+
+By default the votes of a candidate who drops out are shared among the others
+in proportion to their support.
+
+```{r}
+s <- fr_scenario(drop = "cand_c")
+s
+```
+
+```{r drop-plot}
+plot(s)
+```
+
+You can say where the votes go instead. Weights are normalised to sum to one;
+`other` stands for the minor candidates bundled together.
+
+```{r}
+fr_scenario(drop = "cand_c", transfer = list(cand_c = c(cand_b = 0.3, cand_d = 0.5, other = 0.2)))
+```
+
+### A shift in support
+
+`shift` moves candidates by a number of percentage points and rescales
+everyone else so that the total stays at 100.
+
+```{r}
+fr_scenario(shift = c(cand_a = -3, cand_c = 2))
+```
+
+### Who makes the run-off
+
+`finalists` keeps only the simulations in which those two candidates reach
+the run-off. The probabilities are then conditional on that pairing.
+
+```{r}
+fr_scenario(finalists = c("cand_a", "cand_c"))
+```
+
+Hypotheses combine and are applied in the order drop, shift, finalists.
+
+### What a scenario is not
+
+A scenario is arithmetic on simulated shares, not a new fit of the model:
+
+* run-off win probabilities are the fitted ones and do not change when a
+  candidate drops out (their voters are moved in the first round only);
+* a pairing the run-off model has not covered falls back to `runoff_default`
+  (0.5 unless you change it), and the printout says how much probability
+  rests on such pairings;
+* with `finalists`, a pairing that appears in fewer than 30 simulations is
+  refused rather than reported on too few draws.
+
+## Sources and licences
+
+```{r}
+fr_sources()[, c("id", "name", "licence")]
+```
+
+With the real data, this lists each upstream source with its licence. The
+poll tables come from Wikipedia under CC BY-SA 4.0: credit them and keep the
+licence if you republish poll-level data.
+
+```{r, include = FALSE}
+options(old)
+```

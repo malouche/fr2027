@@ -26,8 +26,8 @@ The package does not re-run collectors or models: the data are as fresh as
 the last export of the FR2027 pipeline. See \code{\link[=fr_info]{fr_info()}} for the as-of date.
 }
 \examples{
-\dontrun{
-fr_update("~/Documents/GitHub/FR2027_ElectoralClimate/dashboard/data")
+old <- options(fr2027.cache = tempfile("fr2027_"))
+fr_update(fr_demo())    # the synthetic demo data; use the real source instead
 fr_info()
-}
+options(old)
 }
