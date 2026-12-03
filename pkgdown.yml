@@ -1,0 +1,9 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  fr2027: fr2027.html
+last_built: 2026-12-03T12:14Z
+urls:
+  reference: https://malouche.github.io/fr2027/reference
+  article: https://malouche.github.io/fr2027/articles
