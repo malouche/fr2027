@@ -1,5 +1,7 @@
 # fr2027
 
+[![R-CMD-check](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml)
+
 Polls, forecasts and scenarios for the 2027 French presidential election
 (first round 18 April 2027, run-off 2 May 2027), from the [FR2027
 Electoral Climate](https://github.com/malouche/FR2027_ElectoralClimate)

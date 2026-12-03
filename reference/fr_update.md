@@ -44,7 +44,7 @@ fr_info()
 #> fr2027 data
 #>   source        /home/runner/work/_temp/Library/fr2027/extdata/demo
 #>   forecast as of 2026-11-30 (3 days ago)
-#>   retrieved     2026-12-03T12:14:40+0000
+#>   retrieved     2026-12-03T12:22:49+0000
 #>   scenarios     available
 options(old)
 ```
