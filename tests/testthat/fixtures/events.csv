@@ -1,0 +1,9 @@
+"event_date","event_type","candidate_ids","description","source_url","verified"
+2026-03-02,"candidacy_announcement","cand_b","Fictional event for testing: Candidate B declares.","",TRUE
+2026-05-14,"candidacy_announcement","cand_a","Fictional event for testing: Candidate A declares.","",TRUE
+2026-06-20,"party_nomination","cand_c","Fictional event for testing: Party C nominates Candidate C.","",TRUE
+2026-09-10,"candidacy_announcement","cand_d","Fictional event for testing: Candidate D declares.","",TRUE
+2026-10-01,"debate","cand_a;cand_b;cand_c","Fictional event for testing: First televised debate.","",TRUE
+2026-10-22,"court_ruling","cand_e","Fictional event for testing: A court rules in a case involving Candidate E.","",TRUE
+2026-11-12,"party_nomination","cand_f","Fictional event for testing: Party F nominates Candidate F.","",TRUE
+2026-11-26,"debate","cand_b;cand_d","Fictional event for testing: Debate between Candidates B and D.","",TRUE

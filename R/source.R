@@ -1,0 +1,153 @@
+#' @keywords internal
+"_PACKAGE"
+
+# Tables the package knows about. `.fr_required` must all be present in a source;
+# the simulation sample is optional (without it fr_scenario() is unavailable).
+.fr_required <- c(
+  "candidates.csv", "polls_observed.csv", "polls_average.csv",
+  "forecast_latest.csv", "forecast_evolution.csv",
+  "runoff_scenarios.csv", "runoff_share.csv", "events.csv", "metadata.json"
+)
+.fr_optional <- c("simulation_sample.csv", "sample_meta.json")
+
+#' Where the local copy of the data lives
+#'
+#' The cache is a plain folder. Set `options(fr2027.cache = "path")` to use
+#' another one (useful for tests and for keeping dated snapshots).
+#'
+#' @return A path (character).
+#' @export
+fr_data_dir <- function() {
+  getOption("fr2027.cache", tools::R_user_dir("fr2027", which = "cache"))
+}
+
+#' Resolve the data source
+#'
+#' A source is either a folder (for example the `dashboard/data` folder of the
+#' project repository) or the base URL of a web location that serves the same
+#' files. Resolution order: the `source` argument, `options(fr2027.source)`,
+#' the `FR2027_SOURCE` environment variable.
+#' @noRd
+fr_source <- function(source = NULL) {
+  s <- source %||% getOption("fr2027.source") %||% {
+    e <- Sys.getenv("FR2027_SOURCE", unset = ""); if (nzchar(e)) e else NULL
+  }
+  if (is.null(s)) {
+    stop("No data source set. Pass `source =` (a folder or a URL), or set ",
+         "options(fr2027.source = ...) or the FR2027_SOURCE environment variable.",
+         call. = FALSE)
+  }
+  s
+}
+
+`%||%` <- function(a, b) if (is.null(a)) b else a
+
+#' Download (or copy) the latest published tables into the local cache
+#'
+#' This is the one command that brings everything up to date. It stages every
+#' file first and only replaces the cache when all required files arrived, so a
+#' failed update never leaves a half-updated cache.
+#'
+#' The package does not re-run collectors or models: the data are as fresh as
+#' the last export of the FR2027 pipeline. See [fr_info()] for the as-of date.
+#'
+#' @param source A folder (for example the `dashboard/data` folder of the project
+#'   repository) or the base URL of a web location serving the same files. `NULL`
+#'   uses `options(fr2027.source)`, then the `FR2027_SOURCE` environment variable.
+#' @param quiet Suppress the progress message.
+#' @return Invisibly, the paths of the files now in the cache.
+#' @examples
+#' \dontrun{
+#' fr_update("~/Documents/GitHub/FR2027_ElectoralClimate/dashboard/data")
+#' fr_info()
+#' }
+#' @export
+fr_update <- function(source = NULL, quiet = FALSE) {
+  source <- fr_source(source)
+  is_url <- grepl("^https?://", source)
+  if (!is_url && !dir.exists(path.expand(source))) {
+    stop("Source folder not found: ", source, call. = FALSE)
+  }
+  stage <- tempfile("fr2027_stage_"); dir.create(stage)
+  on.exit(unlink(stage, recursive = TRUE), add = TRUE)
+  fetch <- function(f) {
+    dest <- file.path(stage, f)
+    ok <- tryCatch({
+      if (is_url) {
+        suppressWarnings(utils::download.file(paste0(sub("/+$", "", source), "/", f),
+                                              dest, quiet = TRUE, mode = "wb")) == 0
+      } else {
+        file.copy(file.path(path.expand(source), f), dest)
+      }
+    }, error = function(e) FALSE)
+    isTRUE(ok) && file.exists(dest) && file.size(dest) > 0
+  }
+  got <- vapply(c(.fr_required, .fr_optional), fetch, logical(1))
+  lost <- names(got)[!got & names(got) %in% .fr_required]
+  if (length(lost)) {
+    stop("Update aborted, the cache was left unchanged. Missing from the source: ",
+         paste(lost, collapse = ", "), call. = FALSE)
+  }
+  dir <- fr_data_dir(); dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  # an optional file that vanished from the source must not linger in the cache
+  unlink(file.path(dir, setdiff(.fr_optional, names(got)[got])))
+  files <- names(got)[got]
+  file.copy(file.path(stage, files), file.path(dir, files), overwrite = TRUE)
+  fl <- utils::read.csv(file.path(dir, "forecast_latest.csv"), stringsAsFactors = FALSE)
+  manifest <- list(source = source, retrieved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
+                   as_of = max(fl$forecast_date), files = files,
+                   scenarios = "simulation_sample.csv" %in% files)
+  writeLines(jsonlite::toJSON(manifest, auto_unbox = TRUE, pretty = TRUE),
+             file.path(dir, "manifest.json"))
+  if (!quiet) {
+    message("fr2027: ", length(files), " files from ", source, "; forecast as of ", manifest$as_of,
+            if (!manifest$scenarios) "; no simulation sample, fr_scenario() unavailable" else "")
+  }
+  invisible(file.path(dir, files))
+}
+
+#' What is in the local cache
+#'
+#' @return A list with `source`, `retrieved_at`, `as_of`, `age_days` (days
+#'   between `as_of` and today) and `scenarios` (is the simulation sample
+#'   available?), printed in a readable form. `NULL` if the cache is empty.
+#' @export
+fr_info <- function() {
+  f <- file.path(fr_data_dir(), "manifest.json")
+  if (!file.exists(f)) {
+    message("fr2027: empty cache. Run fr_update(source).")
+    return(invisible(NULL))
+  }
+  m <- jsonlite::fromJSON(f)
+  m$age_days <- as.integer(Sys.Date() - as.Date(m$as_of))
+  structure(m, class = "fr_info")
+}
+
+#' @export
+print.fr_info <- function(x, ...) {
+  cat("fr2027 data\n",
+      "  source        ", x$source, "\n",
+      "  forecast as of ", x$as_of, " (", x$age_days, " days ago)\n",
+      "  retrieved     ", x$retrieved_at, "\n",
+      "  scenarios     ", if (x$scenarios) "available" else "not available", "\n", sep = "")
+  invisible(x)
+}
+
+.fr_read <- function(name, dates = character()) {
+  f <- file.path(fr_data_dir(), paste0(name, ".csv"))
+  if (!file.exists(f)) {
+    stop("No local data for '", name, "'. Run fr_update(source) first.", call. = FALSE)
+  }
+  x <- utils::read.csv(f, stringsAsFactors = FALSE, check.names = FALSE)
+  for (d in intersect(dates, names(x))) x[[d]] <- as.Date(x[[d]])
+  x
+}
+
+.fr_match <- function(x, ids, what = "candidate") {
+  bad <- setdiff(ids, unique(x))
+  if (length(bad)) {
+    stop("Unknown ", what, ": ", paste(bad, collapse = ", "),
+         ". See fr_candidates() for the identifiers.", call. = FALSE)
+  }
+  x %in% ids
+}

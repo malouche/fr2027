@@ -1,0 +1,21 @@
+Package: fr2027
+Title: Polls, Forecasts and Scenarios for the 2027 French Presidential Election
+Version: 0.0.0.9000
+Authors@R:
+    person("Dhafer", "Malouche", , "maintainer@example.org", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-0494-7141"))
+Description: A client for the FR2027 Electoral Climate project. It downloads
+    the published tables (national voting-intention polls, the state-space poll
+    average, daily first-round and run-off forecasts, candidate metadata and the
+    event calendar) into a local cache, and lets you query them. A scenario
+    engine conditions a joint sample of simulated first-round results on
+    hypotheses (a candidate withdraws, a finalist pairing, a shift in support)
+    and returns the implied probabilities of qualifying and winning.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Depends: R (>= 4.1.0)
+Imports: graphics, stats, tools, utils, jsonlite
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

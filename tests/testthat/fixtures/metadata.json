@@ -1,0 +1,27 @@
+{
+  "build_time_utc": "2026-11-30T18:00:00Z",
+  "synthetic": true,
+  "note": "Synthetic test fixture. Fictional candidates, pollsters and events.",
+  "sources": [
+    {
+      "id": "polls",
+      "name": "Synthetic polls",
+      "licence": "MIT (fictional data)",
+      "url": "",
+      "last_observation": "2026-11-28",
+      "published": "fictional poll-level shares"
+    },
+    {
+      "id": "markets",
+      "name": "Synthetic market-model estimates",
+      "licence": "MIT (fictional data)",
+      "url": "",
+      "last_observation": "2026-11-30",
+      "published": "fictional model estimates"
+    }
+  ],
+  "rows": {
+    "polls": 300,
+    "forecast": 80
+  }
+}

@@ -1,0 +1,12 @@
+"candidate_id","name","party","status","short_name","bloc","colour","line_dash","lineup","contingent"
+"cand_a","Candidate A","Party A","declared","A","right","#0072B2","solid","core",FALSE
+"cand_b","Candidate B","Party B","declared","B","centre","#E69F00","solid","core",FALSE
+"cand_c","Candidate C","Party C","declared","C","left","#D55E00","solid","core",FALSE
+"cand_d","Candidate D","Party D","declared","D","centre","#56B4E9","solid","core",FALSE
+"cand_e","Candidate E","Party E","declared","E","right","#009E73","solid","core",FALSE
+"cand_f","Candidate F","Party F","declared","F","left","#CC79A7","solid","core",FALSE
+"cand_g","Candidate G","Party G","declared","G","left","#F0E442","solid","core",FALSE
+"cand_h","Candidate H","Party H","declared","H","right","#999999","solid","core",FALSE
+"cand_i","Candidate I","Party I","declared","I","left","#882255","solid","core",FALSE
+"cand_j","Candidate J","Party J","declared","J","centre","#44AA99","solid","core",FALSE
+"cand_k","Candidate K","Party K","potential","K","centre","#777777","dash","extended",TRUE

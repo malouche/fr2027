@@ -1,0 +1,7 @@
+.Rproj.user
+.Rhistory
+.RData
+.Rdata
+*.Rcheck
+*.tar.gz
+.DS_Store

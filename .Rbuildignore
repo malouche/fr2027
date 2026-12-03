@@ -1,0 +1,8 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^README\.Rmd$
+^\.github$
+^cran-comments\.md$
+^tests/testthat/fixtures/README\.md$
+^data-raw$
