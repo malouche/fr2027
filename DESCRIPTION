@@ -2,7 +2,7 @@ Package: fr2027
 Title: Polls, Forecasts and Scenarios for the 2027 French Presidential Election
 Version: 0.0.0.9000
 Authors@R:
-    person("Dhafer", "Malouche", , "maintainer@example.org", role = c("aut", "cre"),
+    person("Dhafer", "Malouche", , "dhafer.malouche@qu.edu.qa", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-0494-7141"))
 Description: A client for the FR2027 Electoral Climate project. It downloads
     the published tables (national voting-intention polls, the state-space poll
