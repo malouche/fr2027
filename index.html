@@ -52,7 +52,7 @@
 <p><a href="https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></p>
 <p>Polls, forecasts and scenarios for the 2027 French presidential election (first round 18 April 2027, run-off 2 May 2027), from the <a href="https://github.com/malouche/FR2027_ElectoralClimate" class="external-link">FR2027 Electoral Climate</a> project.</p>
 <blockquote>
-<p><strong>Status: development version (0.0.0.9000).</strong> The real data are not public yet (see “Data source” below). Until they are, you can try everything on the synthetic demo data that ships with the package. Documentation: <a href="https://malouche.github.io/fr2027/" class="uri">https://malouche.github.io/fr2027/</a>.</p>
+<p><strong>Status: development version (0.0.0.9000).</strong> The real data are not public yet: <code><a href="reference/fr_update.html">fr_update()</a></code> will download them once the first release is out at <a href="https://github.com/malouche/fr2027-data/releases" class="external-link">fr2027-data</a>. Until then, you can try everything on the synthetic demo data that ships with the package. Documentation: <a href="https://malouche.github.io/fr2027/" class="uri">https://malouche.github.io/fr2027/</a>.</p>
 </blockquote>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -76,9 +76,9 @@
 </h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://malouche.github.io/fr2027/">fr2027</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"path/to/dashboard/data"</span><span class="op">)</span>   <span class="co"># a folder, or the base URL of the published tables</span></span>
-<span><span class="fu"><a href="reference/fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span>                             <span class="co"># forecast as of ..., how old, scenarios available?</span></span></code></pre></div>
-<p>Run <code><a href="reference/fr_update.html">fr_update()</a></code> again whenever you want fresh numbers. It stages every file and replaces the cache only if all required files arrived. Set <code>options(fr2027.source = ...)</code> (or the <code>FR2027_SOURCE</code> environment variable) once and call <code><a href="reference/fr_update.html">fr_update()</a></code> with no argument.</p>
+<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># downloads the latest release of the published tables</span></span>
+<span><span class="fu"><a href="reference/fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span>     <span class="co"># forecast as of ..., how old, scenarios available?</span></span></code></pre></div>
+<p>Run <code><a href="reference/fr_update.html">fr_update()</a></code> again whenever you want fresh numbers. It stages every file and replaces the cache only if all required files arrived.</p>
 </div>
 <div class="section level2">
 <h2 id="get-the-data">Get the data<a class="anchor" aria-label="anchor" href="#get-the-data"></a>
@@ -108,7 +108,13 @@
 <div class="section level2">
 <h2 id="data-source">Data source<a class="anchor" aria-label="anchor" href="#data-source"></a>
 </h2>
-<p>The package needs a place to read the tables from. Today that is a folder (this project’s <code>dashboard/data</code>). The pipeline’s <code>dashboard/data</code> CSVs are not served by the dashboard site, and the repository is private, with derived data to be released on paper acceptance. Before the package is published, pick a permanent public location (a versioned GitHub release, for example) and make it the documented default.</p>
+<p>By default <code><a href="reference/fr_update.html">fr_update()</a></code> downloads the latest release of <a href="https://github.com/malouche/fr2027-data/releases" class="external-link">malouche/fr2027-data</a>, one GitHub release per forecast date, licensed CC BY-SA 4.0. The releases start when the project makes its derived data public; until then <code><a href="reference/fr_update.html">fr_update()</a></code> stops with a message saying so and leaves the cache untouched.</p>
+<p>To use something else, pass it to <code><a href="reference/fr_update.html">fr_update()</a></code> or set it once with <code>options(fr2027.source = ...)</code> or the <code>FR2027_SOURCE</code> environment variable:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># a fixed release, to reproduce an analysis (the tag is the forecast date)</span></span>
+<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"https://github.com/malouche/fr2027-data/releases/download/2027-03-01"</span><span class="op">)</span></span>
+<span><span class="co"># a local folder with the same files, e.g. the project's dashboard/data</span></span>
+<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"path/to/dashboard/data"</span><span class="op">)</span></span></code></pre></div>
 <p>The scenario engine reads <code>simulation_sample.csv</code> and <code>sample_meta.json</code>. The project pipeline now produces them: <code>R/simulation_sample.R</code> writes the joint simulated first round at refit time (<code>dashboard/R/refit_models.R</code>, stage <code>sample</code>), and the dashboard export validates it and publishes it next to the other tables. The sample is polls-only, core line-up, and is withheld during the poll embargo like the forecasts.</p>
 </div>
 <div class="section level2">

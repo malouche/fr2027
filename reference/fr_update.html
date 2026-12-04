@@ -56,7 +56,9 @@ failed update never leaves a half-updated cache.</p>
 <dl><dt id="arg-source">source<a class="anchor" aria-label="anchor" href="#arg-source"></a></dt>
 <dd><p>A folder (for example the <code>dashboard/data</code> folder of the project
 repository) or the base URL of a web location serving the same files. <code>NULL</code>
-uses <code>options(fr2027.source)</code>, then the <code>FR2027_SOURCE</code> environment variable.</p></dd>
+uses <code>options(fr2027.source)</code>, then the <code>FR2027_SOURCE</code> environment variable,
+then the latest release at
+<code>https://github.com/malouche/fr2027-data/releases/latest/download</code>.</p></dd>
 
 
 <dt id="arg-quiet">quiet<a class="anchor" aria-label="anchor" href="#arg-quiet"></a></dt>
@@ -71,18 +73,23 @@ uses <code>options(fr2027.source)</code>, then the <code>FR2027_SOURCE</code> en
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The package does not re-run collectors or models: the data are as fresh as
 the last export of the FR2027 pipeline. See <code><a href="fr_info.html">fr_info()</a></code> for the as-of date.</p>
+<p>By default the tables come from the latest release of the project's data
+repository, <a href="https://github.com/malouche/fr2027-data/releases" class="external-link">https://github.com/malouche/fr2027-data/releases</a>. To keep a
+fixed version, point <code>source</code> at one release:
+<code>"https://github.com/malouche/fr2027-data/releases/download/&lt;tag&gt;"</code>, where
+the tag is the forecast date.</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>fr2027.cache <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"fr2027_"</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">fr_update</span><span class="op">(</span><span class="fu"><a href="fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>    <span class="co"># the synthetic demo data; use the real source instead</span></span></span>
+<span class="r-in"><span><span class="fu">fr_update</span><span class="op">(</span><span class="fu"><a href="fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>    <span class="co"># the synthetic demo data; fr_update() gets the real data</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> fr2027: 11 files from /home/runner/work/_temp/Library/fr2027/extdata/demo; forecast as of 2026-11-30</span>
 <span class="r-in"><span><span class="fu"><a href="fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> fr2027 data</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   source        /home/runner/work/_temp/Library/fr2027/extdata/demo</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   forecast as of 2026-11-30 (3 days ago)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   retrieved     2026-12-03T12:22:49+0000</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   forecast as of 2026-11-30 (4 days ago)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   retrieved     2026-12-04T06:01:36+0000</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   scenarios     available</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span></span>
 </code></pre></div>

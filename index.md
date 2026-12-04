@@ -8,9 +8,12 @@ Electoral Climate](https://github.com/malouche/FR2027_ElectoralClimate)
 project.
 
 > **Status: development version (0.0.0.9000).** The real data are not
-> public yet (see “Data source” below). Until they are, you can try
-> everything on the synthetic demo data that ships with the package.
-> Documentation: <https://malouche.github.io/fr2027/>.
+> public yet:
+> [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+> will download them once the first release is out at
+> [fr2027-data](https://github.com/malouche/fr2027-data/releases). Until
+> then, you can try everything on the synthetic demo data that ships
+> with the package. Documentation: <https://malouche.github.io/fr2027/>.
 
 ## Installation
 
@@ -43,18 +46,14 @@ simulated first round.
 ``` r
 
 library(fr2027)
-fr_update("path/to/dashboard/data")   # a folder, or the base URL of the published tables
-fr_info()                             # forecast as of ..., how old, scenarios available?
+fr_update()   # downloads the latest release of the published tables
+fr_info()     # forecast as of ..., how old, scenarios available?
 ```
 
 Run
 [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
 again whenever you want fresh numbers. It stages every file and replaces
-the cache only if all required files arrived. Set
-`options(fr2027.source = ...)` (or the `FR2027_SOURCE` environment
-variable) once and call
-[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-with no argument.
+the cache only if all required files arrived.
 
 ## Get the data
 
@@ -90,13 +89,28 @@ default (and a warning). See
 
 ## Data source
 
-The package needs a place to read the tables from. Today that is a
-folder (this project’s `dashboard/data`). The pipeline’s
-`dashboard/data` CSVs are not served by the dashboard site, and the
-repository is private, with derived data to be released on paper
-acceptance. Before the package is published, pick a permanent public
-location (a versioned GitHub release, for example) and make it the
-documented default.
+By default
+[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+downloads the latest release of
+[malouche/fr2027-data](https://github.com/malouche/fr2027-data/releases),
+one GitHub release per forecast date, licensed CC BY-SA 4.0. The
+releases start when the project makes its derived data public; until
+then
+[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+stops with a message saying so and leaves the cache untouched.
+
+To use something else, pass it to
+[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+or set it once with `options(fr2027.source = ...)` or the
+`FR2027_SOURCE` environment variable:
+
+``` r
+
+# a fixed release, to reproduce an analysis (the tag is the forecast date)
+fr_update("https://github.com/malouche/fr2027-data/releases/download/2027-03-01")
+# a local folder with the same files, e.g. the project's dashboard/data
+fr_update("path/to/dashboard/data")
+```
 
 The scenario engine reads `simulation_sample.csv` and
 `sample_meta.json`. The project pipeline now produces them:

@@ -90,16 +90,18 @@ half old, half new data.</p>
 <span><span class="fu"><a href="../reference/fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; fr2027 data</span></span>
 <span><span class="co">#&gt;   source        /home/runner/work/_temp/Library/fr2027/extdata/demo</span></span>
-<span><span class="co">#&gt;   forecast as of 2026-11-30 (3 days ago)</span></span>
-<span><span class="co">#&gt;   retrieved     2026-12-03T12:22:51+0000</span></span>
+<span><span class="co">#&gt;   forecast as of 2026-11-30 (4 days ago)</span></span>
+<span><span class="co">#&gt;   retrieved     2026-12-04T06:01:37+0000</span></span>
 <span><span class="co">#&gt;   scenarios     available</span></span></code></pre></div>
-<p>With the real data you would point it at the project’s export
-instead:</p>
+<p>With no argument, <code><a href="../reference/fr_update.html">fr_update()</a></code> downloads the real data:
+the latest release of the project’s data repository, <a href="https://github.com/malouche/fr2027-data/releases" class="external-link uri">https://github.com/malouche/fr2027-data/releases</a>. (The
+releases start when the project makes its derived data public; until
+then this stops with a message and leaves your cache as it was.)</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"https://example.org/fr2027/data"</span><span class="op">)</span>   <span class="co"># or a local folder</span></span>
-<span><span class="co"># set it once and forget it</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>fr2027.source <span class="op">=</span> <span class="st">"https://example.org/fr2027/data"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                    <span class="co"># the latest release</span></span>
+<span><span class="co"># a fixed release, to reproduce an analysis: the tag is the forecast date</span></span>
+<span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"https://github.com/malouche/fr2027-data/releases/download/2027-03-01"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"path/to/folder"</span><span class="op">)</span>    <span class="co"># or a local folder with the same files</span></span></code></pre></div>
 <p>Run <code><a href="../reference/fr_update.html">fr_update()</a></code> again whenever you want fresh numbers.
 The data are as fresh as the project’s last export;
 <code><a href="../reference/fr_info.html">fr_info()</a></code> gives the date of the forecast and how many days

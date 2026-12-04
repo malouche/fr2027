@@ -26,8 +26,8 @@ fr_update(fr_demo())
 fr_info()
 #> fr2027 data
 #>   source        /home/runner/work/_temp/Library/fr2027/extdata/demo
-#>   forecast as of 2026-11-30 (3 days ago)
-#>   retrieved     2026-12-03T12:22:48+0000
+#>   forecast as of 2026-11-30 (4 days ago)
+#>   retrieved     2026-12-04T06:01:35+0000
 #>   scenarios     available
 options(old)
 ```
