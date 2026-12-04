@@ -1,5 +1,7 @@
 # Builds the pkgdown site on every push to main and deploys it to the gh-pages
 # branch. Adapted from r-lib/actions/examples/pkgdown.yaml.
+# Pinned to ubuntu-24.04 (not ubuntu-latest) so the R package cache keeps hitting
+# and binary packages stay available; see R-CMD-check.yaml.
 on:
   push:
     branches: [main]
@@ -13,7 +15,7 @@ permissions: read-all
 
 jobs:
   pkgdown:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     concurrency:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
