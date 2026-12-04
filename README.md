@@ -47,12 +47,16 @@ replaces the cache only if all required files arrived.
 
 ## Get the data
 
+The examples below use the identifiers of the demo data (`cand_a` to `cand_k`), so they
+run as they are after `fr_update(fr_demo())`. With the real data, `fr_candidates()` gives
+the identifiers to use.
+
 ```r
 fr_candidates()                                  # identifiers, names, parties, blocs
-fr_polls(candidate = "lepen_marine", since = "2026-09-01")
-fr_poll_average("melenchon_jeanluc")             # daily state-space average with 90% interval
+fr_polls(candidate = "cand_a", since = "2026-11-01")
+fr_poll_average("cand_c")                        # daily state-space average with 90% interval
 fr_forecast(target = "win", source = "polls")    # latest forecast
-fr_forecast_history(candidate = "philippe_edouard")
+fr_forecast_history(candidate = "cand_b")
 fr_runoff(polled = TRUE)                         # pairings and run-off win probabilities
 fr_events()                                      # dated shocks
 fr_sources()                                     # licences and attribution
@@ -61,12 +65,12 @@ fr_sources()                                     # licences and attribution
 ## Pick scenarios
 
 ```r
-fr_scenario(drop = "retailleau_bruno")                          # a candidate does not run
-fr_scenario(drop = "retailleau_bruno",
-            transfer = list(retailleau_bruno = c(philippe_edouard = .6, lepen_marine = .3, other = .1)))
-fr_scenario(shift = c(lepen_marine = -2))                       # 2 points less for Le Pen
-fr_scenario(finalists = c("lepen_marine", "philippe_edouard"))  # condition on a run-off pairing
-plot(fr_scenario(drop = "retailleau_bruno"))
+fr_scenario(drop = "cand_c")                                    # a candidate does not run
+fr_scenario(drop = "cand_c",                                    # ... and where their votes go
+            transfer = list(cand_c = c(cand_b = 0.3, cand_d = 0.5, other = 0.2)))
+fr_scenario(shift = c(cand_a = -2))                             # 2 points less for cand_a
+fr_scenario(finalists = c("cand_a", "cand_c"))                  # condition on a run-off pairing
+plot(fr_scenario(drop = "cand_c"))
 ```
 
 A scenario is arithmetic on a joint sample of simulated election-day results. It is
