@@ -112,7 +112,7 @@ fr_events <- function() .fr_read("events", "event_date")
 #' @export
 fr_sources <- function() {
   f <- file.path(fr_data_dir(), "metadata.json")
-  if (!file.exists(f)) stop("No local data. Run fr_update(source) first.", call. = FALSE)
+  if (!file.exists(f)) stop("No local data. Run fr_update() first.", call. = FALSE)
   m <- jsonlite::fromJSON(f)
   s <- m$sources
   s[, intersect(c("id", "name", "licence", "url", "last_observation", "published"), names(s)), drop = FALSE]

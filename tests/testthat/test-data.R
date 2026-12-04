@@ -17,11 +17,24 @@ test_that("fr_update leaves the cache untouched when a required file is missing"
   expect_s3_class(fr_candidates(), "data.frame")
 })
 
-test_that("fr_update errors clearly without a source or with a bad folder", {
+test_that("the default source is the data repository's latest release", {
   withr::local_options(fr2027.source = NULL)
   withr::local_envvar(FR2027_SOURCE = "")
-  expect_error(fr_update(), "No data source")
+  expect_identical(fr2027:::fr_source(),
+                   "https://github.com/malouche/fr2027-data/releases/latest/download")
+  withr::local_envvar(FR2027_SOURCE = "/from/env")
+  expect_identical(fr2027:::fr_source(), "/from/env")
+  withr::local_options(fr2027.source = "/from/option")
+  expect_identical(fr2027:::fr_source(), "/from/option")
+  expect_identical(fr2027:::fr_source("/from/arg"), "/from/arg")
+})
+
+test_that("fr_update errors clearly with a bad folder or an unreachable URL", {
+  local_fr_cache()
+  before <- fr_info()$retrieved_at
   expect_error(fr_update("/no/such/folder"), "not found")
+  expect_error(fr_update("http://127.0.0.1:9/nothing", quiet = TRUE), "Nothing could be downloaded")
+  expect_identical(fr_info()$retrieved_at, before)
 })
 
 test_that("accessors read the cache and filter", {

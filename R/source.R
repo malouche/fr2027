@@ -21,23 +21,23 @@ fr_data_dir <- function() {
   getOption("fr2027.cache", tools::R_user_dir("fr2027", which = "cache"))
 }
 
+# The project's public data releases (https://github.com/malouche/fr2027-data):
+# `latest` always points at the most recent release.
+.fr_default_source <- "https://github.com/malouche/fr2027-data/releases/latest/download"
+.fr_releases_page <- "https://github.com/malouche/fr2027-data/releases"
+
 #' Resolve the data source
 #'
 #' A source is either a folder (for example the `dashboard/data` folder of the
 #' project repository) or the base URL of a web location that serves the same
 #' files. Resolution order: the `source` argument, `options(fr2027.source)`,
-#' the `FR2027_SOURCE` environment variable.
+#' the `FR2027_SOURCE` environment variable, then the latest release of the
+#' project's data repository.
 #' @noRd
 fr_source <- function(source = NULL) {
-  s <- source %||% getOption("fr2027.source") %||% {
+  source %||% getOption("fr2027.source") %||% {
     e <- Sys.getenv("FR2027_SOURCE", unset = ""); if (nzchar(e)) e else NULL
-  }
-  if (is.null(s)) {
-    stop("No data source set. Pass `source =` (a folder or a URL), or set ",
-         "options(fr2027.source = ...) or the FR2027_SOURCE environment variable.",
-         call. = FALSE)
-  }
-  s
+  } %||% .fr_default_source
 }
 
 `%||%` <- function(a, b) if (is.null(a)) b else a
@@ -69,14 +69,22 @@ fr_demo <- function() {
 #' The package does not re-run collectors or models: the data are as fresh as
 #' the last export of the FR2027 pipeline. See [fr_info()] for the as-of date.
 #'
+#' By default the tables come from the latest release of the project's data
+#' repository, <https://github.com/malouche/fr2027-data/releases>. To keep a
+#' fixed version, point `source` at one release:
+#' `"https://github.com/malouche/fr2027-data/releases/download/<tag>"`, where
+#' the tag is the forecast date.
+#'
 #' @param source A folder (for example the `dashboard/data` folder of the project
 #'   repository) or the base URL of a web location serving the same files. `NULL`
-#'   uses `options(fr2027.source)`, then the `FR2027_SOURCE` environment variable.
+#'   uses `options(fr2027.source)`, then the `FR2027_SOURCE` environment variable,
+#'   then the latest release at
+#'   `https://github.com/malouche/fr2027-data/releases/latest/download`.
 #' @param quiet Suppress the progress message.
 #' @return Invisibly, the paths of the files now in the cache.
 #' @examples
 #' old <- options(fr2027.cache = tempfile("fr2027_"))
-#' fr_update(fr_demo())    # the synthetic demo data; use the real source instead
+#' fr_update(fr_demo())    # the synthetic demo data; fr_update() gets the real data
 #' fr_info()
 #' options(old)
 #' @export
@@ -102,6 +110,14 @@ fr_update <- function(source = NULL, quiet = FALSE) {
   }
   got <- vapply(c(.fr_required, .fr_optional), fetch, logical(1))
   lost <- names(got)[!got & names(got) %in% .fr_required]
+  if (is_url && !any(got)) {
+    stop("Update aborted, the cache was left unchanged. Nothing could be downloaded from ",
+         source, ".",
+         if (identical(source, .fr_default_source))
+           paste0(" Either no data release has been published yet (see ", .fr_releases_page,
+                  ") or you are offline.") else " Check the address and your connection.",
+         " To try the package meanwhile, run fr_update(fr_demo()).", call. = FALSE)
+  }
   if (length(lost)) {
     stop("Update aborted, the cache was left unchanged. Missing from the source: ",
          paste(lost, collapse = ", "), call. = FALSE)
@@ -133,7 +149,7 @@ fr_update <- function(source = NULL, quiet = FALSE) {
 fr_info <- function() {
   f <- file.path(fr_data_dir(), "manifest.json")
   if (!file.exists(f)) {
-    message("fr2027: empty cache. Run fr_update(source).")
+    message("fr2027: empty cache. Run fr_update().")
     return(invisible(NULL))
   }
   m <- jsonlite::fromJSON(f)
@@ -154,7 +170,7 @@ print.fr_info <- function(x, ...) {
 .fr_read <- function(name, dates = character()) {
   f <- file.path(fr_data_dir(), paste0(name, ".csv"))
   if (!file.exists(f)) {
-    stop("No local data for '", name, "'. Run fr_update(source) first.", call. = FALSE)
+    stop("No local data for '", name, "'. Run fr_update() first.", call. = FALSE)
   }
   x <- utils::read.csv(f, stringsAsFactors = FALSE, check.names = FALSE)
   for (d in intersect(dates, names(x))) x[[d]] <- as.Date(x[[d]])

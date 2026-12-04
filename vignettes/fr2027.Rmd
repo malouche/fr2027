@@ -41,13 +41,17 @@ fr_update(fr_demo())
 fr_info()
 ```
 
-With the real data you would point it at the project's export instead:
+With no argument, `fr_update()` downloads the real data: the latest release of
+the project's data repository,
+<https://github.com/malouche/fr2027-data/releases>. (The releases start when the
+project makes its derived data public; until then this stops with a message and
+leaves your cache as it was.)
 
 ```{r, eval = FALSE}
-fr_update("https://example.org/fr2027/data")   # or a local folder
-# set it once and forget it
-options(fr2027.source = "https://example.org/fr2027/data")
-fr_update()
+fr_update()                    # the latest release
+# a fixed release, to reproduce an analysis: the tag is the forecast date
+fr_update("https://github.com/malouche/fr2027-data/releases/download/2027-03-01")
+fr_update("path/to/folder")    # or a local folder with the same files
 ```
 
 Run `fr_update()` again whenever you want fresh numbers. The data are as fresh

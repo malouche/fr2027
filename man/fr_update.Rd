@@ -9,7 +9,9 @@ fr_update(source = NULL, quiet = FALSE)
 \arguments{
 \item{source}{A folder (for example the \code{dashboard/data} folder of the project
 repository) or the base URL of a web location serving the same files. \code{NULL}
-uses \code{options(fr2027.source)}, then the \code{FR2027_SOURCE} environment variable.}
+uses \code{options(fr2027.source)}, then the \code{FR2027_SOURCE} environment variable,
+then the latest release at
+\verb{https://github.com/malouche/fr2027-data/releases/latest/download}.}
 
 \item{quiet}{Suppress the progress message.}
 }
@@ -24,10 +26,16 @@ failed update never leaves a half-updated cache.
 \details{
 The package does not re-run collectors or models: the data are as fresh as
 the last export of the FR2027 pipeline. See \code{\link[=fr_info]{fr_info()}} for the as-of date.
+
+By default the tables come from the latest release of the project's data
+repository, \url{https://github.com/malouche/fr2027-data/releases}. To keep a
+fixed version, point \code{source} at one release:
+\code{"https://github.com/malouche/fr2027-data/releases/download/<tag>"}, where
+the tag is the forecast date.
 }
 \examples{
 old <- options(fr2027.cache = tempfile("fr2027_"))
-fr_update(fr_demo())    # the synthetic demo data; use the real source instead
+fr_update(fr_demo())    # the synthetic demo data; fr_update() gets the real data
 fr_info()
 options(old)
 }
