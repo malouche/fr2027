@@ -2,6 +2,12 @@
 
 ## For readers, in French or English
 
+* `fr_tour()`: a quick tour of the main features on the demo data, step by
+  step, on a temporary copy that leaves your own data alone.
+* `fr_data_dir("path")` chooses the folder where the data are kept.
+  `fr_update()` now says what it loaded (demo or real data) and where, and
+  warns when demo data replace real data; `fr_info()` prints in the chosen
+  language.
 * `fr_language()` switches printouts, chart labels and messages between French
   and English. Numbers and dates follow the language (`25,6 %`, `3 décembre
   2026`) whatever the computer's locale; returned tables keep the same column

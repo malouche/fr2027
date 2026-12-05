@@ -35,11 +35,30 @@ tables; it does not collect data or fit models itself.
 library(fr2027)
 ```
 
-## 1. Get the data
+## 1. A quick tour
+
+`fr_tour()` shows the main features one after the other on the demo data,
+pausing between steps. It works on a temporary copy, so it never touches your
+own data.
+
+```{r, eval = FALSE}
+fr_tour()
+```
+
+## 2. Get the data
 
 ```{r}
 fr_update(fr_demo())   # the demo data; fr_update() alone downloads the real data
 fr_info()
+```
+
+The data are kept in R's standard folder for package data. To keep them in a
+folder you choose, set it before downloading; to use it every time, add
+`options(fr2027.cache = "...")` to your `.Rprofile`.
+
+```{r, eval = FALSE}
+fr_data_dir("~/Documents/fr2027-data")
+fr_update()
 ```
 
 `fr_update()` with no argument downloads the latest weekly release from
@@ -47,7 +66,7 @@ fr_info()
 want fresh numbers. It replaces your local copy only when every file has
 arrived, so a failed download never leaves you with half old, half new data.
 
-## 2. Choose your language
+## 3. Choose your language
 
 Printouts, chart titles and messages follow `fr_language()`. The tables the
 functions return keep the same column names in both languages, so a script
@@ -58,13 +77,13 @@ fr_language("fr")   # en français
 fr_language("en")   # in English
 ```
 
-## 3. The race at a glance
+## 4. The race at a glance
 
 ```{r}
 fr_snapshot()
 ```
 
-## 4. Compare candidates
+## 5. Compare candidates
 
 `fr_compare()` puts two or more candidates side by side. You can name them by
 identifier, by name or by short name, in any case and with or without accents
@@ -93,7 +112,7 @@ And `plot()` shows the candidates' poll averages and polls:
 plot(x)
 ```
 
-## 5. Charts ready to publish
+## 6. Charts ready to publish
 
 Every chart is a [ggplot2](https://ggplot2.tidyverse.org) object in the
 candidates' own colours, with a caption that credits the sources and gives the
@@ -115,7 +134,7 @@ fr_plot_history("win")
 fr_plot_runoff()
 ```
 
-## 6. Scenarios: what if...?
+## 7. Scenarios: what if...?
 
 `fr_scenario()` starts from a joint sample of simulated election-day results
 and applies your hypotheses to every simulation: a candidate withdraws (and
@@ -146,7 +165,7 @@ the run-off model has not covered uses a default (and the printout says how
 much probability rests on it), and a pairing seen in fewer than 30
 simulations is refused. See `?fr_scenario`.
 
-## 7. The tables themselves
+## 8. The tables themselves
 
 Every function above is built on tables you can query directly:
 
@@ -159,7 +178,7 @@ head(fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins")])
 `fr_candidates()`, `fr_poll_average()`, `fr_forecast_history()` and
 `fr_events()` complete the set.
 
-## 8. Use it in your work
+## 9. Use it in your work
 
 `fr_export()` saves a table, or every table of a comparison or scenario, as
 CSV, with a note on the sources and the licence next to it. `excel = TRUE`

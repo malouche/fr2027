@@ -24,8 +24,9 @@ articles:
 
 reference:
   - title: Get the data
-    desc: Bring the local copy up to date and see what is in it.
+    desc: Take the tour, bring the local copy up to date and see what is in it.
     contents:
+      - fr_tour
       - fr_update
       - fr_info
       - fr_data_dir

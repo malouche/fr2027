@@ -11,15 +11,36 @@
 )
 .fr_optional <- c("simulation_sample.csv", "sample_meta.json")
 
-#' Where the local copy of the data lives
+#' Where the local copy of the data is kept
 #'
-#' The cache is a plain folder. Set `options(fr2027.cache = "path")` to use
-#' another one (useful for tests and for keeping dated snapshots).
+#' By default the data go to R's standard folder for package data on your
+#' computer (`tools::R_user_dir("fr2027", "cache")`), so you do not have to
+#' think about it. To keep them somewhere you choose, for example next to your
+#' project or in a folder you back up, give a path: it is used for the rest of
+#' the session, and [fr_update()] then downloads into it.
 #'
-#' @return A path (character).
+#' To use that folder every time, put `options(fr2027.cache = "your/folder")`
+#' in your `.Rprofile` (open it with `usethis::edit_r_profile()`).
+#'
+#' @param path `NULL` (the default) returns the folder in use. A path sets it
+#'   for the session; the folder is created if needed.
+#' @return The folder in use (character); when `path` is given, the previous
+#'   one, invisibly.
+#' @examples
+#' fr_data_dir()                                  # where the data are now
+#' old <- fr_data_dir(file.path(tempdir(), "fr2027-data"))
+#' fr_update(fr_demo(), quiet = TRUE)
+#' list.files(fr_data_dir())
+#' fr_data_dir(old)                               # back to the previous folder
 #' @export
-fr_data_dir <- function() {
-  getOption("fr2027.cache", tools::R_user_dir("fr2027", which = "cache"))
+fr_data_dir <- function(path = NULL) {
+  current <- getOption("fr2027.cache", tools::R_user_dir("fr2027", which = "cache"))
+  if (is.null(path)) return(current)
+  path <- path.expand(as.character(path)[1])
+  dir.create(path, recursive = TRUE, showWarnings = FALSE)
+  if (!dir.exists(path)) stop("Cannot create the folder: ", path, call. = FALSE)
+  options(fr2027.cache = normalizePath(path, winslash = "/"))
+  invisible(current)
 }
 
 # The project's public data releases (https://github.com/malouche/fr2027-data):
@@ -124,6 +145,7 @@ fr_update <- function(source = NULL, quiet = FALSE) {
          paste(lost, collapse = ", "), call. = FALSE)
   }
   dir <- fr_data_dir(); dir.create(dir, recursive = TRUE, showWarnings = FALSE)
+  had_real <- file.exists(file.path(dir, "manifest.json")) && !.fr_is_demo()
   # an optional file that vanished from the source must not linger in the cache
   unlink(file.path(dir, setdiff(.fr_optional, names(got)[got])))
   files <- names(got)[got]
@@ -135,8 +157,10 @@ fr_update <- function(source = NULL, quiet = FALSE) {
   writeLines(jsonlite::toJSON(manifest, auto_unbox = TRUE, pretty = TRUE),
              file.path(dir, "manifest.json"))
   if (!quiet) {
-    message("fr2027: ", length(files), " files from ", source, "; forecast as of ", manifest$as_of,
-            if (!manifest$scenarios) "; no simulation sample, fr_scenario() unavailable" else "")
+    msg <- if (.fr_is_demo()) .tr("upd_demo", .fmt_date(manifest$as_of)) else
+      .tr("upd_real", length(files), .fmt_date(manifest$as_of))
+    if (had_real && .fr_is_demo()) msg <- paste0(msg, "\n", .tr("upd_replaced"))
+    message(msg, if (!manifest$scenarios) .tr("upd_nosample"), "\n", .tr("upd_where", dir))
   }
   invisible(file.path(dir, files))
 }
@@ -160,11 +184,13 @@ fr_info <- function() {
 
 #' @export
 print.fr_info <- function(x, ...) {
-  cat("fr2027 data\n",
-      "  source        ", x$source, "\n",
-      "  forecast as of ", x$as_of, " (", x$age_days, " days ago)\n",
-      "  retrieved     ", x$retrieved_at, "\n",
-      "  scenarios     ", if (x$scenarios) "available" else "not available", "\n", sep = "")
+  .fr_demo_banner()
+  src <- if (.fr_is_demo()) .tr("demo_short") else x$source
+  out <- data.frame(c(.tr("info_source"), .tr("info_asof"), .tr("info_retrieved"), .tr("info_folder"), .tr("info_scen")),
+                    c(src, .tr("info_age", .fmt_date(x$as_of), x$age_days), x$retrieved_at, fr_data_dir(),
+                      if (isTRUE(x$scenarios)) .tr("info_yes") else .tr("info_no")))
+  names(out) <- c("fr2027", "")
+  .fr_print_table(out)
   invisible(x)
 }
 

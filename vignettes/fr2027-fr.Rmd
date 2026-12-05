@@ -37,11 +37,31 @@ tableaux ; il ne collecte pas de données et n'estime pas de modèle lui-même.
 library(fr2027)
 ```
 
-## 1. Récupérer les données
+## 1. Une visite guidée
+
+`fr_tour()` montre les principales fonctions l'une après l'autre sur les
+données de démonstration, avec une pause entre chaque étape. Elle travaille
+sur une copie temporaire et ne touche jamais à vos propres données.
+
+```{r, eval = FALSE}
+fr_tour(lang = "fr")
+```
+
+## 2. Récupérer les données
 
 ```{r}
 fr_update(fr_demo())   # les données de démonstration ; fr_update() seul télécharge les vraies
 fr_info()
+```
+
+Les données sont gardées dans le dossier standard de R pour les données des
+packages. Pour les garder dans un dossier de votre choix, indiquez-le avant le
+téléchargement ; pour l'utiliser à chaque fois, ajoutez
+`options(fr2027.cache = "...")` à votre fichier `.Rprofile`.
+
+```{r, eval = FALSE}
+fr_data_dir("~/Documents/fr2027-donnees")
+fr_update()
 ```
 
 Sans argument, `fr_update()` télécharge la dernière version hebdomadaire
@@ -50,7 +70,7 @@ quand vous voulez des chiffres à jour. Il ne remplace votre copie locale que
 lorsque tous les fichiers sont arrivés : un téléchargement interrompu ne vous
 laisse jamais avec un mélange d'anciennes et de nouvelles données.
 
-## 2. Choisir la langue
+## 3. Choisir la langue
 
 Les sorties, les titres des graphiques et les messages suivent
 `fr_language()`. Les tableaux renvoyés gardent les mêmes noms de colonnes dans
@@ -64,13 +84,13 @@ fr_language("en")   # in English
 Pour que le package démarre toujours en français, ajoutez
 `options(fr2027.lang = "fr")` à votre fichier `.Rprofile`.
 
-## 3. La course en bref
+## 4. La course en bref
 
 ```{r}
 fr_snapshot()
 ```
 
-## 4. Comparer des candidats
+## 5. Comparer des candidats
 
 `fr_compare()` met deux candidats ou plus côte à côte. On peut les désigner
 par leur identifiant, leur nom ou leur nom court, en majuscules ou en
@@ -99,7 +119,7 @@ Et `plot()` trace les moyennes et les sondages des candidats :
 plot(x)
 ```
 
-## 5. Des graphiques prêts à publier
+## 6. Des graphiques prêts à publier
 
 Chaque graphique est un objet [ggplot2](https://ggplot2.tidyverse.org) aux
 couleurs des candidats, avec une légende qui cite les sources et la date des
@@ -121,7 +141,7 @@ fr_plot_history("win")
 fr_plot_runoff()
 ```
 
-## 6. Scénarios : et si... ?
+## 7. Scénarios : et si... ?
 
 `fr_scenario()` part d'un échantillon d'élections simulées et applique vos
 hypothèses à chacune : un candidat se retire (et ses électeurs se reportent
@@ -153,7 +173,7 @@ reçoit une valeur par défaut (la sortie indique la part de probabilité
 concernée), et un duel vu dans moins de 30 simulations est refusé. Voir
 `?fr_scenario`.
 
-## 7. Les tableaux eux-mêmes
+## 8. Les tableaux eux-mêmes
 
 Toutes ces fonctions reposent sur des tableaux que vous pouvez interroger
 directement :
@@ -169,7 +189,7 @@ head(fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins")])
 `share` (score), `pollster` (institut), `fieldwork_end` (fin du terrain),
 `p_qualify` (probabilité d'accéder au second tour), `p_win` (d'être élu).
 
-## 8. Utiliser les résultats
+## 9. Utiliser les résultats
 
 `fr_export()` enregistre un tableau, ou tous les tableaux d'une comparaison ou
 d'un scénario, au format CSV, avec à côté une note sur les sources et la

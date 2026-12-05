@@ -2,14 +2,33 @@
 % Please edit documentation in R/source.R
 \name{fr_data_dir}
 \alias{fr_data_dir}
-\title{Where the local copy of the data lives}
+\title{Where the local copy of the data is kept}
 \usage{
-fr_data_dir()
+fr_data_dir(path = NULL)
+}
+\arguments{
+\item{path}{\code{NULL} (the default) returns the folder in use. A path sets it
+for the session; the folder is created if needed.}
 }
 \value{
-A path (character).
+The folder in use (character); when \code{path} is given, the previous
+one, invisibly.
 }
 \description{
-The cache is a plain folder. Set \code{options(fr2027.cache = "path")} to use
-another one (useful for tests and for keeping dated snapshots).
+By default the data go to R's standard folder for package data on your
+computer (\code{tools::R_user_dir("fr2027", "cache")}), so you do not have to
+think about it. To keep them somewhere you choose, for example next to your
+project or in a folder you back up, give a path: it is used for the rest of
+the session, and \code{\link[=fr_update]{fr_update()}} then downloads into it.
+}
+\details{
+To use that folder every time, put \code{options(fr2027.cache = "your/folder")}
+in your \code{.Rprofile} (open it with \code{usethis::edit_r_profile()}).
+}
+\examples{
+fr_data_dir()                                  # where the data are now
+old <- fr_data_dir(file.path(tempdir(), "fr2027-data"))
+fr_update(fr_demo(), quiet = TRUE)
+list.files(fr_data_dir())
+fr_data_dir(old)                               # back to the previous folder
 }
