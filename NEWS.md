@@ -1,5 +1,31 @@
 # fr2027 0.0.0.9000
 
+## For readers, in French or English
+
+* `fr_language()` switches printouts, chart labels and messages between French
+  and English. Numbers and dates follow the language (`25,6 %`, `3 décembre
+  2026`) whatever the computer's locale; returned tables keep the same column
+  names in both languages.
+* `fr_snapshot()`: the race at a glance (forecast for the leading candidates,
+  most likely run-off, movers, recent polls).
+* `fr_compare()`: two or more candidates side by side: poll average today and
+  its change, recent polls, election-day forecast, how often one finishes
+  ahead of the other in the simulated first round, and their run-off.
+* Charts ready to publish, as ggplot2 objects in the candidates' colours with a
+  caption that credits the sources: `fr_plot_polls()`, `fr_plot_forecast()`,
+  `fr_plot_history()`, `fr_plot_runoff()`, and `plot()` for comparisons and
+  scenarios. With the demo data, charts and printouts say the data are
+  fictional.
+* `fr_export()` writes CSV files (optionally in the format a French Excel
+  opens) with a note on the sources and the licence; `fr_cite()` gives the
+  reference, the credit line and what the licence asks.
+* Candidates can be named by identifier, name or short name, in any case, with
+  or without accents, in every function.
+* French guide ("Prise en main") next to the English one.
+* ggplot2 is now a dependency.
+
+## Earlier in this version
+
 * First development version: `fr_update()`, the query functions and the
   `fr_scenario()` engine.
 * `fr_demo()` gives synthetic demo data (fictional candidates) for trying the

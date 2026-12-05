@@ -4,12 +4,23 @@ template:
   bootstrap: 5
 
 home:
-  title: "fr2027: polls, forecasts and scenarios for the 2027 French presidential election"
+  title: "fr2027: polls, forecasts, comparisons and scenarios for the 2027 French presidential election"
 
 navbar:
   structure:
-    left: [intro, reference, news]
+    left: [intro, francais, reference, news]
     right: [search, github]
+  components:
+    francais:
+      text: "En français"
+      href: articles/fr2027-fr.html
+
+articles:
+  - title: Guides
+    navbar: ~
+    contents:
+      - fr2027
+      - fr2027-fr
 
 reference:
   - title: Get the data
@@ -19,6 +30,15 @@ reference:
       - fr_info
       - fr_data_dir
       - fr_demo
+  - title: Read the race
+    desc: A brief, comparisons and the language of the output.
+    contents:
+      - fr_snapshot
+      - fr_compare
+      - fr_language
+  - title: Charts
+    contents:
+      - fr_plot
   - title: Query the data
     contents:
       - fr_candidates
@@ -32,6 +52,10 @@ reference:
   - title: Scenarios
     contents:
       - fr_scenario
+  - title: Use the results
+    contents:
+      - fr_export
+      - fr_cite
   - title: Package
     contents:
       - fr2027-package

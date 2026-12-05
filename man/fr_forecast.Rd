@@ -14,7 +14,9 @@ run-off) and \code{"win"} (probability of being elected).}
 \item{source}{One or more of \code{"polls"}, \code{"markets"}, \code{"pool"}. Market-based
 rows are model-derived beliefs, never raw prices.}
 
-\item{candidate}{Optional vector of candidate identifiers.}
+\item{candidate}{Optional vector of candidates: identifiers (\code{"lepen_marine"}),
+names (\code{"Marine Le Pen"}) or short names (\code{"Le Pen"}), in any case, with or
+without accents. An unambiguous part of a name also works (\code{"melenchon"}).}
 }
 \value{
 A data frame with \code{value} and, when available, \code{sd} and quantiles.

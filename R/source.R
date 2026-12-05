@@ -1,4 +1,5 @@
 #' @keywords internal
+#' @importFrom ggplot2 .data
 "_PACKAGE"
 
 # Tables the package knows about. `.fr_required` must all be present in a source;

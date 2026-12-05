@@ -64,7 +64,8 @@ test_that("finalists conditions the sample", {
 
 test_that("bad input is rejected with a clear message", {
   local_fr_cache()
-  expect_error(fr_scenario(drop = "nobody"), "Not in the simulated line-up")
+  expect_error(fr_scenario(drop = "nobody"), "Unknown candidate")
+  expect_error(fr_scenario(drop = "cand_k"), "Not in the simulated line-up")   # a real candidate, not simulated
   expect_error(fr_scenario(finalists = "cand_a"), "two different")
   expect_error(fr_scenario(drop = "cand_a", finalists = c("cand_a", "cand_d")), "cannot be dropped")
   expect_error(fr_scenario(shift = c(cand_a = 90)), "above 100")
@@ -87,7 +88,12 @@ test_that("scenarios need the simulation sample", {
 test_that("print and plot run", {
   local_fr_cache()
   s <- suppressWarnings(fr_scenario(drop = "cand_e"))
-  expect_output(print(s), "fr2027 scenario")
+  expect_output(print(s), "baseline and scenario")
+  g <- plot(s)
+  expect_s3_class(g, "ggplot")
   pdf(NULL); on.exit(dev.off())
-  expect_silent(plot(s))
+  expect_silent(print(g))
+  # names work as well as identifiers
+  expect_equal(suppressWarnings(fr_scenario(drop = "Candidate E"))$summary,
+               suppressWarnings(fr_scenario(drop = "cand_e"))$summary)
 })

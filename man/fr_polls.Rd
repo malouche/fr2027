@@ -7,7 +7,9 @@
 fr_polls(candidate = NULL, pollster = NULL, since = NULL, until = NULL)
 }
 \arguments{
-\item{candidate}{Optional vector of candidate identifiers.}
+\item{candidate}{Optional vector of candidates: identifiers (\code{"lepen_marine"}),
+names (\code{"Marine Le Pen"}) or short names (\code{"Le Pen"}), in any case, with or
+without accents. An unambiguous part of a name also works (\code{"melenchon"}).}
 
 \item{pollster}{Optional vector of pollster names.}
 

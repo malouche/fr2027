@@ -8,199 +8,183 @@ vignette: >
 ---
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2)
-old <- options(fr2027.cache = tempfile("fr2027_vignette_"))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7.5, fig.height = 4.6,
+                      dpi = 96, out.width = "100%")
+old <- options(fr2027.cache = tempfile("fr2027_vignette_"), fr2027.lang = "en")
 ```
 
-`fr2027` is a client for the FR2027 Electoral Climate project. The project
-collects the national polls for the 2027 French presidential election, fits a
-poll average and a forecast every day, and publishes the results as tables.
-The package copies those tables to your computer, lets you query them, and runs
-what-if scenarios on the simulated first round. It does not collect data or fit
-models itself.
+`fr2027` helps you follow the 2027 French presidential election (first round
+18 April 2027, run-off 2 May 2027) from R: where the race stands, how two or
+more candidates compare, what the polls say, what could happen on election
+day, and what would change if, say, a candidate withdrew. It is meant for
+journalists, students, researchers and anyone curious, and works in English
+and in French (*une version française de ce guide existe : « Prise en main »*).
 
-> **About the numbers on this page.** This vignette runs on the synthetic demo
+The numbers come from the [FR2027 Electoral Climate](https://fr2027-electoral-climate.netlify.app/)
+project, which collects the published national polls, fits a poll average and
+a forecast, and publishes the results every week. The package downloads those
+tables; it does not collect data or fit models itself.
+
+> **About the numbers on this page.** This guide runs on the synthetic demo
 > data that ships with the package (`fr_demo()`): fictional candidates
-> `cand_a` to `cand_k`, fictional pollsters, invented events. None of it is a
-> real poll or forecast. With the real data, the same code gives the real
-> numbers.
+> `cand_a` to `cand_k` (shown as A to K), fictional pollsters, invented
+> events. None of it is a real poll or forecast, and every printout and chart
+> says so. With the real data the same code gives the real numbers.
 
 ```{r}
 library(fr2027)
 ```
 
-## One command to get everything
-
-`fr_update()` copies (from a folder) or downloads (from a URL) every published
-table into a local cache. It fetches everything into a staging folder first and
-only replaces the cache when all the required files have arrived, so a failed
-update never leaves you with half old, half new data.
+## 1. Get the data
 
 ```{r}
-fr_update(fr_demo())
+fr_update(fr_demo())   # the demo data; fr_update() alone downloads the real data
 fr_info()
 ```
 
-With no argument, `fr_update()` downloads the real data: the latest release of
-the project's data repository,
-<https://github.com/malouche/fr2027-data/releases>. (The releases start when the
-project makes its derived data public; until then this stops with a message and
-leaves your cache as it was.)
+`fr_update()` with no argument downloads the latest weekly release from
+<https://github.com/malouche/fr2027-data/releases>. Run it again whenever you
+want fresh numbers. It replaces your local copy only when every file has
+arrived, so a failed download never leaves you with half old, half new data.
+
+## 2. Choose your language
+
+Printouts, chart titles and messages follow `fr_language()`. The tables the
+functions return keep the same column names in both languages, so a script
+works whatever the language.
 
 ```{r, eval = FALSE}
-fr_update()                    # the latest release
-# a fixed release, to reproduce an analysis: the tag is the forecast date
-fr_update("https://github.com/malouche/fr2027-data/releases/download/2027-03-01")
-fr_update("path/to/folder")    # or a local folder with the same files
+fr_language("fr")   # en français
+fr_language("en")   # in English
 ```
 
-Run `fr_update()` again whenever you want fresh numbers. The data are as fresh
-as the project's last export; `fr_info()` gives the date of the forecast and
-how many days old it is.
-
-## Candidates and polls
+## 3. The race at a glance
 
 ```{r}
-cand <- fr_candidates()
-cand[, c("candidate_id", "name", "party", "bloc", "lineup")]
+fr_snapshot()
 ```
 
-The identifiers in `candidate_id` are what every other function takes.
-`fr_polls()` returns one row per poll, hypothesis and candidate:
+## 4. Compare candidates
+
+`fr_compare()` puts two or more candidates side by side. You can name them by
+identifier, by name or by short name, in any case and with or without accents
+(with the real data, `"Le Pen"`, `"melenchon"` or `"Édouard Philippe"` all
+work).
 
 ```{r}
-p <- fr_polls(candidate = "cand_a", since = "2026-11-01")
-head(p[, c("fieldwork_end", "pollster", "sample_size", "candidate_id", "share")])
+x <- fr_compare(c("A", "B", "C"))
+x
 ```
 
-`fr_poll_average()` is the daily output of the project's state-space poll
-model: a posterior mean and a 90% interval for each candidate's support.
+"Who finishes ahead" counts how often one candidate beats the other in the
+simulated election-day results. Because all candidates are simulated
+together, this takes into account that rivals' scores move together, which a
+simple comparison of two intervals does not.
 
-```{r poll-average}
-top <- c("cand_a", "cand_b", "cand_c", "cand_d")
-col <- setNames(cand$colour, cand$candidate_id)[top]
-avg <- fr_poll_average(top)
-polls <- fr_polls(top)
-
-plot(range(avg$date), c(0, 35), type = "n", xlab = "",
-     ylab = "First-round voting intention (%)", main = "Poll average and polls")
-for (k in top) {
-  a <- avg[avg$candidate_id == k, ]
-  polygon(c(a$date, rev(a$date)), c(a$q05, rev(a$q95)),
-          col = adjustcolor(col[k], 0.25), border = NA)
-  lines(a$date, a$mean, col = col[k], lwd = 2)
-  q <- polls[polls$candidate_id == k, ]
-  points(q$fieldwork_end, q$share, col = adjustcolor(col[k], 0.6), pch = 16, cex = 0.6)
-}
-legend("bottom", legend = top, col = col, lwd = 2, bty = "n", horiz = TRUE)
-```
-
-## The forecast
-
-`fr_forecast()` gives the latest forecast: the expected first-round share and
-the probabilities of finishing first, reaching the run-off and being elected.
-The `source` column says where an estimate comes from: the polls model, the
-prediction-markets model, or a pool of the two. Market rows are model
-estimates, never raw prices.
+The tables behind the printout are in the result:
 
 ```{r}
-f <- fr_forecast(target = c("qualify", "win"), source = "polls")
-f[f$value > 0.01, c("candidate_id", "target", "value")]
+x$head_to_head
 ```
 
-`fr_forecast_history()` has the same quantities day by day:
+And `plot()` shows the candidates' poll averages and polls:
+
+```{r compare-plot}
+plot(x)
+```
+
+## 5. Charts ready to publish
+
+Every chart is a [ggplot2](https://ggplot2.tidyverse.org) object in the
+candidates' own colours, with a caption that credits the sources and gives the
+date of the data, as the licence requires. Save one with `ggplot2::ggsave()`.
+
+```{r forecast-share}
+fr_plot_forecast("share")
+```
+
+```{r forecast-qualify}
+fr_plot_forecast("qualify")
+```
 
 ```{r history}
-h <- fr_forecast_history(top)
-plot(range(h$date), c(0, 1), type = "n", xlab = "",
-     ylab = "P(elected)", main = "Probability of winning over time")
-for (k in top) with(h[h$candidate_id == k, ], lines(date, p_win, col = col[k], lwd = 2))
-legend("topleft", legend = top, col = col, lwd = 2, bty = "n", horiz = TRUE)
+fr_plot_history("win")
 ```
 
-`fr_runoff()` lists the run-off pairings, how likely each one is, and the
-probability that each side wins it. `polled = TRUE` keeps the pairings that
-pollsters have tested; the others rest on the model's prior.
-
-```{r}
-fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins", "p_b_wins")]
+```{r runoff}
+fr_plot_runoff()
 ```
 
-## Scenarios
+## 6. Scenarios: what if...?
 
 `fr_scenario()` starts from a joint sample of simulated election-day results
-(one row per simulation, one column per candidate) and applies your
-hypotheses to every simulation. Because the shares are simulated jointly, a
-candidate's gain is another's loss within the same simulated election.
-
-With no arguments it reproduces the published forecast:
+and applies your hypotheses to every simulation: a candidate withdraws (and
+where their voters go), a candidate gains or loses points, or a given pairing
+reaches the run-off.
 
 ```{r}
-fr_scenario()
-```
-
-### A candidate does not run
-
-By default the votes of a candidate who drops out are shared among the others
-in proportion to their support.
-
-```{r}
-s <- fr_scenario(drop = "cand_c")
+s <- fr_scenario(drop = "C")
 s
 ```
 
-```{r drop-plot}
+```{r scenario-plot}
 plot(s)
 ```
 
-You can say where the votes go instead. Weights are normalised to sum to one;
-`other` stands for the minor candidates bundled together.
-
 ```{r}
-fr_scenario(drop = "cand_c", transfer = list(cand_c = c(cand_b = 0.3, cand_d = 0.5, other = 0.2)))
+# say where the votes go; "other" is the minor candidates bundled together
+fr_scenario(drop = "C", transfer = list(C = c(B = 0.3, D = 0.5, other = 0.2)))
+# a shift in support, in percentage points
+fr_scenario(shift = c(A = -3, C = 2))
+# condition on a run-off pairing
+fr_scenario(finalists = c("A", "C"))
 ```
-
-### A shift in support
-
-`shift` moves candidates by a number of percentage points and rescales
-everyone else so that the total stays at 100.
-
-```{r}
-fr_scenario(shift = c(cand_a = -3, cand_c = 2))
-```
-
-### Who makes the run-off
-
-`finalists` keeps only the simulations in which those two candidates reach
-the run-off. The probabilities are then conditional on that pairing.
-
-```{r}
-fr_scenario(finalists = c("cand_a", "cand_c"))
-```
-
-Hypotheses combine and are applied in the order drop, shift, finalists.
-
-### What a scenario is not
 
 A scenario is arithmetic on simulated shares, not a new fit of the model:
+run-off win probabilities do not change when a candidate drops out, a pairing
+the run-off model has not covered uses a default (and the printout says how
+much probability rests on it), and a pairing seen in fewer than 30
+simulations is refused. See `?fr_scenario`.
 
-* run-off win probabilities are the fitted ones and do not change when a
-  candidate drops out (their voters are moved in the first round only);
-* a pairing the run-off model has not covered falls back to `runoff_default`
-  (0.5 unless you change it), and the printout says how much probability
-  rests on such pairings;
-* with `finalists`, a pairing that appears in fewer than 30 simulations is
-  refused rather than reported on too few draws.
+## 7. The tables themselves
 
-## Sources and licences
+Every function above is built on tables you can query directly:
 
 ```{r}
-fr_sources()[, c("id", "name", "licence")]
+head(fr_polls(candidate = "A", since = "2026-11-01")[, c("fieldwork_end", "pollster", "share")])
+fr_forecast(target = "win", source = "polls")[1:4, c("candidate_id", "value")]
+head(fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins")])
 ```
 
-With the real data, this lists each upstream source with its licence. The
-poll tables come from Wikipedia under CC BY-SA 4.0: credit them and keep the
-licence if you republish poll-level data.
+`fr_candidates()`, `fr_poll_average()`, `fr_forecast_history()` and
+`fr_events()` complete the set.
+
+## 8. Use it in your work
+
+`fr_export()` saves a table, or every table of a comparison or scenario, as
+CSV, with a note on the sources and the licence next to it. `excel = TRUE`
+writes the format a French Excel opens directly (semicolons, decimal comma).
+
+```{r, eval = FALSE}
+fr_export(x, "comparison.csv", excel = TRUE)
+```
+
+`fr_cite()` gives the reference of the data release you are using, the credit
+line for a chart, and what the licence asks of you:
+
+```{r}
+fr_cite()
+```
+
+## What the package does not contain
+
+* No prediction-market prices or market-based estimates, and no ACLED
+  records: their terms do not allow it.
+* Nothing during the legal poll-publication ban before each round
+  (loi n° 77-808 du 19 juillet 1977): the project makes no release then, so
+  the package shows the last data published before the ban.
+* The figures are model estimates with their uncertainty, not predictions to
+  bet on.
 
 ```{r, include = FALSE}
 options(old)

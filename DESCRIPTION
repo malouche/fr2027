@@ -1,5 +1,5 @@
 Package: fr2027
-Title: Polls, Forecasts and Scenarios for the 2027 French Presidential Election
+Title: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election
 Version: 0.0.0.9000
 Authors@R:
     person("Dhafer", "Malouche", , "dhafer.malouche@qu.edu.qa", role = c("aut", "cre"),
@@ -7,17 +7,20 @@ Authors@R:
 Description: A client for the FR2027 Electoral Climate project. It downloads
     the published tables (national voting-intention polls, the state-space poll
     average, daily first-round and run-off forecasts, candidate metadata and the
-    event calendar) into a local cache, and lets you query them. A scenario
-    engine conditions a joint sample of simulated first-round results on
-    hypotheses (a candidate withdraws, a finalist pairing, a shift in support)
-    and returns the implied probabilities of qualifying and winning.
+    event calendar) into a local cache and helps journalists, students and
+    citizens read them: a brief of the race, side-by-side comparisons of
+    candidates, charts ready for publication with the required credit line,
+    and exports for spreadsheets. A scenario engine conditions a joint sample
+    of simulated first-round results on hypotheses (a candidate withdraws, a
+    finalist pairing, a shift in support) and returns the implied
+    probabilities of qualifying and winning. Output in French or English.
 License: MIT + file LICENSE
 URL: https://malouche.github.io/fr2027/, https://github.com/malouche/fr2027
 BugReports: https://github.com/malouche/fr2027/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends: R (>= 4.1.0)
-Imports: graphics, stats, tools, utils, jsonlite
+Imports: ggplot2 (>= 3.5.0), jsonlite, stats, tools, utils
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3

@@ -1,0 +1,14 @@
+bibentry(
+  bibtype = "Manual",
+  title = "fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election",
+  author = person("Dhafer", "Malouche"),
+  year = format(Sys.Date(), "%Y"),
+  note = "R package. Data: FR2027 Electoral Climate project, CC BY-SA 4.0 (poll tables compiled by Wikipedia contributors)",
+  url = "https://malouche.github.io/fr2027/",
+  textVersion = paste(
+    "Malouche, D. fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election.",
+    "R package, https://malouche.github.io/fr2027/.",
+    "Data: FR2027 Electoral Climate project, CC BY-SA 4.0 (poll tables compiled by Wikipedia contributors).",
+    "In R, fr_cite() gives the reference of the data release you are using."
+  )
+)

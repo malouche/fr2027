@@ -13,7 +13,7 @@ fr_scenario(
 )
 }
 \arguments{
-\item{drop}{Candidate identifiers who do not run. Their share is
+\item{drop}{Candidates who do not run (identifiers or names, as in \code{\link[=fr_polls]{fr_polls()}}). Their share is
 redistributed to the remaining candidates.}
 
 \item{transfer}{Optional named list giving, for a dropped candidate, the
@@ -65,11 +65,11 @@ remaining uncertainty is only the run-off.
 }
 
 \examples{
-\dontrun{
-fr_update("path/to/dashboard/data")
-s <- fr_scenario(drop = "retailleau_bruno")
+old <- options(fr2027.cache = tempfile("fr2027_"))
+fr_update(fr_demo(), quiet = TRUE)     # fictional demo data
+s <- fr_scenario(drop = "cand_c")
 s
 plot(s)
-fr_scenario(finalists = c("lepen_marine", "philippe_edouard"))
-}
+fr_scenario(finalists = c("cand_a", "cand_c"))
+options(old)
 }

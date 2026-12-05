@@ -1,0 +1,203 @@
+---
+title: "Prise en main de fr2027 (en français)"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prise en main de fr2027 (en français)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7.5, fig.height = 4.6,
+                      dpi = 96, out.width = "100%")
+old <- options(fr2027.cache = tempfile("fr2027_vignette_fr_"), fr2027.lang = "fr")
+```
+
+`fr2027` permet de suivre l'élection présidentielle française de 2027 (premier
+tour le 18 avril 2027, second tour le 2 mai 2027) depuis R : où en est la
+course, comment se comparent deux candidats ou plus, ce que disent les
+sondages, ce qui pourrait se passer le jour du vote, et ce qui changerait si,
+par exemple, un candidat se retirait. Il s'adresse aux journalistes, aux
+étudiants, aux chercheurs et à tous les curieux, en français comme en anglais
+(*an English version of this guide is available: "Getting started"*).
+
+Les chiffres viennent du projet [FR2027 Electoral Climate](https://fr2027-electoral-climate.netlify.app/),
+qui recense les sondages nationaux publiés, en calcule une moyenne et une
+prévision, et publie les résultats chaque semaine. Le package télécharge ces
+tableaux ; il ne collecte pas de données et n'estime pas de modèle lui-même.
+
+> **À propos des chiffres de cette page.** Ce guide utilise les données de
+> démonstration fournies avec le package (`fr_demo()`) : des candidats fictifs
+> `cand_a` à `cand_k` (affichés A à K), des instituts fictifs, des événements
+> inventés. Rien de tout cela n'est un vrai sondage ni une vraie prévision, et
+> chaque sortie et chaque graphique le signale. Avec les vraies données, le même
+> code donne les vrais chiffres.
+
+```{r}
+library(fr2027)
+```
+
+## 1. Récupérer les données
+
+```{r}
+fr_update(fr_demo())   # les données de démonstration ; fr_update() seul télécharge les vraies
+fr_info()
+```
+
+Sans argument, `fr_update()` télécharge la dernière version hebdomadaire
+publiée sur <https://github.com/malouche/fr2027-data/releases>. Relancez-le
+quand vous voulez des chiffres à jour. Il ne remplace votre copie locale que
+lorsque tous les fichiers sont arrivés : un téléchargement interrompu ne vous
+laisse jamais avec un mélange d'anciennes et de nouvelles données.
+
+## 2. Choisir la langue
+
+Les sorties, les titres des graphiques et les messages suivent
+`fr_language()`. Les tableaux renvoyés gardent les mêmes noms de colonnes dans
+les deux langues : un script fonctionne quelle que soit la langue choisie.
+
+```{r, eval = FALSE}
+fr_language("fr")   # en français
+fr_language("en")   # in English
+```
+
+Pour que le package démarre toujours en français, ajoutez
+`options(fr2027.lang = "fr")` à votre fichier `.Rprofile`.
+
+## 3. La course en bref
+
+```{r}
+fr_snapshot()
+```
+
+## 4. Comparer des candidats
+
+`fr_compare()` met deux candidats ou plus côte à côte. On peut les désigner
+par leur identifiant, leur nom ou leur nom court, en majuscules ou en
+minuscules, avec ou sans accents (avec les vraies données, `"Le Pen"`,
+`"melenchon"` ou `"Édouard Philippe"` fonctionnent tous).
+
+```{r}
+x <- fr_compare(c("A", "B", "C"))
+x
+```
+
+« Qui arrive devant » compte la part des élections simulées où un candidat
+devance l'autre. Comme tous les candidats sont simulés ensemble, cela tient
+compte du fait que les scores de rivaux évoluent ensemble, ce que ne permet pas
+une simple comparaison de deux intervalles.
+
+Les tableaux derrière la sortie sont dans le résultat :
+
+```{r}
+x$head_to_head
+```
+
+Et `plot()` trace les moyennes et les sondages des candidats :
+
+```{r compare-plot}
+plot(x)
+```
+
+## 5. Des graphiques prêts à publier
+
+Chaque graphique est un objet [ggplot2](https://ggplot2.tidyverse.org) aux
+couleurs des candidats, avec une légende qui cite les sources et la date des
+données, comme l'exige la licence. Enregistrez-le avec `ggplot2::ggsave()`.
+
+```{r forecast-share}
+fr_plot_forecast("share")
+```
+
+```{r forecast-qualify}
+fr_plot_forecast("qualify")
+```
+
+```{r history}
+fr_plot_history("win")
+```
+
+```{r runoff}
+fr_plot_runoff()
+```
+
+## 6. Scénarios : et si... ?
+
+`fr_scenario()` part d'un échantillon d'élections simulées et applique vos
+hypothèses à chacune : un candidat se retire (et ses électeurs se reportent
+sur d'autres), un candidat gagne ou perd des points, ou un duel donné accède
+au second tour.
+
+```{r}
+s <- fr_scenario(drop = "C")
+s
+```
+
+```{r scenario-plot}
+plot(s)
+```
+
+```{r}
+# préciser les reports de voix ; "other" regroupe les petits candidats
+fr_scenario(drop = "C", transfer = list(C = c(B = 0.3, D = 0.5, other = 0.2)))
+# un déplacement des intentions de vote, en points
+fr_scenario(shift = c(A = -3, C = 2))
+# conditionner sur un duel de second tour
+fr_scenario(finalists = c("A", "C"))
+```
+
+Un scénario est un calcul sur des scores simulés, pas une nouvelle estimation
+du modèle : les probabilités de victoire au second tour ne changent pas quand
+un candidat se retire, un duel que le modèle de second tour ne couvre pas
+reçoit une valeur par défaut (la sortie indique la part de probabilité
+concernée), et un duel vu dans moins de 30 simulations est refusé. Voir
+`?fr_scenario`.
+
+## 7. Les tableaux eux-mêmes
+
+Toutes ces fonctions reposent sur des tableaux que vous pouvez interroger
+directement :
+
+```{r}
+head(fr_polls(candidate = "A", since = "2026-11-01")[, c("fieldwork_end", "pollster", "share")])
+fr_forecast(target = "win", source = "polls")[1:4, c("candidate_id", "value")]
+head(fr_runoff(polled = TRUE)[, c("pairing_id", "p_pairing", "p_a_wins")])
+```
+
+`fr_candidates()`, `fr_poll_average()`, `fr_forecast_history()` et
+`fr_events()` complètent l'ensemble. Les noms de colonnes sont en anglais :
+`share` (score), `pollster` (institut), `fieldwork_end` (fin du terrain),
+`p_qualify` (probabilité d'accéder au second tour), `p_win` (d'être élu).
+
+## 8. Utiliser les résultats
+
+`fr_export()` enregistre un tableau, ou tous les tableaux d'une comparaison ou
+d'un scénario, au format CSV, avec à côté une note sur les sources et la
+licence (`..._LISEZMOI.txt`). `excel = TRUE` écrit le format qu'Excel en
+français ouvre directement (point-virgule, virgule décimale).
+
+```{r, eval = FALSE}
+fr_export(x, "comparaison.csv", excel = TRUE)
+```
+
+`fr_cite()` donne la référence des données utilisées, la mention à placer
+sous un graphique et ce que demande la licence :
+
+```{r}
+fr_cite()
+```
+
+## Ce que le package ne contient pas
+
+* Ni cotes des marchés de prédiction, ni estimations tirées de ces cotes, ni
+  données ACLED : leurs conditions d'utilisation ne le permettent pas.
+* Rien pendant la période d'interdiction de publication des sondages qui
+  précède chaque tour (loi n° 77-808 du 19 juillet 1977) : le projet ne publie
+  rien pendant cette période, le package montre donc les dernières données
+  publiées avant elle.
+* Les chiffres sont des estimations de modèle avec leur incertitude, pas des
+  pronostics sur lesquels parier.
+
+```{r, include = FALSE}
+options(old)
+```

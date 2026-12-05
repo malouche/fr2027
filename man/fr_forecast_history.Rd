@@ -7,7 +7,9 @@
 fr_forecast_history(candidate = NULL, since = NULL, until = NULL)
 }
 \arguments{
-\item{candidate}{Optional vector of candidate identifiers.}
+\item{candidate}{Optional vector of candidates: identifiers (\code{"lepen_marine"}),
+names (\code{"Marine Le Pen"}) or short names (\code{"Le Pen"}), in any case, with or
+without accents. An unambiguous part of a name also works (\code{"melenchon"}).}
 
 \item{since, until}{Optional dates (\code{Date} or \code{"YYYY-MM-DD"}) bounding the
 fieldwork end date.}

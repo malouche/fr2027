@@ -19,7 +19,7 @@
 #' * with `finalists`, results are conditional on that pairing and the
 #'   remaining uncertainty is only the run-off.
 #'
-#' @param drop Candidate identifiers who do not run. Their share is
+#' @param drop Candidates who do not run (identifiers or names, as in [fr_polls()]). Their share is
 #'   redistributed to the remaining candidates.
 #' @param transfer Optional named list giving, for a dropped candidate, the
 #'   named weights of where their votes go, for example
@@ -39,18 +39,31 @@
 #'   (probability of each finalist pairing), `n_used` and `n_total` (simulations
 #'   kept and available), `as_of` and `call`.
 #' @examples
-#' \dontrun{
-#' fr_update("path/to/dashboard/data")
-#' s <- fr_scenario(drop = "retailleau_bruno")
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
+#' fr_update(fr_demo(), quiet = TRUE)     # fictional demo data
+#' s <- fr_scenario(drop = "cand_c")
 #' s
 #' plot(s)
-#' fr_scenario(finalists = c("lepen_marine", "philippe_edouard"))
-#' }
+#' fr_scenario(finalists = c("cand_a", "cand_c"))
+#' options(old)
 #' @export
 fr_scenario <- function(drop = NULL, transfer = NULL, shift = NULL, finalists = NULL,
                         runoff_default = 0.5) {
   smp <- .fr_sample()
   ro <- fr_runoff()
+  # accept names as well as identifiers
+  cd <- fr_candidates()
+  ids <- function(v) if (is.null(v)) NULL else .fr_ids(v, cd)
+  drop <- ids(drop)
+  finalists <- ids(finalists)
+  if (!is.null(shift)) names(shift) <- ids(names(shift))
+  if (!is.null(transfer)) {
+    names(transfer) <- ids(names(transfer))
+    transfer <- lapply(transfer, function(w) {
+      nm <- names(w); real <- nm != "other"
+      nm[real] <- ids(nm[real]); stats::setNames(w, nm)
+    })
+  }
   cands <- colnames(smp$S)[colnames(smp$S) != "other"]
   chk <- function(ids, what) {
     bad <- setdiff(ids, cands)
@@ -98,36 +111,52 @@ fr_scenario <- function(drop = NULL, transfer = NULL, shift = NULL, finalists = 
 }
 
 #' @export
-print.fr_scenario <- function(x, digits = 3, ...) {
-  cat("fr2027 scenario, simulated forecast as of ", x$as_of, "\n", sep = "")
+print.fr_scenario <- function(x, ...) {
+  .fr_demo_banner()
+  cat(.tr("p_scen_title"), "\n", sep = "")
   cat("  ", deparse(x$call, width.cutoff = 100)[1], "\n", sep = "")
-  cat("  simulations used: ", x$n_used, " of ", x$n_total,
-      if (x$conditional) "  (conditional on the finalists: probabilities are conditional)", "\n\n", sep = "")
+  cat("  ", .tr("data_as_of", .fmt_date(x$as_of)), if (.fr_lang() == "fr") " ; " else "; ", x$n_used, "/", x$n_total, " simulations",
+      if (x$conditional) (if (.fr_lang() == "fr") " (conditionnel au duel choisi)" else " (conditional on the chosen pairing)"),
+      "\n\n", sep = "")
   s <- x$summary
-  s <- s[s$p_qualify >= 0.005 | s$p_win >= 0.005, ]
-  out <- data.frame(candidate = s$candidate_id,
-                    share = round(s$share_mean, 1), p_first = round(s$p_first, digits),
-                    p_qualify = round(s$p_qualify, digits), p_win = round(s$p_win, digits),
-                    p_win_base = round(s$p_win_base, digits), change = round(s$d_p_win, digits))
-  print(out, row.names = FALSE)
+  s <- s[s$p_qualify >= 0.005 | s$p_win >= 0.005 | s$p_win_base >= 0.005, ]
+  out <- data.frame(.fr_label(s$candidate_id), .fmt_pct(s$share_mean), .fmt_prob(s$p_qualify),
+                    .fmt_prob(s$p_win_base), .fmt_prob(s$p_win), .fmt_pts(100 * s$d_p_win, 0))
+  names(out) <- c(.tr("h_candidate"), .tr("h_share"), .tr("h_qualify"),
+                  paste(.tr("h_win"), "-", .tr("h_baseline")), paste(.tr("h_win"), "-", .tr("h_scenario")),
+                  .tr("h_change"))
+  .fr_print_table(out)
   w <- attr(x$summary, "unmodelled_mass")
   if (!is.null(w) && w > 0.001) {
-    cat("\nNote: ", sprintf("%.1f%%", 100 * w),
-        " of run-off probability rests on pairings the fit does not cover (default used).\n", sep = "")
+    cat("\n", if (.fr_lang() == "fr")
+      sprintf("Note : %s de la probabilit\u00e9 de second tour repose sur des duels non couverts par le mod\u00e8le (valeur par d\u00e9faut).", .fmt_pct(100 * w))
+      else sprintf("Note: %s of run-off probability rests on pairings the fit does not cover (default used).", .fmt_pct(100 * w)),
+      "\n", sep = "")
   }
+  cat("\n", .tr("p_scen_sub"), "\n", sep = "")
   invisible(x)
 }
 
 #' @export
 plot.fr_scenario <- function(x, n = 6, ...) {
-  s <- x$summary[order(-pmax(x$summary$p_win, x$summary$p_win_base)), ][seq_len(min(n, nrow(x$summary))), ]
-  m <- rbind(base = s$p_win_base, scenario = s$p_win)
-  colnames(m) <- s$candidate_id
-  op <- graphics::par(mar = c(8, 4, 3, 1)); on.exit(graphics::par(op))
-  graphics::barplot(m, beside = TRUE, las = 2, ylim = c(0, 1), col = c("grey70", "#0072B2"),
-                    ylab = "P(elected)", main = "Probability of winning: baseline vs scenario",
-                    legend.text = TRUE, args.legend = list(x = "topright", bty = "n"), ...)
-  invisible(x)
+  s <- x$summary[order(-pmax(x$summary$p_win, x$summary$p_win_base)), ]
+  s <- s[pmax(s$p_win, s$p_win_base) >= 0.005, ]           # leave out who has no chance in either
+  s <- s[seq_len(min(n, nrow(s))), ]
+  lev <- .fr_label(s$candidate_id)
+  d <- data.frame(candidate = factor(rep(lev, 2), levels = rev(lev)),
+                  which = factor(rep(c(.tr("h_baseline"), .tr("h_scenario")), each = nrow(s)),
+                                 levels = c(.tr("h_scenario"), .tr("h_baseline"))),
+                  p = c(s$p_win_base, s$p_win))
+  ggplot2::ggplot(d, ggplot2::aes(x = .data$p, y = .data$candidate, fill = .data$which)) +
+    ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.75) +
+    ggplot2::geom_text(ggplot2::aes(label = .fmt_prob(.data$p)), position = ggplot2::position_dodge(width = 0.8),
+                       hjust = -0.15, size = 3.3) +
+    ggplot2::scale_fill_manual(values = stats::setNames(c("grey70", "#0072B2"), c(.tr("h_baseline"), .tr("h_scenario"))),
+                               breaks = c(.tr("h_baseline"), .tr("h_scenario"))) +
+    ggplot2::scale_x_continuous(labels = .lab_prob, limits = c(0, 1.08), breaks = seq(0, 1, 0.25)) +
+    ggplot2::labs(title = .tr("p_scen_title"), subtitle = paste0(deparse(x$call, width.cutoff = 100)[1], "\n", .tr("p_scen_sub")),
+                  x = .tr("p_prob"), y = NULL, caption = .fr_caption()) +
+    .fr_theme()
 }
 
 # ---- internals -------------------------------------------------------------

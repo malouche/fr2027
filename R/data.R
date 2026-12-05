@@ -12,7 +12,9 @@ fr_candidates <- function() .fr_read("candidates")
 #' One row per poll wave, hypothesis and candidate (long format). Source: the
 #' Wikipedia poll tables (CC BY-SA 4.0), see [fr_sources()].
 #'
-#' @param candidate Optional vector of candidate identifiers.
+#' @param candidate Optional vector of candidates: identifiers (`"lepen_marine"`),
+#'   names (`"Marine Le Pen"`) or short names (`"Le Pen"`), in any case, with or
+#'   without accents. An unambiguous part of a name also works (`"melenchon"`).
 #' @param pollster Optional vector of pollster names.
 #' @param since,until Optional dates (`Date` or `"YYYY-MM-DD"`) bounding the
 #'   fieldwork end date.
@@ -21,7 +23,7 @@ fr_candidates <- function() .fr_read("candidates")
 #' @export
 fr_polls <- function(candidate = NULL, pollster = NULL, since = NULL, until = NULL) {
   x <- .fr_read("polls_observed", c("fieldwork_end", "fieldwork_start"))
-  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, candidate), ]
+  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, .fr_ids(candidate)), ]
   if (!is.null(pollster)) x <- x[.fr_match(x$pollster, pollster, "pollster"), ]
   if (!is.null(since)) x <- x[x$fieldwork_end >= as.Date(since), ]
   if (!is.null(until)) x <- x[x$fieldwork_end <= as.Date(until), ]
@@ -38,7 +40,7 @@ fr_polls <- function(candidate = NULL, pollster = NULL, since = NULL, until = NU
 #' @export
 fr_poll_average <- function(candidate = NULL, since = NULL, until = NULL) {
   x <- .fr_read("polls_average", c("date", "fitted_on"))
-  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, candidate), ]
+  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, .fr_ids(candidate)), ]
   if (!is.null(since)) x <- x[x$date >= as.Date(since), ]
   if (!is.null(until)) x <- x[x$date <= as.Date(until), ]
   x[order(x$date, x$candidate_id), ]
@@ -53,14 +55,14 @@ fr_poll_average <- function(candidate = NULL, since = NULL, until = NULL) {
 #'   run-off) and `"win"` (probability of being elected).
 #' @param source One or more of `"polls"`, `"markets"`, `"pool"`. Market-based
 #'   rows are model-derived beliefs, never raw prices.
-#' @param candidate Optional vector of candidate identifiers.
+#' @inheritParams fr_polls
 #' @return A data frame with `value` and, when available, `sd` and quantiles.
 #' @export
 fr_forecast <- function(target = NULL, source = NULL, candidate = NULL) {
   x <- .fr_read("forecast_latest", c("forecast_date", "as_of"))
   if (!is.null(target)) x <- x[x$target %in% match.arg(target, c("share", "first", "qualify", "win"), several.ok = TRUE), ]
   if (!is.null(source)) x <- x[x$source %in% match.arg(source, c("polls", "markets", "pool"), several.ok = TRUE), ]
-  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, candidate), ]
+  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, .fr_ids(candidate)), ]
   x$sha256 <- NULL
   x[order(x$target, x$source, -x$value), ]
 }
@@ -75,7 +77,7 @@ fr_forecast <- function(target = NULL, source = NULL, candidate = NULL) {
 #' @export
 fr_forecast_history <- function(candidate = NULL, since = NULL, until = NULL) {
   x <- .fr_read("forecast_evolution", "date")
-  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, candidate), ]
+  if (!is.null(candidate)) x <- x[.fr_match(x$candidate_id, .fr_ids(candidate)), ]
   if (!is.null(since)) x <- x[x$date >= as.Date(since), ]
   if (!is.null(until)) x <- x[x$date <= as.Date(until), ]
   x[order(x$date, x$candidate_id), ]
