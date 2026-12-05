@@ -19,7 +19,8 @@ test_that("fr_data_dir sets the folder for the session", {
   fr_update(fr_demo(), quiet = TRUE)
   expect_true(file.exists(file.path(d, "manifest.json")))
   fr_data_dir(old)
-  expect_identical(fr_data_dir(), old)
+  same <- function(p) normalizePath(p, winslash = "/", mustWork = FALSE)   # Windows: / vs \\
+  expect_identical(same(fr_data_dir()), same(old))
 })
 
 test_that("the update message says what was loaded, where, and warns when real data are replaced", {
