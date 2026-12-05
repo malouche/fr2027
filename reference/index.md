@@ -26,6 +26,22 @@ A brief, comparisons and the language of the output.
 - [`fr_language()`](https://malouche.github.io/fr2027/reference/fr_language.md)
   : Choose the language of the package: French or English
 
+## Pollsters, momentum, attention
+
+How the pollsters compare, who is moving and how fast, where public
+attention goes (needs the latest data release).
+
+- [`fr_pollsters()`](https://malouche.github.io/fr2027/reference/fr_pollsters.md)
+  [`plot(`*`<fr_pollsters>`*`)`](https://malouche.github.io/fr2027/reference/fr_pollsters.md)
+  : Pollsters: house effects, agreement and scatter
+- [`fr_trend()`](https://malouche.github.io/fr2027/reference/fr_trend.md)
+  [`plot(`*`<fr_trend>`*`)`](https://malouche.github.io/fr2027/reference/fr_trend.md)
+  : Momentum: who is rising, who is falling, and how fast
+- [`fr_attention()`](https://malouche.github.io/fr2027/reference/fr_attention.md)
+  : Public attention: Wikipedia page views of the candidates
+- [`fr_plot_attention()`](https://malouche.github.io/fr2027/reference/fr_plot_attention.md)
+  : Chart of public attention
+
 ## Charts
 
 - [`fr_plot_polls()`](https://malouche.github.io/fr2027/reference/fr_plot.md)

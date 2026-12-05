@@ -99,14 +99,14 @@ it never touches your own data.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="fu"><a href="../reference/fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>   <span class="co"># the demo data; fr_update() alone downloads the real data</span></span>
 <span><span class="co">#&gt; fr2027: fictional demo data loaded (candidates A to K, not real results; as of 30 November 2026). For a quick tour of the package: fr_tour(). For the real data: fr_update().</span></span>
-<span><span class="co">#&gt; Stored in: /tmp/RtmpZhCKX0/fr2027_vignette_1d7a2e20d0b8 (choose another folder with fr_data_dir("...")).</span></span>
+<span><span class="co">#&gt; Stored in: /tmp/RtmpiQzyQH/fr2027_vignette_1dc6359b87e9 (choose another folder with fr_data_dir("...")).</span></span>
 <span><span class="fu"><a href="../reference/fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
 <span><span class="co">#&gt;   fr2027                                                      </span></span>
 <span><span class="co">#&gt;   source          Fictional demo data                         </span></span>
 <span><span class="co">#&gt;   forecast as of  30 November 2026 (5 days ago)               </span></span>
-<span><span class="co">#&gt;   retrieved       2026-12-05T07:21:56+0000                    </span></span>
-<span><span class="co">#&gt;   folder          /tmp/RtmpZhCKX0/fr2027_vignette_1d7a2e20d0b8</span></span>
+<span><span class="co">#&gt;   retrieved       2026-12-05T07:51:37+0000                    </span></span>
+<span><span class="co">#&gt;   folder          /tmp/RtmpiQzyQH/fr2027_vignette_1dc6359b87e9</span></span>
 <span><span class="co">#&gt;   scenarios       available</span></span></code></pre></div>
 <p>The data are kept in R’s standard folder for package data. To keep
 them in a folder you choose, set it before downloading; to use it every
@@ -249,7 +249,7 @@ one with <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" cla
 <p><img src="fr2027_files/figure-html/runoff-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level2">
-<h2 id="scenarios-what-if">7. Scenarios: what if…?<a class="anchor" aria-label="anchor" href="#scenarios-what-if"></a>
+<h2 id="scenarios-what-if">8. Scenarios: what if…?<a class="anchor" aria-label="anchor" href="#scenarios-what-if"></a>
 </h2>
 <p><code><a href="../reference/fr_scenario.html">fr_scenario()</a></code> starts from a joint sample of simulated
 election-day results and applies your hypotheses to every simulation: a
@@ -321,7 +321,7 @@ printout says how much probability rests on it), and a pairing seen in
 fewer than 30 simulations is refused. See <code><a href="../reference/fr_scenario.html">?fr_scenario</a></code>.</p>
 </div>
 <div class="section level2">
-<h2 id="the-tables-themselves">8. The tables themselves<a class="anchor" aria-label="anchor" href="#the-tables-themselves"></a>
+<h2 id="the-tables-themselves">9. The tables themselves<a class="anchor" aria-label="anchor" href="#the-tables-themselves"></a>
 </h2>
 <p>Every function above is built on tables you can query directly:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
@@ -351,7 +351,7 @@ fewer than 30 simulations is refused. See <code><a href="../reference/fr_scenari
 the set.</p>
 </div>
 <div class="section level2">
-<h2 id="use-it-in-your-work">9. Use it in your work<a class="anchor" aria-label="anchor" href="#use-it-in-your-work"></a>
+<h2 id="use-it-in-your-work">10. Use it in your work<a class="anchor" aria-label="anchor" href="#use-it-in-your-work"></a>
 </h2>
 <p><code><a href="../reference/fr_export.html">fr_export()</a></code> saves a table, or every table of a
 comparison or scenario, as CSV, with a note on the sources and the

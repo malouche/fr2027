@@ -40,9 +40,16 @@ fr_data_dir()                                  # where the data are now
 old <- fr_data_dir(file.path(tempdir(), "fr2027-data"))
 fr_update(fr_demo(), quiet = TRUE)
 list.files(fr_data_dir())
-#>  [1] "candidates.csv"         "events.csv"             "forecast_evolution.csv"
-#>  [4] "forecast_latest.csv"    "manifest.json"          "metadata.json"         
-#>  [7] "polls_average.csv"      "polls_observed.csv"     "runoff_scenarios.csv"  
-#> [10] "runoff_share.csv"       "sample_meta.json"       "simulation_sample.csv" 
+#>  [1] "attention.csv"           "candidates.csv"         
+#>  [3] "changes.csv"             "dynamics_chances.csv"   
+#>  [5] "dynamics_speed.csv"      "dynamics_switch.csv"    
+#>  [7] "events.csv"              "forecast_evolution.csv" 
+#>  [9] "forecast_latest.csv"     "manifest.json"          
+#> [11] "metadata.json"           "polls_average.csv"      
+#> [13] "polls_observed.csv"      "pollster_agreement.csv" 
+#> [15] "pollster_dispersion.csv" "pollster_house.csv"     
+#> [17] "pollster_latest.csv"     "runoff_scenarios.csv"   
+#> [19] "runoff_share.csv"        "sample_meta.json"       
+#> [21] "simulation_sample.csv"  
 fr_data_dir(old)                               # back to the previous folder
 ```

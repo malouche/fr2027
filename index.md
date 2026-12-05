@@ -68,6 +68,9 @@ data, use `"A"` to `"K"` (or `cand_a` to `cand_k`).
 | What do the polls say? | [`fr_polls()`](https://malouche.github.io/fr2027/reference/fr_polls.md), [`fr_poll_average()`](https://malouche.github.io/fr2027/reference/fr_poll_average.md), [`fr_plot_polls()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
 | What could happen on election day? | [`fr_forecast()`](https://malouche.github.io/fr2027/reference/fr_forecast.md), [`fr_plot_forecast()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
 | How has the forecast moved? | [`fr_forecast_history()`](https://malouche.github.io/fr2027/reference/fr_forecast_history.md), [`fr_plot_history()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
+| Do the pollsters differ from each other? | [`fr_pollsters()`](https://malouche.github.io/fr2027/reference/fr_pollsters.md), then [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
+| Who is rising or falling, and how fast? | [`fr_trend()`](https://malouche.github.io/fr2027/reference/fr_trend.md), then [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
+| Where is public attention? (Wikipedia page views) | [`fr_attention()`](https://malouche.github.io/fr2027/reference/fr_attention.md), [`fr_plot_attention()`](https://malouche.github.io/fr2027/reference/fr_plot_attention.md) |
 | Which run-offs are likely? | [`fr_runoff()`](https://malouche.github.io/fr2027/reference/fr_runoff.md), [`fr_plot_runoff()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
 | What if…? (withdrawal, vote transfers, shift, given run-off) | [`fr_scenario()`](https://malouche.github.io/fr2027/reference/fr_scenario.md), then [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
 | Save the results, credit the sources | [`fr_export()`](https://malouche.github.io/fr2027/reference/fr_export.md), [`fr_cite()`](https://malouche.github.io/fr2027/reference/fr_cite.md) |

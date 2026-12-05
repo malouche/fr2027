@@ -38,25 +38,22 @@
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="fr2027-0009000">fr2027 0.0.0.9000<a class="anchor" aria-label="anchor" href="#fr2027-0009000"></a></h2>
 <div class="section level3">
 <h3 id="for-readers-in-french-or-english-0-0-0-9000">For readers, in French or English<a class="anchor" aria-label="anchor" href="#for-readers-in-french-or-english-0-0-0-9000"></a></h3>
-<ul><li>The first data release is published at <a href="https://github.com/malouche/fr2027-data/releases" class="external-link uri">https://github.com/malouche/fr2027-data/releases</a>: <code><a href="../reference/fr_update.html">fr_update()</a></code> with no argument downloads it (polls model only, no market estimates).</li>
-<li>
-<code><a href="../reference/fr_tour.html">fr_tour()</a></code> uses the real data when they are already on your computer (read only), and the fictional demo otherwise.</li>
-<li>
-<code><a href="../reference/fr_tour.html">fr_tour()</a></code>: a quick tour of the main features on the demo data, step by step, on a temporary copy that leaves your own data alone.</li>
-<li>
-<code>fr_data_dir("path")</code> chooses the folder where the data are kept. <code><a href="../reference/fr_update.html">fr_update()</a></code> now says what it loaded (demo or real data) and where, and warns when demo data replace real data; <code><a href="../reference/fr_info.html">fr_info()</a></code> prints in the chosen language.</li>
-<li>
-<code><a href="../reference/fr_language.html">fr_language()</a></code> switches printouts, chart labels and messages between French and English. Numbers and dates follow the language (<code>25,6 %</code>, <code>3 décembre 2026</code>) whatever the computer’s locale; returned tables keep the same column names in both languages.</li>
-<li>
-<code><a href="../reference/fr_snapshot.html">fr_snapshot()</a></code>: the race at a glance (forecast for the leading candidates, most likely run-off, movers, recent polls).</li>
-<li>
-<code><a href="../reference/fr_compare.html">fr_compare()</a></code>: two or more candidates side by side: poll average today and its change, recent polls, election-day forecast, how often one finishes ahead of the other in the simulated first round, and their run-off.</li>
-<li>Charts ready to publish, as ggplot2 objects in the candidates’ colours with a caption that credits the sources: <code><a href="../reference/fr_plot.html">fr_plot_polls()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_forecast()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_history()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_runoff()</a></code>, and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for comparisons and scenarios. With the demo data, charts and printouts say the data are fictional.</li>
-<li>
-<code><a href="../reference/fr_export.html">fr_export()</a></code> writes CSV files (optionally in the format a French Excel opens) with a note on the sources and the licence; <code><a href="../reference/fr_cite.html">fr_cite()</a></code> gives the reference, the credit line and what the licence asks.</li>
-<li>Candidates can be named by identifier, name or short name, in any case, with or without accents, in every function.</li>
-<li>French guide (“Prise en main”) next to the English one.</li>
-<li>ggplot2 is now a dependency.</li>
+<ul><li><p><code><a href="../reference/fr_pollsters.html">fr_pollsters()</a></code>: house effects of each pollster (only the clear ones are listed), whether pollsters agree on the order of the leaders, whether past polls scattered more than chance, and each pollster’s latest poll; with a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</p></li>
+<li><p><code><a href="../reference/fr_trend.html">fr_trend()</a></code>: speed of the poll average in points per week with its interval, chances moving faster than usual, 7/14/30-day changes (clear or not), and whether the order of two neighbours could still flip; with a <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>.</p></li>
+<li><p><code><a href="../reference/fr_attention.html">fr_attention()</a></code> and <code><a href="../reference/fr_plot_attention.html">fr_plot_attention()</a></code>: daily Wikipedia page views of the candidates (CC0), as observed counts, not a poll.</p></li>
+<li><p>These need the new tables of the data release. An older local copy keeps working; the new functions then ask you to run <code><a href="../reference/fr_update.html">fr_update()</a></code>.</p></li>
+<li><p>The first data release is published at <a href="https://github.com/malouche/fr2027-data/releases" class="external-link uri">https://github.com/malouche/fr2027-data/releases</a>: <code><a href="../reference/fr_update.html">fr_update()</a></code> with no argument downloads it (polls model only, no market estimates).</p></li>
+<li><p><code><a href="../reference/fr_tour.html">fr_tour()</a></code> uses the real data when they are already on your computer (read only), and the fictional demo otherwise.</p></li>
+<li><p><code><a href="../reference/fr_tour.html">fr_tour()</a></code>: a quick tour of the main features on the demo data, step by step, on a temporary copy that leaves your own data alone.</p></li>
+<li><p><code>fr_data_dir("path")</code> chooses the folder where the data are kept. <code><a href="../reference/fr_update.html">fr_update()</a></code> now says what it loaded (demo or real data) and where, and warns when demo data replace real data; <code><a href="../reference/fr_info.html">fr_info()</a></code> prints in the chosen language.</p></li>
+<li><p><code><a href="../reference/fr_language.html">fr_language()</a></code> switches printouts, chart labels and messages between French and English. Numbers and dates follow the language (<code>25,6 %</code>, <code>3 décembre 2026</code>) whatever the computer’s locale; returned tables keep the same column names in both languages.</p></li>
+<li><p><code><a href="../reference/fr_snapshot.html">fr_snapshot()</a></code>: the race at a glance (forecast for the leading candidates, most likely run-off, movers, recent polls).</p></li>
+<li><p><code><a href="../reference/fr_compare.html">fr_compare()</a></code>: two or more candidates side by side: poll average today and its change, recent polls, election-day forecast, how often one finishes ahead of the other in the simulated first round, and their run-off.</p></li>
+<li><p>Charts ready to publish, as ggplot2 objects in the candidates’ colours with a caption that credits the sources: <code><a href="../reference/fr_plot.html">fr_plot_polls()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_forecast()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_history()</a></code>, <code><a href="../reference/fr_plot.html">fr_plot_runoff()</a></code>, and <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> for comparisons and scenarios. With the demo data, charts and printouts say the data are fictional.</p></li>
+<li><p><code><a href="../reference/fr_export.html">fr_export()</a></code> writes CSV files (optionally in the format a French Excel opens) with a note on the sources and the licence; <code><a href="../reference/fr_cite.html">fr_cite()</a></code> gives the reference, the credit line and what the licence asks.</p></li>
+<li><p>Candidates can be named by identifier, name or short name, in any case, with or without accents, in every function.</p></li>
+<li><p>French guide (“Prise en main”) next to the English one.</p></li>
+<li><p>ggplot2 is now a dependency.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="earlier-in-this-version-0-0-0-9000">Earlier in this version<a class="anchor" aria-label="anchor" href="#earlier-in-this-version-0-0-0-9000"></a></h3>
