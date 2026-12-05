@@ -1,55 +1,67 @@
 # fr2027
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865572.svg)](https://doi.org/10.5281/zenodo.24865572)
-
 [![R-CMD-check](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml)
 
-Follow the 2027 French presidential election from R (first round 18 April 2027,
-run-off 2 May 2027): where the race stands, how candidates compare, what the
-polls say, what could happen on election day, and what would change if a
-candidate withdrew. For journalists, students, researchers and citizens, in
-**English and French**. *Version française plus bas.*
+**Understand the 2027 French presidential election, and make your own
+comparisons, from R.** Where the race stands, how candidates compare, what the
+polls say, who is rising, what could happen on election day, and what would
+change if a candidate withdrew, with charts ready to publish and the sources
+credited. In **English and French** (*version française plus bas*).
 
-The data come from the [FR2027 Electoral Climate](https://fr2027-electoral-climate.netlify.app/)
-project (published national polls, a poll average and a forecast, updated
-weekly). Documentation: <https://malouche.github.io/fr2027/>.
+For journalists, politicians' teams, students, researchers and citizens. First
+round 18 April 2027, run-off 2 May 2027.
 
-> **Status: development version.** The first data release is out
-> ([fr2027-data](https://github.com/malouche/fr2027-data/releases), polls
-> model only): `fr_update()` downloads it, and a new one follows every week.
-> No internet, or want to try it first? `fr_tour()` runs on fictional demo data.
-
-## Install
+## Try it in two minutes
 
 ```r
-# install.packages("remotes")
-remotes::install_github("malouche/fr2027")
-```
+install.packages("pak"); pak::pak("malouche/fr2027")   # restart R first if fr2027 is loaded
 
-## Try it in one line
-
-```r
-fr2027::fr_tour()      # a quick tour of the main features, on fictional demo data
-```
-
-The tour works on a temporary copy and leaves your own data alone.
-
-## In five lines
-
-```r
 library(fr2027)
-fr_update()                                # the latest data
+fr_tour()        # a guided tour on fictional demo data: nothing to download
+```
+
+Then with the real, weekly-updated data:
+
+```r
+fr_update()                                # download the latest data
 fr_snapshot()                              # the race at a glance
 fr_compare(c("Le Pen", "Philippe"))        # two candidates side by side
 fr_plot_forecast("win")                    # a chart ready to publish
 fr_scenario(drop = "Retailleau")           # what if a candidate withdrew?
 ```
 
+## What it looks like
+
+*(Charts below use the package's fictional demo data, so they never go out of
+date. With `fr_update()` you get the same charts for the real candidates.)*
+
+| The chance of being elected | A scenario: what if a candidate drops out? |
+|---|---|
+| <img src="man/figures/forecast-win.png" width="100%" alt="Bar chart of the chance of being elected"> | <img src="man/figures/scenario.png" width="100%" alt="Baseline and scenario compared"> |
+| **Polls and their average** | **Who is rising, and how fast?** |
+| <img src="man/figures/polls.png" width="100%" alt="Polls and poll average over time"> | <img src="man/figures/trend.png" width="100%" alt="Speed of the poll average with intervals"> |
+
+## Why use it
+
+- **Made for comparison.** Name candidates as you would say them (`"Le Pen"`,
+  `"melenchon"`), in any case, with or without accents.
+- **Honest about uncertainty.** Intervals everywhere; moves are flagged *clear*
+  only when they go beyond the polling noise.
+- **Credit built in.** Every chart carries its source, licence and data date;
+  `fr_cite()` gives the exact wording.
+- **Fits your workflow.** Tidy data frames, ggplot2 charts, and exports for
+  Excel (`fr_export(..., excel = TRUE)` opens directly in a French Excel).
+- **Bilingual.** `fr_language("fr")` switches printouts, charts and messages.
+- **Reproducible.** Pin a release by its date to rerun an analysis later.
+
+The data come from the [FR2027 Electoral Climate](https://fr2027-electoral-climate.netlify.app/)
+project (published national polls, a poll average and a forecast, updated
+weekly). Documentation: <https://malouche.github.io/fr2027/>.
+
 The data are kept in R's standard folder for package data; to keep them where
 you choose, run `fr_data_dir("~/Documents/fr2027-data")` before `fr_update()`.
-Candidates can be named by identifier, name or short name, with or without
-accents. The examples on this page use real names; with the demo data, use
-`"A"` to `"K"` (or `cand_a` to `cand_k`).
+With the demo data, name candidates `"A"` to `"K"` (or `cand_a` to `cand_k`).
 
 ## What you can do
 
