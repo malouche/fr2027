@@ -1,5 +1,7 @@
 # fr2027
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865572.svg)](https://doi.org/10.5281/zenodo.24865572)
+
 [![R-CMD-check](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml)
 
 Follow the 2027 French presidential election from R (first round 18 April 2027,

@@ -5,6 +5,7 @@ type: software
 version: 0.1.0
 date-released: 2026-12-05
 license: MIT
+doi: 10.5281/zenodo.24865572
 repository-code: "https://github.com/malouche/fr2027"
 url: "https://malouche.github.io/fr2027/"
 authors:
