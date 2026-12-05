@@ -1,0 +1,14 @@
+{
+  "title": "fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election",
+  "upload_type": "software",
+  "description": "An R package that downloads the published tables of the FR2027 Electoral Climate project (national polls, poll average, forecasts, run-off scenarios, pollster comparisons) and helps journalists, students and citizens read them, in French or English. Code: MIT. Data: CC BY-SA 4.0 (poll tables compiled by Wikipedia contributors).",
+  "creators": [
+    {"name": "Malouche, Dhafer", "orcid": "0000-0002-0494-7141"}
+  ],
+  "license": "MIT",
+  "keywords": ["R", "elections", "France", "polls", "forecasting"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/malouche/fr2027", "scheme": "url"},
+    {"relation": "isDocumentedBy", "identifier": "https://malouche.github.io/fr2027/", "scheme": "url"}
+  ]
+}

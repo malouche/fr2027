@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below. The data are CC BY-SA 4.0; in R, fr_cite() gives the reference of the data release you used."
+title: "fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election"
+type: software
+version: 0.1.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/malouche/fr2027"
+url: "https://malouche.github.io/fr2027/"
+authors:
+  - family-names: Malouche
+    given-names: Dhafer
+    orcid: "https://orcid.org/0000-0002-0494-7141"
+keywords:
+  - R
+  - elections
+  - France
+  - polls
+  - forecasting
