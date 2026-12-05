@@ -4,6 +4,13 @@
 
 ### For readers, in French or English
 
+- The first data release is published at
+  <https://github.com/malouche/fr2027-data/releases>:
+  [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+  with no argument downloads it (polls model only, no market estimates).
+- [`fr_tour()`](https://malouche.github.io/fr2027/reference/fr_tour.md)
+  uses the real data when they are already on your computer (read only),
+  and the fictional demo otherwise.
 - [`fr_tour()`](https://malouche.github.io/fr2027/reference/fr_tour.md):
   a quick tour of the main features on the demo data, step by step, on a
   temporary copy that leaves your own data alone.

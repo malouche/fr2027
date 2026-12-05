@@ -14,12 +14,14 @@ Climate](https://fr2027-electoral-climate.netlify.app/) project
 (published national polls, a poll average and a forecast, updated
 weekly). Documentation: <https://malouche.github.io/fr2027/>.
 
-> **Status: development version.** The real data are not public yet:
+> **Status: development version.** The first data release is out
+> ([fr2027-data](https://github.com/malouche/fr2027-data/releases),
+> polls model only):
 > [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-> will download them once the first release is out at
-> [fr2027-data](https://github.com/malouche/fr2027-data/releases). Until
-> then you can try everything on the fictional demo data that ships with
-> the package.
+> downloads it, and a new one follows every week. No internet, or want
+> to try it first?
+> [`fr_tour()`](https://malouche.github.io/fr2027/reference/fr_tour.md)
+> runs on fictional demo data.
 
 ## Install
 

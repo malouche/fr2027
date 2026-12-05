@@ -1,9 +1,8 @@
 # A quick tour of the package
 
-Shows the main features one after the other on the fictional demo data:
-the race at a glance, a comparison of candidates, charts, and a
-scenario. Each step prints the line of code it runs, so you can reuse it
-on the real data.
+Shows the main features one after the other: the race at a glance, a
+comparison of candidates, charts, and a scenario. Each step prints the
+line of code it runs, so you can reuse it on the real data.
 
 ## Usage
 
@@ -29,9 +28,12 @@ Nothing (called for what it shows).
 
 ## Details
 
-The tour works on a temporary copy of the demo data: your own data, and
+If the real data are already on your computer
+([`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)),
+the tour uses them, so you see the real candidates. Otherwise it runs on
+a temporary copy of the fictional demo data. Either way, your data and
 the folder they are kept in
-([`fr_data_dir()`](https://malouche.github.io/fr2027/reference/fr_data_dir.md)),
+([`fr_data_dir()`](https://malouche.github.io/fr2027/reference/fr_data_dir.md))
 are left exactly as they were.
 
 ## Examples
@@ -71,8 +73,8 @@ fr_tour(pause = FALSE)
 #> More: fr_compare(), fr_plot_forecast(), fr_scenario(). Language: fr_language("fr").
 #> 
 #> ======================================================================
-#> Step 2 of 6: compare two candidates (names, short names or identifiers all work)
-#> > fr_compare(c("A", "B"))
+#> Step 2 of 6: compare the two leading candidates (names, short names or identifiers all work)
+#> > fr_compare(c("cand_a", "cand_b"))
 #> 
 #> !! DEMO DATA: fictional candidates and polls, not real results.
 #> Comparing A and B
@@ -113,17 +115,17 @@ fr_tour(pause = FALSE)
 #> 
 #> ======================================================================
 #> Step 4 of 6: the polls and their average
-#> > fr_plot_polls(c("A", "B", "C"))
+#> > fr_plot_polls(c("cand_a", "cand_b", "cand_c"))
 #> 
 
 #> 
 #> ======================================================================
-#> Step 5 of 6: a scenario: what if candidate C did not run?
-#> > fr_scenario(drop = "C")
+#> Step 5 of 6: a scenario: what if the third candidate did not run?
+#> > fr_scenario(drop = "cand_c")
 #> 
 #> !! DEMO DATA: fictional candidates and polls, not real results.
 #> Chance of being elected: baseline and scenario
-#>   fr_scenario(drop = "C")
+#>   fr_scenario(drop = "cand_c")
 #>   Data as of 30 November 2026; 1000/1000 simulations
 #> 
 #>   candidate  first round  run-off  elected - baseline  elected - scenario  change
@@ -135,7 +137,7 @@ fr_tour(pause = FALSE)
 #> 
 #> ======================================================================
 #> Step 6 of 6: the same scenario as a chart
-#> > plot(fr_scenario(drop = "C"))
+#> > plot(fr_scenario(drop = "cand_c"))
 #> 
 
 #> 
@@ -180,8 +182,8 @@ fr_tour(pause = FALSE, lang = "fr")
 #> Pour aller plus loin : fr_compare(), fr_plot_forecast(), fr_scenario(). Langue : fr_language("en").
 #> 
 #> ======================================================================
-#> Étape 2 sur 6 : comparer deux candidats (noms, noms courts ou identifiants)
-#> > fr_compare(c("A", "B"))
+#> Étape 2 sur 6 : comparer les deux candidats en tête (noms, noms courts ou identifiants)
+#> > fr_compare(c("cand_a", "cand_b"))
 #> 
 #> !! DONNÉES DE DÉMONSTRATION : candidats et sondages fictifs, pas de vrais résultats.
 #> Comparaison : A et B
@@ -222,17 +224,17 @@ fr_tour(pause = FALSE, lang = "fr")
 #> 
 #> ======================================================================
 #> Étape 4 sur 6 : les sondages et leur moyenne
-#> > fr_plot_polls(c("A", "B", "C"))
+#> > fr_plot_polls(c("cand_a", "cand_b", "cand_c"))
 #> 
 
 #> 
 #> ======================================================================
-#> Étape 5 sur 6 : un scénario : et si le candidat C ne se présentait pas ?
-#> > fr_scenario(drop = "C")
+#> Étape 5 sur 6 : un scénario : et si le troisième candidat ne se présentait pas ?
+#> > fr_scenario(drop = "cand_c")
 #> 
 #> !! DONNÉES DE DÉMONSTRATION : candidats et sondages fictifs, pas de vrais résultats.
 #> Probabilité d'être élu : référence et scénario
-#>   fr_scenario(drop = "C")
+#>   fr_scenario(drop = "cand_c")
 #>   Données au 30 novembre 2026 ; 1000/1000 simulations
 #> 
 #>   candidat  1er tour  qualifié  élu - référence  élu - scénario  variation
@@ -244,7 +246,7 @@ fr_tour(pause = FALSE, lang = "fr")
 #> 
 #> ======================================================================
 #> Étape 6 sur 6 : le même scénario en graphique
-#> > plot(fr_scenario(drop = "C"))
+#> > plot(fr_scenario(drop = "cand_c"))
 #> 
 
 #> 
