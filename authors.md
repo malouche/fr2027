@@ -2,7 +2,7 @@
 
 ## Authors
 
-- **Dhafer Malouche**. Author, maintainer.
+- **[Dhafer Malouche](https://dhafermalouche.net)**. Author, maintainer.
   [](https://orcid.org/0000-0002-0494-7141)
 
 ## Citation

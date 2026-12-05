@@ -47,14 +47,14 @@ where the tag is the forecast date.
 old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo())    # the synthetic demo data; fr_update() gets the real data
 #> fr2027: fictional demo data loaded (candidates A to K, not real results; as of 30 November 2026). For a quick tour of the package: fr_tour(). For the real data: fr_update().
-#> Stored in: /tmp/RtmpSAyGaX/fr2027_1b3743c07c8d (choose another folder with fr_data_dir("...")).
+#> Stored in: /tmp/RtmpEIyYwu/fr2027_1b55252e1b7c (choose another folder with fr_data_dir("...")).
 fr_info()
 #> !! DEMO DATA: fictional candidates and polls, not real results.
 #>   fr2027                                             
 #>   source          Fictional demo data                
 #>   forecast as of  30 November 2026 (5 days ago)      
-#>   retrieved       2026-12-05T14:54:25+0000           
-#>   folder          /tmp/RtmpSAyGaX/fr2027_1b3743c07c8d
+#>   retrieved       2026-12-05T15:04:17+0000           
+#>   folder          /tmp/RtmpEIyYwu/fr2027_1b55252e1b7c
 #>   scenarios       available                          
 options(old)
 ```

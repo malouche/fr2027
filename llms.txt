@@ -11,7 +11,8 @@ publish and the sources credited. In **English and French** (*version
 française plus bas*).
 
 For journalists, politicians’ teams, students, researchers and citizens.
-First round 18 April 2027, run-off 2 May 2027.
+First round 18 April 2027, run-off 2 May 2027. By [Dhafer
+Malouche](https://dhafermalouche.net).
 
 ## Try it in two minutes
 
@@ -147,7 +148,8 @@ fr_update("https://github.com/malouche/fr2027-data/releases/download/2027-03-01"
 course, comment se comparent les candidats, ce que disent les sondages,
 ce qui pourrait se passer le jour du vote, et ce qui changerait si un
 candidat se retirait. Pour les journalistes, les étudiants, les
-chercheurs et les citoyens.
+chercheurs et les citoyens. Par [Dhafer
+Malouche](https://dhafermalouche.net).
 
 ``` r
 
