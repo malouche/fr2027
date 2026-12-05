@@ -2,14 +2,16 @@
 
 ## Get the data
 
-Bring the local copy up to date and see what is in it.
+Take the tour, bring the local copy up to date and see what is in it.
 
+- [`fr_tour()`](https://malouche.github.io/fr2027/reference/fr_tour.md)
+  : A quick tour of the package
 - [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
   : Download (or copy) the latest published tables into the local cache
 - [`fr_info()`](https://malouche.github.io/fr2027/reference/fr_info.md)
   : What is in the local cache
 - [`fr_data_dir()`](https://malouche.github.io/fr2027/reference/fr_data_dir.md)
-  : Where the local copy of the data lives
+  : Where the local copy of the data is kept
 - [`fr_demo()`](https://malouche.github.io/fr2027/reference/fr_demo.md)
   : Synthetic demo data shipped with the package
 

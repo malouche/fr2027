@@ -29,18 +29,30 @@ weekly). Documentation: <https://malouche.github.io/fr2027/>.
 remotes::install_github("malouche/fr2027")
 ```
 
+## Try it in one line
+
+``` r
+
+fr2027::fr_tour()      # a quick tour of the main features, on fictional demo data
+```
+
+The tour works on a temporary copy and leaves your own data alone.
+
 ## In five lines
 
 ``` r
 
 library(fr2027)
-fr_update()                                # the latest data (or fr_update(fr_demo()) to try)
+fr_update()                                # the latest data
 fr_snapshot()                              # the race at a glance
 fr_compare(c("Le Pen", "Philippe"))        # two candidates side by side
 fr_plot_forecast("win")                    # a chart ready to publish
 fr_scenario(drop = "Retailleau")           # what if a candidate withdrew?
 ```
 
+The data are kept in R’s standard folder for package data; to keep them
+where you choose, run `fr_data_dir("~/Documents/fr2027-data")` before
+[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md).
 Candidates can be named by identifier, name or short name, with or
 without accents. The examples on this page use real names; with the demo
 data, use `"A"` to `"K"` (or `cand_a` to `cand_k`).
@@ -119,8 +131,10 @@ chercheurs et les citoyens.
 
 remotes::install_github("malouche/fr2027")
 library(fr2027)
+fr_tour(lang = "fr")                       # visite guidée, sur des données fictives
 fr_language("fr")                          # sorties et graphiques en français
-fr_update()                                # les dernières données (ou fr_update(fr_demo()) pour essayer)
+fr_data_dir("~/Documents/fr2027-donnees")  # facultatif : où garder les données
+fr_update()                                # les dernières données
 fr_snapshot()                              # la course en bref
 fr_compare(c("Le Pen", "Philippe"))        # deux candidats côte à côte
 fr_plot_forecast("win")                    # un graphique prêt à publier

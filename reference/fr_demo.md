@@ -22,12 +22,15 @@ A path (character), to pass to
 ``` r
 old <- options(fr2027.cache = tempfile("fr2027_demo_"))
 fr_update(fr_demo())
-#> fr2027: 11 files from /home/runner/work/_temp/Library/fr2027/extdata/demo; forecast as of 2026-11-30
+#> fr2027: fictional demo data loaded (candidates A to K, not real results; as of 30 November 2026). For a quick tour of the package: fr_tour(). For the real data: fr_update().
+#> Stored in: /tmp/RtmpuGKWJZ/fr2027_demo_1b4b6dc05220 (choose another folder with fr_data_dir("...")).
 fr_info()
-#> fr2027 data
-#>   source        /home/runner/work/_temp/Library/fr2027/extdata/demo
-#>   forecast as of 2026-11-30 (5 days ago)
-#>   retrieved     2026-12-05T05:35:29+0000
-#>   scenarios     available
+#> !! DEMO DATA: fictional candidates and polls, not real results.
+#>   fr2027                                                  
+#>   source          Fictional demo data                     
+#>   forecast as of  30 November 2026 (5 days ago)           
+#>   retrieved       2026-12-05T05:51:58+0000                
+#>   folder          /tmp/RtmpuGKWJZ/fr2027_demo_1b4b6dc05220
+#>   scenarios       available                               
 options(old)
 ```

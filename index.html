@@ -65,16 +65,23 @@
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"malouche/fr2027"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="in-five-lines">In five lines<a class="anchor" aria-label="anchor" href="#in-five-lines"></a>
+<h2 id="try-it-in-one-line">Try it in one line<a class="anchor" aria-label="anchor" href="#try-it-in-one-line"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">fr2027</span><span class="fu">::</span><span class="fu"><a href="reference/fr_tour.html">fr_tour</a></span><span class="op">(</span><span class="op">)</span>      <span class="co"># a quick tour of the main features, on fictional demo data</span></span></code></pre></div>
+<p>The tour works on a temporary copy and leaves your own data alone.</p>
+</div>
+<div class="section level2">
+<h2 id="in-five-lines">In five lines<a class="anchor" aria-label="anchor" href="#in-five-lines"></a>
+</h2>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://malouche.github.io/fr2027/">fr2027</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                                <span class="co"># the latest data (or fr_update(fr_demo()) to try)</span></span>
+<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                                <span class="co"># the latest data</span></span>
 <span><span class="fu"><a href="reference/fr_snapshot.html">fr_snapshot</a></span><span class="op">(</span><span class="op">)</span>                              <span class="co"># the race at a glance</span></span>
 <span><span class="fu"><a href="reference/fr_compare.html">fr_compare</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Le Pen"</span>, <span class="st">"Philippe"</span><span class="op">)</span><span class="op">)</span>        <span class="co"># two candidates side by side</span></span>
 <span><span class="fu"><a href="reference/fr_plot.html">fr_plot_forecast</a></span><span class="op">(</span><span class="st">"win"</span><span class="op">)</span>                    <span class="co"># a chart ready to publish</span></span>
 <span><span class="fu"><a href="reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"Retailleau"</span><span class="op">)</span>           <span class="co"># what if a candidate withdrew?</span></span></code></pre></div>
-<p>Candidates can be named by identifier, name or short name, with or without accents. The examples on this page use real names; with the demo data, use <code>"A"</code> to <code>"K"</code> (or <code>cand_a</code> to <code>cand_k</code>).</p>
+<p>The data are kept in R’s standard folder for package data; to keep them where you choose, run <code>fr_data_dir("~/Documents/fr2027-data")</code> before <code><a href="reference/fr_update.html">fr_update()</a></code>. Candidates can be named by identifier, name or short name, with or without accents. The examples on this page use real names; with the demo data, use <code>"A"</code> to <code>"K"</code> (or <code>cand_a</code> to <code>cand_k</code>).</p>
 </div>
 <div class="section level2">
 <h2 id="what-you-can-do">What you can do<a class="anchor" aria-label="anchor" href="#what-you-can-do"></a>
@@ -148,7 +155,7 @@
 <div class="section level2">
 <h2 id="scenarios">Scenarios<a class="anchor" aria-label="anchor" href="#scenarios"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"Retailleau"</span><span class="op">)</span>                                   <span class="co"># a candidate does not run</span></span>
 <span><span class="fu"><a href="reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"Retailleau"</span>,                                   <span class="co"># ... and where their votes go</span></span>
 <span>            transfer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>Retailleau <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>Philippe <span class="op">=</span> <span class="fl">0.6</span>, <span class="st">"Le Pen"</span> <span class="op">=</span> <span class="fl">0.3</span>, other <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -162,7 +169,7 @@
 <p><code><a href="reference/fr_update.html">fr_update()</a></code> downloads the latest weekly release of <a href="https://github.com/malouche/fr2027-data/releases" class="external-link">malouche/fr2027-data</a>, one release per forecast date, licensed <strong>CC BY-SA 4.0</strong> because the poll-level data come from Wikipedia. If you republish the data or a table made from them, credit the project and the Wikipedia contributors and keep the licence; <code><a href="reference/fr_cite.html">fr_cite()</a></code> gives the exact wording.</p>
 <p>The package contains no prediction-market prices or market-based estimates and no ACLED records (their terms do not allow it), and the project publishes nothing during the legal poll-publication ban before each round (loi n° 77-808 du 19 juillet 1977). Code: MIT.</p>
 <p>To reproduce an analysis, use a fixed release (the tag is the forecast date):</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"https://github.com/malouche/fr2027-data/releases/download/2027-03-01"</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
@@ -170,11 +177,13 @@
 <h2 id="en-français">En français<a class="anchor" aria-label="anchor" href="#en-fran%C3%A7ais"></a>
 </h2>
 <p><code>fr2027</code> permet de suivre la présidentielle 2027 depuis R : où en est la course, comment se comparent les candidats, ce que disent les sondages, ce qui pourrait se passer le jour du vote, et ce qui changerait si un candidat se retirait. Pour les journalistes, les étudiants, les chercheurs et les citoyens.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"malouche/fr2027"</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://malouche.github.io/fr2027/">fr2027</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/fr_tour.html">fr_tour</a></span><span class="op">(</span>lang <span class="op">=</span> <span class="st">"fr"</span><span class="op">)</span>                       <span class="co"># visite guidée, sur des données fictives</span></span>
 <span><span class="fu"><a href="reference/fr_language.html">fr_language</a></span><span class="op">(</span><span class="st">"fr"</span><span class="op">)</span>                          <span class="co"># sorties et graphiques en français</span></span>
-<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                                <span class="co"># les dernières données (ou fr_update(fr_demo()) pour essayer)</span></span>
+<span><span class="fu"><a href="reference/fr_data_dir.html">fr_data_dir</a></span><span class="op">(</span><span class="st">"~/Documents/fr2027-donnees"</span><span class="op">)</span>  <span class="co"># facultatif : où garder les données</span></span>
+<span><span class="fu"><a href="reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                                <span class="co"># les dernières données</span></span>
 <span><span class="fu"><a href="reference/fr_snapshot.html">fr_snapshot</a></span><span class="op">(</span><span class="op">)</span>                              <span class="co"># la course en bref</span></span>
 <span><span class="fu"><a href="reference/fr_compare.html">fr_compare</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Le Pen"</span>, <span class="st">"Philippe"</span><span class="op">)</span><span class="op">)</span>        <span class="co"># deux candidats côte à côte</span></span>
 <span><span class="fu"><a href="reference/fr_plot.html">fr_plot_forecast</a></span><span class="op">(</span><span class="st">"win"</span><span class="op">)</span>                    <span class="co"># un graphique prêt à publier</span></span>

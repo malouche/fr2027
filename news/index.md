@@ -4,6 +4,15 @@
 
 ### For readers, in French or English
 
+- [`fr_tour()`](https://malouche.github.io/fr2027/reference/fr_tour.md):
+  a quick tour of the main features on the demo data, step by step, on a
+  temporary copy that leaves your own data alone.
+- `fr_data_dir("path")` chooses the folder where the data are kept.
+  [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+  now says what it loaded (demo or real data) and where, and warns when
+  demo data replace real data;
+  [`fr_info()`](https://malouche.github.io/fr2027/reference/fr_info.md)
+  prints in the chosen language.
 - [`fr_language()`](https://malouche.github.io/fr2027/reference/fr_language.md)
   switches printouts, chart labels and messages between French and
   English. Numbers and dates follow the language (`25,6 %`,
