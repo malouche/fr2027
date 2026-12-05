@@ -12,7 +12,7 @@ française plus bas*).
 
 For journalists, politicians’ teams, students, researchers and citizens.
 First round 18 April 2027, run-off 2 May 2027. By [Dhafer
-Malouche](https://dhafermalouche.net).
+Malouche](https://dhafermalouche.netlify.app/).
 
 ## Try it in two minutes
 
@@ -149,7 +149,7 @@ course, comment se comparent les candidats, ce que disent les sondages,
 ce qui pourrait se passer le jour du vote, et ce qui changerait si un
 candidat se retirait. Pour les journalistes, les étudiants, les
 chercheurs et les citoyens. Par [Dhafer
-Malouche](https://dhafermalouche.net).
+Malouche](https://dhafermalouche.netlify.app/).
 
 ``` r
 
