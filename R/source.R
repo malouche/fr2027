@@ -9,7 +9,10 @@
   "forecast_latest.csv", "forecast_evolution.csv",
   "runoff_scenarios.csv", "runoff_share.csv", "events.csv", "metadata.json"
 )
-.fr_optional <- c("simulation_sample.csv", "sample_meta.json")
+.fr_optional <- c("simulation_sample.csv", "sample_meta.json",
+                  "pollster_house.csv", "pollster_agreement.csv", "pollster_dispersion.csv",
+                  "pollster_latest.csv", "dynamics_speed.csv", "dynamics_chances.csv",
+                  "dynamics_switch.csv", "changes.csv", "attention.csv")
 
 #' Where the local copy of the data is kept
 #'

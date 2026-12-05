@@ -228,6 +228,85 @@ events <- data.frame(
   verified = TRUE
 )
 
+# ---- phase 2 tables: pollsters, dynamics, changes, attention ------------------
+# All of this is made up: same columns as the real export, invented values.
+hs <- c(0.6, -0.4, 0, 0.3, -0.5)
+pollster_house <- do.call(rbind, lapply(seq_along(pollsters), function(p) {
+  h <- c(cand_a = house[p], stats::setNames(round(stats::rnorm(length(core) - 1, 0, 0.25), 2), core[-1]))
+  se <- 0.15 + 0.005 * mu[core]
+  data.frame(pollster = pollsters[p], candidate_id = core, house = round(h, 2),
+             house_q05 = round(h - 1.645 * se, 2), house_q95 = round(h + 1.645 * se, 2),
+             clear = (h - 1.645 * se > 0) | (h + 1.645 * se < 0), row.names = NULL)
+}))
+ord <- core[order(-mu[core])]
+pollster_agreement <- data.frame(
+  place = 1:5, candidate_id = ord[1:5], n_pollsters = c(5, 5, 5, 4, 4),
+  share_pollsters = c(1, 1, 1, 0.8, 0.8), kendall_w = c(0.95, 0.95, 0.91, 0.91, 0.84),
+  n_pollsters_total = 5)
+pollster_dispersion <- do.call(rbind, lapply(c(2017, 2022), function(cy)
+  data.frame(cycle = cy, candidate_id = core, n_polls = sample(60:180, length(core), TRUE),
+             n_pollsters = sample(6:10, length(core), TRUE),
+             rms_gap = round(0.1 + 0.05 * mu[core] * stats::runif(length(core), 0.6, 1.2), 2),
+             rms_expected = round(0.15 + 0.03 * mu[core], 2), row.names = NULL)))
+pollster_dispersion$ratio_raw <- round(pollster_dispersion$rms_gap / pollster_dispersion$rms_expected, 2)
+pollster_dispersion$ratio_net <- round(pollster_dispersion$ratio_raw * 0.65, 2)
+last_wave <- do.call(rbind, lapply(pollsters, function(p) {
+  x <- polls[polls$pollster == p, ]; x[x$fieldwork_end == max(x$fieldwork_end), ]
+}))
+pollster_latest <- data.frame(pollster = last_wave$pollster, wave_id = last_wave$wave_id,
+                              date = last_wave$fieldwork_end, sample_size = last_wave$sample_size,
+                              candidate_id = last_wave$candidate_id, share = last_wave$share)
+
+slope <- (path[nrow(path), core] - path[nrow(path) - 14, core]) / 2          # points per week
+lvl <- path[nrow(path), core]
+sp_se <- 0.35 + 0.02 * lvl
+dynamics_speed <- data.frame(
+  candidate_id = core, window_days = 14L, through = as_of - 5, n_polls = 20L + sample(0:30, 10),
+  level = round(lvl, 2), speed = round(slope, 3), speed_lo = round(slope - 1.645 * sp_se, 3),
+  speed_hi = round(slope + 1.645 * sp_se, 3), p_rising = round(stats::pnorm(slope / sp_se), 4),
+  accel = round(stats::rnorm(10, 0, 0.3), 3), row.names = NULL)
+dynamics_speed$accel_lo <- round(dynamics_speed$accel - 0.75, 3)
+dynamics_speed$accel_hi <- round(dynamics_speed$accel + 0.75, 3)
+dynamics_speed$m1_speed <- round(stats::rnorm(10, 0, 0.05), 3)
+dynamics_chances <- do.call(rbind, lapply(c("qualify", "win"), function(q) {
+  p <- pb[[paste0("p_", q)]]; sp <- round(stats::rnorm(10, 0, 0.15), 3)
+  data.frame(candidate_id = core, quantity = q, window_days = 14L, date = as_of - 8,
+             p_now = signif(p, 4), speed = sp, ratio = round(sp / 0.15, 2),
+             pace = ifelse(abs(sp) > 0.25, "unusually fast", ifelse(abs(sp) > 0.12, "fast", "usual")),
+             row.names = NULL)
+}))
+sw <- function(a, b) {
+  gap <- unname(lvl[a] - lvl[b]); cl <- unname(slope[b] - slope[a]) / 2
+  data.frame(ahead = a, behind = b, with_error = TRUE, date = as_of, days_left = as.integer(election - as_of),
+             gap_now = round(gap, 2), p_behind_ahead = round(stats::pnorm(-gap / (2 + 2 * sqrt(0.15))), 4),
+             closing = round(cl, 3), closing_sd = 0.25,
+             weeks_to_catch = if (cl > 0) round(gap / cl, 1) else NA_real_,
+             weeks_to_catch_fast = round(gap / (abs(cl) + 0.4), 1))
+}
+dynamics_switch <- rbind(sw("cand_a", "cand_b"), sw("cand_b", "cand_c"), sw("cand_c", "cand_d"), sw("cand_d", "cand_e"))
+mk_ch <- function(w) {
+  from <- as_of - w
+  v0 <- path[as.character(from), core]; v1 <- path[as.character(as_of), core]
+  sd <- 0.1 + 0.025 * v1; d <- v1 - v0
+  data.frame(window_days = w, candidate_id = core, date_from = from, date_to = as_of,
+             value_from = round(v0, 2), value_to = round(v1, 2), delta = round(d, 2), sd_delta = round(sd, 3),
+             lo = round(d - 1.645 * sd, 3), hi = round(d + 1.645 * sd, 3),
+             clear = abs(d) > 1.645 * sd, direction = ifelse(abs(d) > 1.645 * sd, ifelse(d > 0, "up", "down"), "none"),
+             metric = "poll_average", unit = "points", row.names = NULL)
+}
+changes <- do.call(rbind, lapply(c(7L, 14L, 30L), mk_ch))
+adates <- seq(as_of - 120, as_of, by = "day")
+attention <- do.call(rbind, lapply(core, function(k) {
+  base <- 400 * mu[k]^0.8
+  v <- round(base * exp(stats::rnorm(length(adates), 0, 0.25)))
+  v[length(v) - 10] <- v[length(v) - 10] * 4                                 # one spike
+  data.frame(date = adates, candidate_id = k, views_fr = v, views_en = round(v * 0.2),
+             row.names = NULL)
+}))
+attention$share_fr <- round(attention$views_fr / stats::ave(attention$views_fr, attention$date, FUN = sum), 6)
+med <- stats::ave(attention$views_fr, attention$candidate_id, FUN = stats::median)
+attention$spike_fr <- attention$views_fr > 2.5 * med
+
 # ---- metadata -------------------------------------------------------------------
 meta <- list(
   build_time_utc = paste0(as_of, "T18:00:00Z"),
@@ -260,6 +339,9 @@ wcsv(runoff_scen, "runoff_scenarios.csv")
 wcsv(ro_share, "runoff_share.csv")
 wcsv(events, "events.csv")
 wcsv(smp_long, "simulation_sample.csv")
+for (nm in c("pollster_house", "pollster_agreement", "pollster_dispersion", "pollster_latest",
+             "dynamics_speed", "dynamics_chances", "dynamics_switch", "changes", "attention"))
+  wcsv(get(nm), paste0(nm, ".csv"))
 writeLines(jsonlite::toJSON(meta, auto_unbox = TRUE, pretty = TRUE, null = "null"), file.path(out, "metadata.json"))
 writeLines(jsonlite::toJSON(sample_meta, auto_unbox = TRUE, pretty = TRUE), file.path(out, "sample_meta.json"))
 

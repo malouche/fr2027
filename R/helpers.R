@@ -98,9 +98,9 @@
 }
 
 # caption under every chart: source, licence, as-of date, demo warning
-.fr_caption <- function() {
+.fr_caption <- function(source = .tr("caption_src")) {
   as_of <- .fr_as_of()
-  parts <- c(.tr("caption_src"), if (!is.na(as_of)) .tr("data_as_of", .fmt_date(as_of)))
+  parts <- c(source, if (!is.na(as_of)) .tr("data_as_of", .fmt_date(as_of)))
   cap <- paste(parts, collapse = " ")
   if (.fr_is_demo()) cap <- paste0(toupper(.tr("demo_short")), ". ", cap)
   paste(strwrap(cap, 110), collapse = "\n")

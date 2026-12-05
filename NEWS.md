@@ -2,6 +2,18 @@
 
 ## For readers, in French or English
 
+* `fr_pollsters()`: house effects of each pollster (only the clear ones are
+  listed), whether pollsters agree on the order of the leaders, whether past
+  polls scattered more than chance, and each pollster's latest poll; with a
+  `plot()`.
+* `fr_trend()`: speed of the poll average in points per week with its interval,
+  chances moving faster than usual, 7/14/30-day changes (clear or not), and
+  whether the order of two neighbours could still flip; with a `plot()`.
+* `fr_attention()` and `fr_plot_attention()`: daily Wikipedia page views of the
+  candidates (CC0), as observed counts, not a poll.
+* These need the new tables of the data release. An older local copy keeps
+  working; the new functions then ask you to run `fr_update()`.
+
 * The first data release is published at
   <https://github.com/malouche/fr2027-data/releases>: `fr_update()` with no
   argument downloads it (polls model only, no market estimates).

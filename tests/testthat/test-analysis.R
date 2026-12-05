@@ -1,0 +1,47 @@
+test_that("fr_pollsters reports house effects, agreement, scatter and latest polls", {
+  local_fr_cache()
+  p <- fr_pollsters()
+  expect_s3_class(p, "fr_pollsters")
+  expect_true(all(c("house", "agreement", "dispersion", "latest") %in% names(p)))
+  expect_output(print(p), "House effects")
+  expect_output(print(p), "Kendall")
+  one <- fr_pollsters("cand_a")
+  expect_true(all(one$house$candidate_id == "cand_a"))
+  expect_error(fr_pollsters("nobody-here"), "Unknown candidate")
+  pdf(NULL); on.exit(dev.off())
+  expect_s3_class(plot(p), "ggplot")
+  fr_language("fr")
+  expect_output(print(p), "Effets d'institut")
+})
+
+test_that("fr_trend reports speed, pace, order changes and moves", {
+  local_fr_cache()
+  tr <- fr_trend()
+  expect_s3_class(tr, "fr_trend")
+  expect_true(nrow(tr$speed) <= 6)
+  expect_true(all(tr$changes$metric == "poll_average"))
+  expect_output(print(tr), "Momentum")
+  expect_output(print(tr), "Could the order change")
+  expect_equal(unique(fr_trend(c("cand_a", "cand_b"))$speed$candidate_id), c("cand_a", "cand_b"))
+  pdf(NULL); on.exit(dev.off())
+  expect_s3_class(plot(tr), "ggplot")
+  fr_language("fr")
+  expect_output(print(tr), "Dynamique")
+})
+
+test_that("fr_attention filters and charts the page views", {
+  local_fr_cache()
+  a <- fr_attention("cand_a", since = "2026-11-01")
+  expect_true(all(a$candidate_id == "cand_a") && all(a$date >= as.Date("2026-11-01")))
+  expect_type(a$spike_fr, "logical")
+  expect_s3_class(fr_plot_attention(), "ggplot")
+})
+
+test_that("an older local copy without the new tables says what to do", {
+  local_fr_cache()
+  unlink(file.path(fr_data_dir(), c("pollster_house.csv", "dynamics_speed.csv", "attention.csv")))
+  expect_error(fr_pollsters(), "fr_update")
+  expect_error(fr_trend(), "fr_update")
+  expect_error(fr_attention(), "fr_update")
+  expect_no_error(fr_polls())            # the rest still works
+})

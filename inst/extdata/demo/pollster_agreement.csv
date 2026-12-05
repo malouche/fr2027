@@ -1,0 +1,6 @@
+"place","candidate_id","n_pollsters","share_pollsters","kendall_w","n_pollsters_total"
+1,"cand_a",5,1,0.95,5
+2,"cand_b",5,1,0.95,5
+3,"cand_c",5,1,0.91,5
+4,"cand_d",4,0.8,0.91,5
+5,"cand_e",4,0.8,0.84,5

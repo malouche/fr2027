@@ -37,6 +37,13 @@ reference:
       - fr_snapshot
       - fr_compare
       - fr_language
+  - title: Pollsters, momentum, attention
+    desc: How the pollsters compare, who is moving and how fast, where public attention goes (needs the latest data release).
+    contents:
+      - fr_pollsters
+      - fr_trend
+      - fr_attention
+      - fr_plot_attention
   - title: Charts
     contents:
       - fr_plot

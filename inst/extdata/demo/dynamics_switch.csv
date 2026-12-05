@@ -1,0 +1,5 @@
+"ahead","behind","with_error","date","days_left","gap_now","p_behind_ahead","closing","closing_sd","weeks_to_catch","weeks_to_catch_fast"
+"cand_a","cand_b",TRUE,2026-11-30,139,7,0.0058,-0.174,0.25,,12.2
+"cand_b","cand_c",TRUE,2026-11-30,139,2,0.2355,0.035,0.25,57.7,4.6
+"cand_c","cand_d",TRUE,2026-11-30,139,5,0.0358,0.035,0.25,142.7,11.5
+"cand_d","cand_e",TRUE,2026-11-30,139,5,0.0358,-0.018,0.25,,12

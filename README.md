@@ -58,6 +58,9 @@ accents. The examples on this page use real names; with the demo data, use
 | What do the polls say? | `fr_polls()`, `fr_poll_average()`, `fr_plot_polls()` |
 | What could happen on election day? | `fr_forecast()`, `fr_plot_forecast()` |
 | How has the forecast moved? | `fr_forecast_history()`, `fr_plot_history()` |
+| Do the pollsters differ from each other? | `fr_pollsters()`, then `plot()` |
+| Who is rising or falling, and how fast? | `fr_trend()`, then `plot()` |
+| Where is public attention? (Wikipedia page views) | `fr_attention()`, `fr_plot_attention()` |
 | Which run-offs are likely? | `fr_runoff()`, `fr_plot_runoff()` |
 | What if...? (withdrawal, vote transfers, shift, given run-off) | `fr_scenario()`, then `plot()` |
 | Save the results, credit the sources | `fr_export()`, `fr_cite()` |
