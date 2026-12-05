@@ -30,6 +30,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="active nav-item"><a class="nav-link" href="../articles/fr2027.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/fr2027-fr.html">En français</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
@@ -60,265 +61,325 @@
 
     
     
-<p><code>fr2027</code> is a client for the FR2027 Electoral Climate
-project. The project collects the national polls for the 2027 French
-presidential election, fits a poll average and a forecast every day, and
-publishes the results as tables. The package copies those tables to your
-computer, lets you query them, and runs what-if scenarios on the
-simulated first round. It does not collect data or fit models
+<p><code>fr2027</code> helps you follow the 2027 French presidential
+election (first round 18 April 2027, run-off 2 May 2027) from R: where
+the race stands, how two or more candidates compare, what the polls say,
+what could happen on election day, and what would change if, say, a
+candidate withdrew. It is meant for journalists, students, researchers
+and anyone curious, and works in English and in French (<em>une version
+française de ce guide existe : « Prise en main »</em>).</p>
+<p>The numbers come from the <a href="https://fr2027-electoral-climate.netlify.app/" class="external-link">FR2027 Electoral
+Climate</a> project, which collects the published national polls, fits a
+poll average and a forecast, and publishes the results every week. The
+package downloads those tables; it does not collect data or fit models
 itself.</p>
 <blockquote>
-<p><strong>About the numbers on this page.</strong> This vignette runs
-on the synthetic demo data that ships with the package
+<p><strong>About the numbers on this page.</strong> This guide runs on
+the synthetic demo data that ships with the package
 (<code><a href="../reference/fr_demo.html">fr_demo()</a></code>): fictional candidates <code>cand_a</code> to
-<code>cand_k</code>, fictional pollsters, invented events. None of it is
-a real poll or forecast. With the real data, the same code gives the
-real numbers.</p>
+<code>cand_k</code> (shown as A to K), fictional pollsters, invented
+events. None of it is a real poll or forecast, and every printout and
+chart says so. With the real data the same code gives the real
+numbers.</p>
 </blockquote>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://malouche.github.io/fr2027/">fr2027</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
-<h2 id="one-command-to-get-everything">One command to get everything<a class="anchor" aria-label="anchor" href="#one-command-to-get-everything"></a>
+<h2 id="get-the-data">1. Get the data<a class="anchor" aria-label="anchor" href="#get-the-data"></a>
 </h2>
-<p><code><a href="../reference/fr_update.html">fr_update()</a></code> copies (from a folder) or downloads (from a
-URL) every published table into a local cache. It fetches everything
-into a staging folder first and only replaces the cache when all the
-required files have arrived, so a failed update never leaves you with
-half old, half new data.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="fu"><a href="../reference/fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="fu"><a href="../reference/fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span>   <span class="co"># the demo data; fr_update() alone downloads the real data</span></span>
 <span><span class="co">#&gt; fr2027: 11 files from /home/runner/work/_temp/Library/fr2027/extdata/demo; forecast as of 2026-11-30</span></span>
 <span><span class="fu"><a href="../reference/fr_info.html">fr_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; fr2027 data</span></span>
 <span><span class="co">#&gt;   source        /home/runner/work/_temp/Library/fr2027/extdata/demo</span></span>
-<span><span class="co">#&gt;   forecast as of 2026-11-30 (4 days ago)</span></span>
-<span><span class="co">#&gt;   retrieved     2026-12-04T09:21:37+0000</span></span>
+<span><span class="co">#&gt;   forecast as of 2026-11-30 (5 days ago)</span></span>
+<span><span class="co">#&gt;   retrieved     2026-12-05T05:35:37+0000</span></span>
 <span><span class="co">#&gt;   scenarios     available</span></span></code></pre></div>
-<p>With no argument, <code><a href="../reference/fr_update.html">fr_update()</a></code> downloads the real data:
-the latest release of the project’s data repository, <a href="https://github.com/malouche/fr2027-data/releases" class="external-link uri">https://github.com/malouche/fr2027-data/releases</a>. (The
-releases start when the project makes its derived data public; until
-then this stops with a message and leaves your cache as it was.)</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="op">)</span>                    <span class="co"># the latest release</span></span>
-<span><span class="co"># a fixed release, to reproduce an analysis: the tag is the forecast date</span></span>
-<span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"https://github.com/malouche/fr2027-data/releases/download/2027-03-01"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/fr_update.html">fr_update</a></span><span class="op">(</span><span class="st">"path/to/folder"</span><span class="op">)</span>    <span class="co"># or a local folder with the same files</span></span></code></pre></div>
-<p>Run <code><a href="../reference/fr_update.html">fr_update()</a></code> again whenever you want fresh numbers.
-The data are as fresh as the project’s last export;
-<code><a href="../reference/fr_info.html">fr_info()</a></code> gives the date of the forecast and how many days
-old it is.</p>
+<p><code><a href="../reference/fr_update.html">fr_update()</a></code> with no argument downloads the latest weekly
+release from <a href="https://github.com/malouche/fr2027-data/releases" class="external-link uri">https://github.com/malouche/fr2027-data/releases</a>. Run it
+again whenever you want fresh numbers. It replaces your local copy only
+when every file has arrived, so a failed download never leaves you with
+half old, half new data.</p>
 </div>
 <div class="section level2">
-<h2 id="candidates-and-polls">Candidates and polls<a class="anchor" aria-label="anchor" href="#candidates-and-polls"></a>
+<h2 id="choose-your-language">2. Choose your language<a class="anchor" aria-label="anchor" href="#choose-your-language"></a>
+</h2>
+<p>Printouts, chart titles and messages follow
+<code><a href="../reference/fr_language.html">fr_language()</a></code>. The tables the functions return keep the
+same column names in both languages, so a script works whatever the
+language.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_language.html">fr_language</a></span><span class="op">(</span><span class="st">"fr"</span><span class="op">)</span>   <span class="co"># en français</span></span>
+<span><span class="fu"><a href="../reference/fr_language.html">fr_language</a></span><span class="op">(</span><span class="st">"en"</span><span class="op">)</span>   <span class="co"># in English</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="the-race-at-a-glance">3. The race at a glance<a class="anchor" aria-label="anchor" href="#the-race-at-a-glance"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">cand</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_candidates.html">fr_candidates</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">cand</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"candidate_id"</span>, <span class="st">"name"</span>, <span class="st">"party"</span>, <span class="st">"bloc"</span>, <span class="st">"lineup"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    candidate_id        name   party   bloc   lineup</span></span>
-<span><span class="co">#&gt; 1        cand_a Candidate A Party A  right     core</span></span>
-<span><span class="co">#&gt; 2        cand_b Candidate B Party B centre     core</span></span>
-<span><span class="co">#&gt; 3        cand_c Candidate C Party C   left     core</span></span>
-<span><span class="co">#&gt; 4        cand_d Candidate D Party D centre     core</span></span>
-<span><span class="co">#&gt; 5        cand_e Candidate E Party E  right     core</span></span>
-<span><span class="co">#&gt; 6        cand_f Candidate F Party F   left     core</span></span>
-<span><span class="co">#&gt; 7        cand_g Candidate G Party G   left     core</span></span>
-<span><span class="co">#&gt; 8        cand_h Candidate H Party H  right     core</span></span>
-<span><span class="co">#&gt; 9        cand_i Candidate I Party I   left     core</span></span>
-<span><span class="co">#&gt; 10       cand_j Candidate J Party J centre     core</span></span>
-<span><span class="co">#&gt; 11       cand_k Candidate K Party K centre extended</span></span></code></pre></div>
-<p>The identifiers in <code>candidate_id</code> are what every other
-function takes. <code><a href="../reference/fr_polls.html">fr_polls()</a></code> returns one row per poll,
-hypothesis and candidate:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_polls.html">fr_polls</a></span><span class="op">(</span>candidate <span class="op">=</span> <span class="st">"cand_a"</span>, since <span class="op">=</span> <span class="st">"2026-11-01"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">p</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fieldwork_end"</span>, <span class="st">"pollster"</span>, <span class="st">"sample_size"</span>, <span class="st">"candidate_id"</span>, <span class="st">"share"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     fieldwork_end       pollster sample_size candidate_id share</span></span>
-<span><span class="co">#&gt; 201    2026-11-01 Institut Alpha        1952       cand_a    27</span></span>
-<span><span class="co">#&gt; 211    2026-11-04   Beta Opinion        1942       cand_a    26</span></span>
-<span><span class="co">#&gt; 221    2026-11-07 Gamma Research        1120       cand_a    22</span></span>
-<span><span class="co">#&gt; 231    2026-11-10    Delta Panel         939       cand_a    26</span></span>
-<span><span class="co">#&gt; 241    2026-11-13 Epsilon Survey        1108       cand_a    22</span></span>
-<span><span class="co">#&gt; 251    2026-11-16 Institut Alpha        1860       cand_a    25</span></span></code></pre></div>
-<p><code><a href="../reference/fr_poll_average.html">fr_poll_average()</a></code> is the daily output of the project’s
-state-space poll model: a posterior mean and a 90% interval for each
-candidate’s support.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">top</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cand_a"</span>, <span class="st">"cand_b"</span>, <span class="st">"cand_c"</span>, <span class="st">"cand_d"</span><span class="op">)</span></span>
-<span><span class="va">col</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/setNames.html" class="external-link">setNames</a></span><span class="op">(</span><span class="va">cand</span><span class="op">$</span><span class="va">colour</span>, <span class="va">cand</span><span class="op">$</span><span class="va">candidate_id</span><span class="op">)</span><span class="op">[</span><span class="va">top</span><span class="op">]</span></span>
-<span><span class="va">avg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_poll_average.html">fr_poll_average</a></span><span class="op">(</span><span class="va">top</span><span class="op">)</span></span>
-<span><span class="va">polls</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_polls.html">fr_polls</a></span><span class="op">(</span><span class="va">top</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">avg</span><span class="op">$</span><span class="va">date</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">35</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>     ylab <span class="op">=</span> <span class="st">"First-round voting intention (%)"</span>, main <span class="op">=</span> <span class="st">"Poll average and polls"</span><span class="op">)</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="va">top</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">a</span> <span class="op">&lt;-</span> <span class="va">avg</span><span class="op">[</span><span class="va">avg</span><span class="op">$</span><span class="va">candidate_id</span> <span class="op">==</span> <span class="va">k</span>, <span class="op">]</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/polygon.html" class="external-link">polygon</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">date</span>, <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">date</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">q05</span>, <span class="fu"><a href="https://rdrr.io/r/base/rev.html" class="external-link">rev</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">q95</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>          col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/adjustcolor.html" class="external-link">adjustcolor</a></span><span class="op">(</span><span class="va">col</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, <span class="fl">0.25</span><span class="op">)</span>, border <span class="op">=</span> <span class="cn">NA</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">date</span>, <span class="va">a</span><span class="op">$</span><span class="va">mean</span>, col <span class="op">=</span> <span class="va">col</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span>  <span class="va">q</span> <span class="op">&lt;-</span> <span class="va">polls</span><span class="op">[</span><span class="va">polls</span><span class="op">$</span><span class="va">candidate_id</span> <span class="op">==</span> <span class="va">k</span>, <span class="op">]</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/points.html" class="external-link">points</a></span><span class="op">(</span><span class="va">q</span><span class="op">$</span><span class="va">fieldwork_end</span>, <span class="va">q</span><span class="op">$</span><span class="va">share</span>, col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/grDevices/adjustcolor.html" class="external-link">adjustcolor</a></span><span class="op">(</span><span class="va">col</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, <span class="fl">0.6</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">0.6</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"bottom"</span>, legend <span class="op">=</span> <span class="va">top</span>, col <span class="op">=</span> <span class="va">col</span>, lwd <span class="op">=</span> <span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span>, horiz <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="fr2027_files/figure-html/poll-average-1.png" class="r-plt" alt="" width="672"></p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_snapshot.html">fr_snapshot</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; The 2027 presidential election at a glance - Data as of 30 November 2026</span></span>
+<span><span class="co">#&gt; First round 18 April 2027 (in 134 days), run-off 2 May 2027.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Forecast for election day, according to the polls (90% interval):</span></span>
+<span><span class="co">#&gt; -----------------------------------------------------------------</span></span>
+<span><span class="co">#&gt;   candidate  first round  90% interval  run-off  elected</span></span>
+<span><span class="co">#&gt;   A          25.6%        17.7 to 34.9  92%      37%    </span></span>
+<span><span class="co">#&gt;   B          18.9%        12.9 to 26.0  60%      43%    </span></span>
+<span><span class="co">#&gt;   C          17.2%        11.2 to 24.3  43%      18%    </span></span>
+<span><span class="co">#&gt;   D          12.1%        7.7 to 17.3   4%       2%     </span></span>
+<span><span class="co">#&gt;   E          7.1%         4.5 to 10.2   &lt;1%      &lt;1%    </span></span>
+<span><span class="co">#&gt;   F          5.1%         3.2 to 7.6    0%       0%     </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Most likely run-off: A vs B (probability 52%). If it happens, B is favoured (72%).</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Poll average, change over the last 14 days:</span></span>
+<span><span class="co">#&gt; -------------------------------------------</span></span>
+<span><span class="co">#&gt;   up:   none of 1 point or more</span></span>
+<span><span class="co">#&gt;   down: none of 1 point or more</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; 5 poll(s) by 5 institute(s) in the last 14 days (latest: 28 November 2026).</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Model estimates, not certainties.</span></span>
+<span><span class="co">#&gt; More: fr_compare(), fr_plot_forecast(), fr_scenario(). Language: fr_language("fr").</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="the-forecast">The forecast<a class="anchor" aria-label="anchor" href="#the-forecast"></a>
+<h2 id="compare-candidates">4. Compare candidates<a class="anchor" aria-label="anchor" href="#compare-candidates"></a>
 </h2>
-<p><code><a href="../reference/fr_forecast.html">fr_forecast()</a></code> gives the latest forecast: the expected
-first-round share and the probabilities of finishing first, reaching the
-run-off and being elected. The <code>source</code> column says where an
-estimate comes from: the polls model, the prediction-markets model, or a
-pool of the two. Market rows are model estimates, never raw prices.</p>
+<p><code><a href="../reference/fr_compare.html">fr_compare()</a></code> puts two or more candidates side by side.
+You can name them by identifier, by name or by short name, in any case
+and with or without accents (with the real data, <code>"Le Pen"</code>,
+<code>"melenchon"</code> or <code>"Édouard Philippe"</code> all
+work).</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_compare.html">fr_compare</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">x</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; Comparing A, B and C</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Today: poll average on 30 November 2026 (90% interval), change over 30 days</span></span>
+<span><span class="co">#&gt; ---------------------------------------------------------------------------</span></span>
+<span><span class="co">#&gt;   candidate  poll average  90% interval  change</span></span>
+<span><span class="co">#&gt;   A          26.0%         23.9 to 28.1  +0.8  </span></span>
+<span><span class="co">#&gt;   B          19.0%         17.3 to 20.7  -0.4  </span></span>
+<span><span class="co">#&gt;   C          17.0%         15.5 to 18.5  -0.5  </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Polls of the last 30 days</span></span>
+<span><span class="co">#&gt; -------------------------</span></span>
+<span><span class="co">#&gt;   candidate  polls  poll average  min-max  latest poll                           </span></span>
+<span><span class="co">#&gt;   A          10     24.8%         22-27    24% (Epsilon Survey, 28 November 2026)</span></span>
+<span><span class="co">#&gt;   B          10     19.2%         17-21    19% (Epsilon Survey, 28 November 2026)</span></span>
+<span><span class="co">#&gt;   C          10     16.7%         14-20    17% (Epsilon Survey, 28 November 2026)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Election day (18 April 2027), according to the polls</span></span>
+<span><span class="co">#&gt; ----------------------------------------------------</span></span>
+<span><span class="co">#&gt;   candidate  first round  90% interval  first  run-off  elected</span></span>
+<span><span class="co">#&gt;   A          25.6%        17.7 to 34.9  70%    92%      37%    </span></span>
+<span><span class="co">#&gt;   B          18.9%        12.9 to 26.0  18%    60%      43%    </span></span>
+<span><span class="co">#&gt;   C          17.2%        11.2 to 24.3  11%    43%      18%    </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Who finishes ahead in the first round?</span></span>
+<span><span class="co">#&gt; --------------------------------------</span></span>
+<span><span class="co">#&gt;   A ahead of B: 80% of simulations; gap +6.7 points (90%: -6.6 to 20.4). Gap today: +7.0.</span></span>
+<span><span class="co">#&gt;   A ahead of C: 85% of simulations; gap +8.5 points (90%: -4.1 to 21.5). Gap today: +9.0.</span></span>
+<span><span class="co">#&gt;   B ahead of C: 60% of simulations; gap +1.7 points (90%: -9.4 to 12.5). Gap today: +2.0.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; If they meet in the run-off</span></span>
+<span><span class="co">#&gt; ---------------------------</span></span>
+<span><span class="co">#&gt;   A vs B: chance of this run-off 52%; B wins with probability 72% (polls: 51.5%, 90%: 50.0 to 53.0).</span></span>
+<span><span class="co">#&gt;   A vs C: chance of this run-off 37%; A wins with probability 58% (polls: 50.4%, 90%: 48.9 to 51.9).</span></span>
+<span><span class="co">#&gt;   B vs C: chance of this run-off 6%; B wins with probability 66% (polls: 51.0%, 90%: 49.5 to 52.5).</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Model estimates, not certainties. Chart: plot(x). Tables: x$today, x$polls, x$forecast, x$head_to_head, x$runoff.</span></span></code></pre></div>
+<p>“Who finishes ahead” counts how often one candidate beats the other
+in the simulated election-day results. Because all candidates are
+simulated together, this takes into account that rivals’ scores move
+together, which a simple comparison of two intervals does not.</p>
+<p>The tables behind the printout are in the result:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span><span class="op">$</span><span class="va">head_to_head</span></span>
+<span><span class="co">#&gt;        a      b p_a_ahead      gap   gap_q05  gap_q95 gap_today</span></span>
+<span><span class="co">#&gt; 1 cand_a cand_b     0.796 6.742426 -6.563397 20.39787         7</span></span>
+<span><span class="co">#&gt; 2 cand_a cand_c     0.848 8.454564 -4.080661 21.49296         9</span></span>
+<span><span class="co">#&gt; 3 cand_b cand_c     0.602 1.712138 -9.447485 12.52270         2</span></span></code></pre></div>
+<p>And <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> shows the candidates’ poll averages and
+polls:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">f</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_forecast.html">fr_forecast</a></span><span class="op">(</span>target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"qualify"</span>, <span class="st">"win"</span><span class="op">)</span>, source <span class="op">=</span> <span class="st">"polls"</span><span class="op">)</span></span>
-<span><span class="va">f</span><span class="op">[</span><span class="va">f</span><span class="op">$</span><span class="va">value</span> <span class="op">&gt;</span> <span class="fl">0.01</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"candidate_id"</span>, <span class="st">"target"</span>, <span class="st">"value"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;    candidate_id  target   value</span></span>
-<span><span class="co">#&gt; 3        cand_a qualify 0.92100</span></span>
-<span><span class="co">#&gt; 7        cand_b qualify 0.60300</span></span>
-<span><span class="co">#&gt; 11       cand_c qualify 0.43100</span></span>
-<span><span class="co">#&gt; 15       cand_d qualify 0.04400</span></span>
-<span><span class="co">#&gt; 8        cand_b     win 0.42800</span></span>
-<span><span class="co">#&gt; 4        cand_a     win 0.37080</span></span>
-<span><span class="co">#&gt; 12       cand_c     win 0.17610</span></span>
-<span><span class="co">#&gt; 16       cand_d     win 0.02453</span></span></code></pre></div>
-<p><code><a href="../reference/fr_forecast_history.html">fr_forecast_history()</a></code> has the same quantities day by
-day:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_forecast_history.html">fr_forecast_history</a></span><span class="op">(</span><span class="va">top</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">h</span><span class="op">$</span><span class="va">date</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">""</span>,</span>
-<span>     ylab <span class="op">=</span> <span class="st">"P(elected)"</span>, main <span class="op">=</span> <span class="st">"Probability of winning over time"</span><span class="op">)</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">k</span> <span class="kw">in</span> <span class="va">top</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">h</span><span class="op">[</span><span class="va">h</span><span class="op">$</span><span class="va">candidate_id</span> <span class="op">==</span> <span class="va">k</span>, <span class="op">]</span>, <span class="fu"><a href="https://rdrr.io/r/graphics/lines.html" class="external-link">lines</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">p_win</span>, col <span class="op">=</span> <span class="va">col</span><span class="op">[</span><span class="va">k</span><span class="op">]</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"topleft"</span>, legend <span class="op">=</span> <span class="va">top</span>, col <span class="op">=</span> <span class="va">col</span>, lwd <span class="op">=</span> <span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span>, horiz <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="fr2027_files/figure-html/history-1.png" class="r-plt" alt="" width="672"></p>
-<p><code><a href="../reference/fr_runoff.html">fr_runoff()</a></code> lists the run-off pairings, how likely each
-one is, and the probability that each side wins it.
-<code>polled = TRUE</code> keeps the pairings that pollsters have
-tested; the others rest on the model’s prior.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_runoff.html">fr_runoff</a></span><span class="op">(</span>polled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pairing_id"</span>, <span class="st">"p_pairing"</span>, <span class="st">"p_a_wins"</span>, <span class="st">"p_b_wins"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;          pairing_id p_pairing p_a_wins p_b_wins</span></span>
-<span><span class="co">#&gt; 12 cand_a_vs_cand_b     0.525     0.28     0.72</span></span>
-<span><span class="co">#&gt; 13 cand_a_vs_cand_c     0.369     0.58     0.42</span></span>
-<span><span class="co">#&gt; 16 cand_b_vs_cand_c     0.061     0.66     0.34</span></span>
-<span><span class="co">#&gt; 14 cand_a_vs_cand_d     0.026     0.36     0.64</span></span>
-<span><span class="co">#&gt; 17 cand_b_vs_cand_d     0.017     0.57     0.43</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/compare-plot-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 <div class="section level2">
-<h2 id="scenarios">Scenarios<a class="anchor" aria-label="anchor" href="#scenarios"></a>
+<h2 id="charts-ready-to-publish">5. Charts ready to publish<a class="anchor" aria-label="anchor" href="#charts-ready-to-publish"></a>
+</h2>
+<p>Every chart is a <a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a>
+object in the candidates’ own colours, with a caption that credits the
+sources and gives the date of the data, as the licence requires. Save
+one with <code><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggplot2::ggsave()</a></code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_plot.html">fr_plot_forecast</a></span><span class="op">(</span><span class="st">"share"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/forecast-share-1.png" class="r-plt" alt="" width="100%"></p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_plot.html">fr_plot_forecast</a></span><span class="op">(</span><span class="st">"qualify"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/forecast-qualify-1.png" class="r-plt" alt="" width="100%"></p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_plot.html">fr_plot_history</a></span><span class="op">(</span><span class="st">"win"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/history-1.png" class="r-plt" alt="" width="100%"></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_plot.html">fr_plot_runoff</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/runoff-1.png" class="r-plt" alt="" width="100%"></p>
+</div>
+<div class="section level2">
+<h2 id="scenarios-what-if">6. Scenarios: what if…?<a class="anchor" aria-label="anchor" href="#scenarios-what-if"></a>
 </h2>
 <p><code><a href="../reference/fr_scenario.html">fr_scenario()</a></code> starts from a joint sample of simulated
-election-day results (one row per simulation, one column per candidate)
-and applies your hypotheses to every simulation. Because the shares are
-simulated jointly, a candidate’s gain is another’s loss within the same
-simulated election.</p>
-<p>With no arguments it reproduces the published forecast:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; fr2027 scenario, simulated forecast as of 2026-11-30</span></span>
-<span><span class="co">#&gt;   fr_scenario()</span></span>
-<span><span class="co">#&gt;   simulations used: 1000 of 1000</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  candidate share p_first p_qualify p_win p_win_base change</span></span>
-<span><span class="co">#&gt;     cand_b  18.9   0.177     0.603 0.428      0.428      0</span></span>
-<span><span class="co">#&gt;     cand_a  25.6   0.705     0.921 0.371      0.371      0</span></span>
-<span><span class="co">#&gt;     cand_c  17.2   0.109     0.431 0.176      0.176      0</span></span>
-<span><span class="co">#&gt;     cand_d  12.1   0.009     0.044 0.025      0.025      0</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="a-candidate-does-not-run">A candidate does not run<a class="anchor" aria-label="anchor" href="#a-candidate-does-not-run"></a>
-</h3>
-<p>By default the votes of a candidate who drops out are shared among
-the others in proportion to their support.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"cand_c"</span><span class="op">)</span></span>
-<span><span class="va">s</span></span>
-<span><span class="co">#&gt; fr2027 scenario, simulated forecast as of 2026-11-30</span></span>
-<span><span class="co">#&gt;   fr_scenario(drop = "cand_c")</span></span>
-<span><span class="co">#&gt;   simulations used: 1000 of 1000</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  candidate share p_first p_qualify p_win p_win_base change</span></span>
-<span><span class="co">#&gt;     cand_b  23.0   0.200     0.934 0.669      0.428  0.241</span></span>
-<span><span class="co">#&gt;     cand_a  31.1   0.791     0.975 0.279      0.371 -0.092</span></span>
-<span><span class="co">#&gt;     cand_d  14.7   0.009     0.088 0.051      0.025  0.027</span></span></code></pre></div>
+election-day results and applies your hypotheses to every simulation: a
+candidate withdraws (and where their voters go), a candidate gains or
+loses points, or a given pairing reaches the run-off.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></code></pre></div>
-<p><img src="fr2027_files/figure-html/drop-plot-1.png" class="r-plt" alt="" width="672"></p>
-<p>You can say where the votes go instead. Weights are normalised to sum
-to one; <code>other</code> stands for the minor candidates bundled
-together.</p>
+<code class="sourceCode R"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"C"</span><span class="op">)</span></span>
+<span><span class="va">s</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; Chance of being elected: baseline and scenario</span></span>
+<span><span class="co">#&gt;   fr_scenario(drop = "C")</span></span>
+<span><span class="co">#&gt;   Data as of 30 November 2026; 1000/1000 simulations</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   candidate  first round  run-off  elected - baseline  elected - scenario  change</span></span>
+<span><span class="co">#&gt;   B          23.0%        93%      43%                 67%                 +24   </span></span>
+<span><span class="co">#&gt;   A          31.1%        98%      37%                 28%                 -9    </span></span>
+<span><span class="co">#&gt;   D          14.7%        9%       2%                  5%                  +3    </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; A scenario re-allocates simulated first-round votes; it is not a new model fit.</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"cand_c"</span>, transfer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cand_c <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>cand_b <span class="op">=</span> <span class="fl">0.3</span>, cand_d <span class="op">=</span> <span class="fl">0.5</span>, other <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; fr2027 scenario, simulated forecast as of 2026-11-30</span></span>
-<span><span class="co">#&gt;   fr_scenario(drop = "cand_c", transfer = list(cand_c = c(cand_b = 0.3, cand_d = 0.5, other = 0.2)))</span></span>
-<span><span class="co">#&gt;   simulations used: 1000 of 1000</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  candidate share p_first p_qualify p_win p_win_base change</span></span>
-<span><span class="co">#&gt;     cand_b  24.0   0.377     0.820 0.553      0.428  0.125</span></span>
-<span><span class="co">#&gt;     cand_a  25.6   0.534     0.753 0.225      0.371 -0.146</span></span>
-<span><span class="co">#&gt;     cand_d  20.7   0.089     0.427 0.221      0.025  0.197</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="a-shift-in-support">A shift in support<a class="anchor" aria-label="anchor" href="#a-shift-in-support"></a>
-</h3>
-<p><code>shift</code> moves candidates by a number of percentage points
-and rescales everyone else so that the total stays at 100.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></code></pre></div>
+<p><img src="fr2027_files/figure-html/scenario-plot-1.png" class="r-plt" alt="" width="100%"></p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>shift <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>cand_a <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>, cand_c <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; fr2027 scenario, simulated forecast as of 2026-11-30</span></span>
-<span><span class="co">#&gt;   fr_scenario(shift = c(cand_a = -3, cand_c = 2))</span></span>
-<span><span class="co">#&gt;   simulations used: 1000 of 1000</span></span>
+<code class="sourceCode R"><span><span class="co"># say where the votes go; "other" is the minor candidates bundled together</span></span>
+<span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"C"</span>, transfer <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>C <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>B <span class="op">=</span> <span class="fl">0.3</span>, D <span class="op">=</span> <span class="fl">0.5</span>, other <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; Chance of being elected: baseline and scenario</span></span>
+<span><span class="co">#&gt;   fr_scenario(drop = "C", transfer = list(C = c(B = 0.3, D = 0.5, other = 0.2)))</span></span>
+<span><span class="co">#&gt;   Data as of 30 November 2026; 1000/1000 simulations</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  candidate share p_first p_qualify p_win p_win_base change</span></span>
-<span><span class="co">#&gt;     cand_b  19.2   0.246     0.597 0.415      0.428 -0.013</span></span>
-<span><span class="co">#&gt;     cand_a  22.6   0.528     0.776 0.332      0.371 -0.039</span></span>
-<span><span class="co">#&gt;     cand_c  19.2   0.217     0.577 0.227      0.176  0.051</span></span>
-<span><span class="co">#&gt;     cand_d  12.3   0.009     0.049 0.026      0.025  0.002</span></span></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="who-makes-the-run-off">Who makes the run-off<a class="anchor" aria-label="anchor" href="#who-makes-the-run-off"></a>
-</h3>
-<p><code>finalists</code> keeps only the simulations in which those two
-candidates reach the run-off. The probabilities are then conditional on
-that pairing.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>finalists <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cand_a"</span>, <span class="st">"cand_c"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; fr2027 scenario, simulated forecast as of 2026-11-30</span></span>
-<span><span class="co">#&gt;   fr_scenario(finalists = c("cand_a", "cand_c"))</span></span>
-<span><span class="co">#&gt;   simulations used: 369 of 1000  (conditional on the finalists: probabilities are conditional)</span></span>
+<span><span class="co">#&gt;   candidate  first round  run-off  elected - baseline  elected - scenario  change</span></span>
+<span><span class="co">#&gt;   B          24.0%        82%      43%                 55%                 +13   </span></span>
+<span><span class="co">#&gt;   A          25.6%        75%      37%                 23%                 -15   </span></span>
+<span><span class="co">#&gt;   D          20.7%        43%      2%                  22%                 +20   </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;  candidate share p_first p_qualify p_win p_win_base change</span></span>
-<span><span class="co">#&gt;     cand_a  26.4   0.767         1  0.58      0.371  0.209</span></span>
-<span><span class="co">#&gt;     cand_c  20.3   0.233         1  0.42      0.176  0.244</span></span></code></pre></div>
-<p>Hypotheses combine and are applied in the order drop, shift,
-finalists.</p>
-</div>
-<div class="section level3">
-<h3 id="what-a-scenario-is-not">What a scenario is not<a class="anchor" aria-label="anchor" href="#what-a-scenario-is-not"></a>
-</h3>
+<span><span class="co">#&gt; A scenario re-allocates simulated first-round votes; it is not a new model fit.</span></span>
+<span><span class="co"># a shift in support, in percentage points</span></span>
+<span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>shift <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>A <span class="op">=</span> <span class="op">-</span><span class="fl">3</span>, C <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; Chance of being elected: baseline and scenario</span></span>
+<span><span class="co">#&gt;   fr_scenario(shift = c(A = -3, C = 2))</span></span>
+<span><span class="co">#&gt;   Data as of 30 November 2026; 1000/1000 simulations</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   candidate  first round  run-off  elected - baseline  elected - scenario  change</span></span>
+<span><span class="co">#&gt;   B          19.2%        60%      43%                 41%                 -1    </span></span>
+<span><span class="co">#&gt;   A          22.6%        78%      37%                 33%                 -4    </span></span>
+<span><span class="co">#&gt;   C          19.2%        58%      18%                 23%                 +5    </span></span>
+<span><span class="co">#&gt;   D          12.3%        5%       2%                  3%                  0     </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; A scenario re-allocates simulated first-round votes; it is not a new model fit.</span></span>
+<span><span class="co"># condition on a run-off pairing</span></span>
+<span><span class="fu"><a href="../reference/fr_scenario.html">fr_scenario</a></span><span class="op">(</span>finalists <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"C"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; !! DEMO DATA: fictional candidates and polls, not real results.</span></span>
+<span><span class="co">#&gt; Chance of being elected: baseline and scenario</span></span>
+<span><span class="co">#&gt;   fr_scenario(finalists = c("A", "C"))</span></span>
+<span><span class="co">#&gt;   Data as of 30 November 2026; 369/1000 simulations (conditional on the chosen pairing)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   candidate  first round  run-off  elected - baseline  elected - scenario  change</span></span>
+<span><span class="co">#&gt;   A          26.4%        100%     37%                 58%                 +21   </span></span>
+<span><span class="co">#&gt;   C          20.3%        100%     18%                 42%                 +24   </span></span>
+<span><span class="co">#&gt;   B          15.5%        0%       43%                 0%                  -43   </span></span>
+<span><span class="co">#&gt;   D          11.0%        0%       2%                  0%                  -2    </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; A scenario re-allocates simulated first-round votes; it is not a new model fit.</span></span></code></pre></div>
 <p>A scenario is arithmetic on simulated shares, not a new fit of the
-model:</p>
-<ul>
-<li>run-off win probabilities are the fitted ones and do not change when
-a candidate drops out (their voters are moved in the first round
-only);</li>
-<li>a pairing the run-off model has not covered falls back to
-<code>runoff_default</code> (0.5 unless you change it), and the printout
-says how much probability rests on such pairings;</li>
-<li>with <code>finalists</code>, a pairing that appears in fewer than 30
-simulations is refused rather than reported on too few draws.</li>
-</ul>
-</div>
+model: run-off win probabilities do not change when a candidate drops
+out, a pairing the run-off model has not covered uses a default (and the
+printout says how much probability rests on it), and a pairing seen in
+fewer than 30 simulations is refused. See <code><a href="../reference/fr_scenario.html">?fr_scenario</a></code>.</p>
 </div>
 <div class="section level2">
-<h2 id="sources-and-licences">Sources and licences<a class="anchor" aria-label="anchor" href="#sources-and-licences"></a>
+<h2 id="the-tables-themselves">7. The tables themselves<a class="anchor" aria-label="anchor" href="#the-tables-themselves"></a>
 </h2>
+<p>Every function above is built on tables you can query directly:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/fr_polls.html">fr_polls</a></span><span class="op">(</span>candidate <span class="op">=</span> <span class="st">"A"</span>, since <span class="op">=</span> <span class="st">"2026-11-01"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fieldwork_end"</span>, <span class="st">"pollster"</span>, <span class="st">"share"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     fieldwork_end       pollster share</span></span>
+<span><span class="co">#&gt; 201    2026-11-01 Institut Alpha    27</span></span>
+<span><span class="co">#&gt; 211    2026-11-04   Beta Opinion    26</span></span>
+<span><span class="co">#&gt; 221    2026-11-07 Gamma Research    22</span></span>
+<span><span class="co">#&gt; 231    2026-11-10    Delta Panel    26</span></span>
+<span><span class="co">#&gt; 241    2026-11-13 Epsilon Survey    22</span></span>
+<span><span class="co">#&gt; 251    2026-11-16 Institut Alpha    25</span></span>
+<span><span class="fu"><a href="../reference/fr_forecast.html">fr_forecast</a></span><span class="op">(</span>target <span class="op">=</span> <span class="st">"win"</span>, source <span class="op">=</span> <span class="st">"polls"</span><span class="op">)</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"candidate_id"</span>, <span class="st">"value"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;    candidate_id   value</span></span>
+<span><span class="co">#&gt; 8        cand_b 0.42800</span></span>
+<span><span class="co">#&gt; 4        cand_a 0.37080</span></span>
+<span><span class="co">#&gt; 12       cand_c 0.17610</span></span>
+<span><span class="co">#&gt; 16       cand_d 0.02453</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/fr_runoff.html">fr_runoff</a></span><span class="op">(</span>polled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"pairing_id"</span>, <span class="st">"p_pairing"</span>, <span class="st">"p_a_wins"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="co">#&gt;          pairing_id p_pairing p_a_wins</span></span>
+<span><span class="co">#&gt; 12 cand_a_vs_cand_b     0.525     0.28</span></span>
+<span><span class="co">#&gt; 13 cand_a_vs_cand_c     0.369     0.58</span></span>
+<span><span class="co">#&gt; 16 cand_b_vs_cand_c     0.061     0.66</span></span>
+<span><span class="co">#&gt; 14 cand_a_vs_cand_d     0.026     0.36</span></span>
+<span><span class="co">#&gt; 17 cand_b_vs_cand_d     0.017     0.57</span></span></code></pre></div>
+<p><code><a href="../reference/fr_candidates.html">fr_candidates()</a></code>, <code><a href="../reference/fr_poll_average.html">fr_poll_average()</a></code>,
+<code><a href="../reference/fr_forecast_history.html">fr_forecast_history()</a></code> and <code><a href="../reference/fr_events.html">fr_events()</a></code> complete
+the set.</p>
+</div>
+<div class="section level2">
+<h2 id="use-it-in-your-work">8. Use it in your work<a class="anchor" aria-label="anchor" href="#use-it-in-your-work"></a>
+</h2>
+<p><code><a href="../reference/fr_export.html">fr_export()</a></code> saves a table, or every table of a
+comparison or scenario, as CSV, with a note on the sources and the
+licence next to it. <code>excel = TRUE</code> writes the format a French
+Excel opens directly (semicolons, decimal comma).</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_sources.html">fr_sources</a></span><span class="op">(</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"name"</span>, <span class="st">"licence"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;        id                             name              licence</span></span>
-<span><span class="co">#&gt; 1   polls                  Synthetic polls MIT (fictional data)</span></span>
-<span><span class="co">#&gt; 2 markets Synthetic market-model estimates MIT (fictional data)</span></span></code></pre></div>
-<p>With the real data, this lists each upstream source with its licence.
-The poll tables come from Wikipedia under CC BY-SA 4.0: credit them and
-keep the licence if you republish poll-level data.</p>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_export.html">fr_export</a></span><span class="op">(</span><span class="va">x</span>, <span class="st">"comparison.csv"</span>, excel <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<p><code><a href="../reference/fr_cite.html">fr_cite()</a></code> gives the reference of the data release you
+are using, the credit line for a chart, and what the licence asks of
+you:</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/fr_cite.html">fr_cite</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; How to cite and credit these data</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; !! These are the package's fictional demo data: do not publish them as results.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Malouche, D. (2026). FR2027 Electoral Climate: published data, release of 2026-11-30.</span></span>
+<span><span class="co">#&gt; https://github.com/malouche/fr2027-data</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Poll data compiled by Wikipedia contributors (pages on the polls for the 2027 French</span></span>
+<span><span class="co">#&gt; presidential election).</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). If you republish</span></span>
+<span><span class="co">#&gt; the data or a table made from them, credit the project and the Wikipedia contributors,</span></span>
+<span><span class="co">#&gt; and share it under the same licence.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; For a chart: "Source: FR2027 Electoral Climate project (D. Malouche), polls compiled by</span></span>
+<span><span class="co">#&gt; Wikipedia, CC BY-SA 4.0, data as of 30 November 2026."</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; The polls are published under French law (loi n° 77-808 of 19 July 1977): no poll-based</span></span>
+<span><span class="co">#&gt; figure may be published during the ban before each round.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; R package: Malouche, D. fr2027: polls, forecasts and scenarios for the 2027 French</span></span>
+<span><span class="co">#&gt; presidential election. https://malouche.github.io/fr2027/</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="what-the-package-does-not-contain">What the package does not contain<a class="anchor" aria-label="anchor" href="#what-the-package-does-not-contain"></a>
+</h2>
+<ul>
+<li>No prediction-market prices or market-based estimates, and no ACLED
+records: their terms do not allow it.</li>
+<li>Nothing during the legal poll-publication ban before each round (loi
+n° 77-808 du 19 juillet 1977): the project makes no release then, so the
+package shows the last data published before the ban.</li>
+<li>The figures are model estimates with their uncertainty, not
+predictions to bet on.</li>
+</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

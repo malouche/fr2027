@@ -14,7 +14,10 @@ fr_polls(candidate = NULL, pollster = NULL, since = NULL, until = NULL)
 
 - candidate:
 
-  Optional vector of candidate identifiers.
+  Optional vector of candidates: identifiers (`"lepen_marine"`), names
+  (`"Marine Le Pen"`) or short names (`"Le Pen"`), in any case, with or
+  without accents. An unambiguous part of a name also works
+  (`"melenchon"`).
 
 - pollster:
 

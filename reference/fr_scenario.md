@@ -23,8 +23,9 @@ fr_scenario(
 
 - drop:
 
-  Candidate identifiers who do not run. Their share is redistributed to
-  the remaining candidates.
+  Candidates who do not run (identifiers or names, as in
+  [`fr_polls()`](https://malouche.github.io/fr2027/reference/fr_polls.md)).
+  Their share is redistributed to the remaining candidates.
 
 - transfer:
 
@@ -83,11 +84,35 @@ a new model fit. In particular:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-fr_update("path/to/dashboard/data")
-s <- fr_scenario(drop = "retailleau_bruno")
+old <- options(fr2027.cache = tempfile("fr2027_"))
+fr_update(fr_demo(), quiet = TRUE)     # fictional demo data
+s <- fr_scenario(drop = "cand_c")
 s
+#> !! DEMO DATA: fictional candidates and polls, not real results.
+#> Chance of being elected: baseline and scenario
+#>   fr_scenario(drop = "cand_c")
+#>   Data as of 30 November 2026; 1000/1000 simulations
+#> 
+#>   candidate  first round  run-off  elected - baseline  elected - scenario  change
+#>   B          23.0%        93%      43%                 67%                 +24   
+#>   A          31.1%        98%      37%                 28%                 -9    
+#>   D          14.7%        9%       2%                  5%                  +3    
+#> 
+#> A scenario re-allocates simulated first-round votes; it is not a new model fit.
 plot(s)
-fr_scenario(finalists = c("lepen_marine", "philippe_edouard"))
-} # }
+
+fr_scenario(finalists = c("cand_a", "cand_c"))
+#> !! DEMO DATA: fictional candidates and polls, not real results.
+#> Chance of being elected: baseline and scenario
+#>   fr_scenario(finalists = c("cand_a", "cand_c"))
+#>   Data as of 30 November 2026; 369/1000 simulations (conditional on the chosen pairing)
+#> 
+#>   candidate  first round  run-off  elected - baseline  elected - scenario  change
+#>   A          26.4%        100%     37%                 58%                 +21   
+#>   C          20.3%        100%     18%                 42%                 +24   
+#>   B          15.5%        0%       43%                 0%                  -43   
+#>   D          11.0%        0%       2%                  0%                  -2    
+#> 
+#> A scenario re-allocates simulated first-round votes; it is not a new model fit.
+options(old)
 ```

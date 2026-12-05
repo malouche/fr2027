@@ -2,20 +2,26 @@
 
 [![R-CMD-check](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/malouche/fr2027/actions/workflows/R-CMD-check.yaml)
 
-Polls, forecasts and scenarios for the 2027 French presidential election
-(first round 18 April 2027, run-off 2 May 2027), from the [FR2027
-Electoral Climate](https://github.com/malouche/FR2027_ElectoralClimate)
-project.
+Follow the 2027 French presidential election from R (first round 18
+April 2027, run-off 2 May 2027): where the race stands, how candidates
+compare, what the polls say, what could happen on election day, and what
+would change if a candidate withdrew. For journalists, students,
+researchers and citizens, in **English and French**. *Version française
+plus bas.*
 
-> **Status: development version (0.0.0.9000).** The real data are not
-> public yet:
+The data come from the [FR2027 Electoral
+Climate](https://fr2027-electoral-climate.netlify.app/) project
+(published national polls, a poll average and a forecast, updated
+weekly). Documentation: <https://malouche.github.io/fr2027/>.
+
+> **Status: development version.** The real data are not public yet:
 > [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
 > will download them once the first release is out at
 > [fr2027-data](https://github.com/malouche/fr2027-data/releases). Until
-> then, you can try everything on the synthetic demo data that ships
-> with the package. Documentation: <https://malouche.github.io/fr2027/>.
+> then you can try everything on the fictional demo data that ships with
+> the package.
 
-## Installation
+## Install
 
 ``` r
 
@@ -23,118 +29,111 @@ project.
 remotes::install_github("malouche/fr2027")
 ```
 
-## Try it on the demo data
+## In five lines
 
 ``` r
 
 library(fr2027)
-fr_update(fr_demo())     # synthetic tables: fictional candidates cand_a ... cand_k
-fr_scenario(drop = "cand_c")
+fr_update()                                # the latest data (or fr_update(fr_demo()) to try)
+fr_snapshot()                              # the race at a glance
+fr_compare(c("Le Pen", "Philippe"))        # two candidates side by side
+fr_plot_forecast("win")                    # a chart ready to publish
+fr_scenario(drop = "Retailleau")           # what if a candidate withdrew?
 ```
 
-The [Get
-started](https://malouche.github.io/fr2027/articles/fr2027.html) article
-walks through every function on these data.
+Candidates can be named by identifier, name or short name, with or
+without accents. The examples on this page use real names; with the demo
+data, use `"A"` to `"K"` (or `cand_a` to `cand_k`).
 
-`fr2027` is a client. It does not collect data or fit models. It
-downloads the tables the project publishes into a local cache and gives
-you functions to query them and to run what-if scenarios on the
-simulated first round.
+## What you can do
 
-## One command to get everything up to date
+| Question | Function |
+|----|----|
+| Where does the race stand? | [`fr_snapshot()`](https://malouche.github.io/fr2027/reference/fr_snapshot.md) |
+| How do two or more candidates compare? | [`fr_compare()`](https://malouche.github.io/fr2027/reference/fr_compare.md), then [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
+| What do the polls say? | [`fr_polls()`](https://malouche.github.io/fr2027/reference/fr_polls.md), [`fr_poll_average()`](https://malouche.github.io/fr2027/reference/fr_poll_average.md), [`fr_plot_polls()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
+| What could happen on election day? | [`fr_forecast()`](https://malouche.github.io/fr2027/reference/fr_forecast.md), [`fr_plot_forecast()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
+| How has the forecast moved? | [`fr_forecast_history()`](https://malouche.github.io/fr2027/reference/fr_forecast_history.md), [`fr_plot_history()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
+| Which run-offs are likely? | [`fr_runoff()`](https://malouche.github.io/fr2027/reference/fr_runoff.md), [`fr_plot_runoff()`](https://malouche.github.io/fr2027/reference/fr_plot.md) |
+| What if…? (withdrawal, vote transfers, shift, given run-off) | [`fr_scenario()`](https://malouche.github.io/fr2027/reference/fr_scenario.md), then [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
+| Save the results, credit the sources | [`fr_export()`](https://malouche.github.io/fr2027/reference/fr_export.md), [`fr_cite()`](https://malouche.github.io/fr2027/reference/fr_cite.md) |
+| French or English output | `fr_language("fr")`, `fr_language("en")` |
+
+Charts are ggplot2 objects in the candidates’ colours, with a caption
+that credits the sources and gives the date of the data. Exports come
+with a note on the sources and the licence; `excel = TRUE` writes the
+format a French Excel opens directly.
+
+## Scenarios
 
 ``` r
 
-library(fr2027)
-fr_update()   # downloads the latest release of the published tables
-fr_info()     # forecast as of ..., how old, scenarios available?
-```
-
-Run
-[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-again whenever you want fresh numbers. It stages every file and replaces
-the cache only if all required files arrived.
-
-## Get the data
-
-The examples below use the identifiers of the demo data (`cand_a` to
-`cand_k`), so they run as they are after `fr_update(fr_demo())`. With
-the real data,
-[`fr_candidates()`](https://malouche.github.io/fr2027/reference/fr_candidates.md)
-gives the identifiers to use.
-
-``` r
-
-fr_candidates()                                  # identifiers, names, parties, blocs
-fr_polls(candidate = "cand_a", since = "2026-11-01")
-fr_poll_average("cand_c")                        # daily state-space average with 90% interval
-fr_forecast(target = "win", source = "polls")    # latest forecast
-fr_forecast_history(candidate = "cand_b")
-fr_runoff(polled = TRUE)                         # pairings and run-off win probabilities
-fr_events()                                      # dated shocks
-fr_sources()                                     # licences and attribution
-```
-
-## Pick scenarios
-
-``` r
-
-fr_scenario(drop = "cand_c")                                    # a candidate does not run
-fr_scenario(drop = "cand_c",                                    # ... and where their votes go
-            transfer = list(cand_c = c(cand_b = 0.3, cand_d = 0.5, other = 0.2)))
-fr_scenario(shift = c(cand_a = -2))                             # 2 points less for cand_a
-fr_scenario(finalists = c("cand_a", "cand_c"))                  # condition on a run-off pairing
-plot(fr_scenario(drop = "cand_c"))
+fr_scenario(drop = "Retailleau")                                   # a candidate does not run
+fr_scenario(drop = "Retailleau",                                   # ... and where their votes go
+            transfer = list(Retailleau = c(Philippe = 0.6, "Le Pen" = 0.3, other = 0.1)))
+fr_scenario(shift = c("Le Pen" = -2))                              # 2 points less
+fr_scenario(finalists = c("Le Pen", "Philippe"))                   # condition on a run-off pairing
 ```
 
 A scenario is arithmetic on a joint sample of simulated election-day
-results. It is not a refit. Run-off win probabilities do not change when
-you drop a candidate, and pairings the model has not covered use a
-default (and a warning). See
-[`?fr_scenario`](https://malouche.github.io/fr2027/reference/fr_scenario.md).
+results, not a new fit of the model. See
+[`?fr_scenario`](https://malouche.github.io/fr2027/reference/fr_scenario.md)
+for what that implies.
 
-## Data source
+## Data and licences
 
-By default
 [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-downloads the latest release of
+downloads the latest weekly release of
 [malouche/fr2027-data](https://github.com/malouche/fr2027-data/releases),
-one GitHub release per forecast date, licensed CC BY-SA 4.0. The
-releases start when the project makes its derived data public; until
-then
-[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-stops with a message saying so and leaves the cache untouched.
+one release per forecast date, licensed **CC BY-SA 4.0** because the
+poll-level data come from Wikipedia. If you republish the data or a
+table made from them, credit the project and the Wikipedia contributors
+and keep the licence;
+[`fr_cite()`](https://malouche.github.io/fr2027/reference/fr_cite.md)
+gives the exact wording.
 
-To use something else, pass it to
-[`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
-or set it once with `options(fr2027.source = ...)` or the
-`FR2027_SOURCE` environment variable:
+The package contains no prediction-market prices or market-based
+estimates and no ACLED records (their terms do not allow it), and the
+project publishes nothing during the legal poll-publication ban before
+each round (loi n° 77-808 du 19 juillet 1977). Code: MIT.
+
+To reproduce an analysis, use a fixed release (the tag is the forecast
+date):
 
 ``` r
 
-# a fixed release, to reproduce an analysis (the tag is the forecast date)
 fr_update("https://github.com/malouche/fr2027-data/releases/download/2027-03-01")
-# a local folder with the same files, e.g. the project's dashboard/data
-fr_update("path/to/dashboard/data")
 ```
 
-The scenario engine reads `simulation_sample.csv` and
-`sample_meta.json`. The project pipeline now produces them:
-`R/simulation_sample.R` writes the joint simulated first round at refit
-time (`dashboard/R/refit_models.R`, stage `sample`), and the dashboard
-export validates it and publishes it next to the other tables. The
-sample is polls-only, core line-up, and is withheld during the poll
-embargo like the forecasts.
+------------------------------------------------------------------------
 
-## Licences
+## En français
 
-Code: MIT. Data come from several upstream sources with their own terms
-(Wikipedia poll tables CC BY-SA 4.0; market-derived estimates only, no
-prices; others).
-[`fr_sources()`](https://malouche.github.io/fr2027/reference/fr_sources.md)
-lists them. The package performs no embargo logic: it reflects what the
-pipeline has already published, which applies the legal poll-publication
-embargo.
+`fr2027` permet de suivre la présidentielle 2027 depuis R : où en est la
+course, comment se comparent les candidats, ce que disent les sondages,
+ce qui pourrait se passer le jour du vote, et ce qui changerait si un
+candidat se retirait. Pour les journalistes, les étudiants, les
+chercheurs et les citoyens.
+
+``` r
+
+remotes::install_github("malouche/fr2027")
+library(fr2027)
+fr_language("fr")                          # sorties et graphiques en français
+fr_update()                                # les dernières données (ou fr_update(fr_demo()) pour essayer)
+fr_snapshot()                              # la course en bref
+fr_compare(c("Le Pen", "Philippe"))        # deux candidats côte à côte
+fr_plot_forecast("win")                    # un graphique prêt à publier
+fr_scenario(drop = "Retailleau")           # et si un candidat se retirait ?
+fr_export(fr_compare(c("Le Pen", "Philippe")), "comparaison.csv", excel = TRUE)
+fr_cite()                                  # comment citer les données
+```
+
+Les données sont sous licence CC BY-SA 4.0 (les sondages viennent de
+Wikipédia) : en cas de republication, citez le projet et les
+contributeurs de Wikipédia et conservez la licence. Le guide complet en
+français : [Prise en
+main](https://malouche.github.io/fr2027/articles/fr2027-fr.html).
 
 # Package index
 
@@ -150,6 +149,25 @@ Bring the local copy up to date and see what is in it.
   : Where the local copy of the data lives
 - [`fr_demo()`](https://malouche.github.io/fr2027/reference/fr_demo.md)
   : Synthetic demo data shipped with the package
+
+## Read the race
+
+A brief, comparisons and the language of the output.
+
+- [`fr_snapshot()`](https://malouche.github.io/fr2027/reference/fr_snapshot.md)
+  : The race at a glance
+- [`fr_compare()`](https://malouche.github.io/fr2027/reference/fr_compare.md)
+  : Compare candidates
+- [`fr_language()`](https://malouche.github.io/fr2027/reference/fr_language.md)
+  : Choose the language of the package: French or English
+
+## Charts
+
+- [`fr_plot_polls()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_forecast()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_history()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_runoff()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  : Charts ready for an article
 
 ## Query the data
 
@@ -175,16 +193,25 @@ Bring the local copy up to date and see what is in it.
 - [`fr_scenario()`](https://malouche.github.io/fr2027/reference/fr_scenario.md)
   : Scenario analysis on the simulated first round
 
+## Use the results
+
+- [`fr_export()`](https://malouche.github.io/fr2027/reference/fr_export.md)
+  : Save results as CSV files, with the credit line the licence requires
+- [`fr_cite()`](https://malouche.github.io/fr2027/reference/fr_cite.md)
+  : How to cite and credit the data
+
 ## Package
 
 - [`fr2027`](https://malouche.github.io/fr2027/reference/fr2027-package.md)
   [`fr2027-package`](https://malouche.github.io/fr2027/reference/fr2027-package.md)
-  : fr2027: Polls, Forecasts and Scenarios for the 2027 French
-  Presidential Election
+  : fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027
+  French Presidential Election
 
 # Articles
 
-### All vignettes
+### Guides
 
 - [Getting started with
   fr2027](https://malouche.github.io/fr2027/articles/fr2027.md):
+- [Prise en main de fr2027 (en
+  français)](https://malouche.github.io/fr2027/articles/fr2027-fr.md):

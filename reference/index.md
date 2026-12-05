@@ -13,6 +13,25 @@ Bring the local copy up to date and see what is in it.
 - [`fr_demo()`](https://malouche.github.io/fr2027/reference/fr_demo.md)
   : Synthetic demo data shipped with the package
 
+## Read the race
+
+A brief, comparisons and the language of the output.
+
+- [`fr_snapshot()`](https://malouche.github.io/fr2027/reference/fr_snapshot.md)
+  : The race at a glance
+- [`fr_compare()`](https://malouche.github.io/fr2027/reference/fr_compare.md)
+  : Compare candidates
+- [`fr_language()`](https://malouche.github.io/fr2027/reference/fr_language.md)
+  : Choose the language of the package: French or English
+
+## Charts
+
+- [`fr_plot_polls()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_forecast()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_history()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  [`fr_plot_runoff()`](https://malouche.github.io/fr2027/reference/fr_plot.md)
+  : Charts ready for an article
+
 ## Query the data
 
 - [`fr_candidates()`](https://malouche.github.io/fr2027/reference/fr_candidates.md)
@@ -37,9 +56,16 @@ Bring the local copy up to date and see what is in it.
 - [`fr_scenario()`](https://malouche.github.io/fr2027/reference/fr_scenario.md)
   : Scenario analysis on the simulated first round
 
+## Use the results
+
+- [`fr_export()`](https://malouche.github.io/fr2027/reference/fr_export.md)
+  : Save results as CSV files, with the credit line the licence requires
+- [`fr_cite()`](https://malouche.github.io/fr2027/reference/fr_cite.md)
+  : How to cite and credit the data
+
 ## Package
 
 - [`fr2027`](https://malouche.github.io/fr2027/reference/fr2027-package.md)
   [`fr2027-package`](https://malouche.github.io/fr2027/reference/fr2027-package.md)
-  : fr2027: Polls, Forecasts and Scenarios for the 2027 French
-  Presidential Election
+  : fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027
+  French Presidential Election

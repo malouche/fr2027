@@ -50,8 +50,8 @@ fr_update(fr_demo())    # the synthetic demo data; fr_update() gets the real dat
 fr_info()
 #> fr2027 data
 #>   source        /home/runner/work/_temp/Library/fr2027/extdata/demo
-#>   forecast as of 2026-11-30 (4 days ago)
-#>   retrieved     2026-12-04T09:21:36+0000
+#>   forecast as of 2026-11-30 (5 days ago)
+#>   retrieved     2026-12-05T05:35:33+0000
 #>   scenarios     available
 options(old)
 ```

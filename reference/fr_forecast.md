@@ -24,7 +24,10 @@ fr_forecast(target = NULL, source = NULL, candidate = NULL)
 
 - candidate:
 
-  Optional vector of candidate identifiers.
+  Optional vector of candidates: identifiers (`"lepen_marine"`), names
+  (`"Marine Le Pen"`) or short names (`"Le Pen"`), in any case, with or
+  without accents. An unambiguous part of a name also works
+  (`"melenchon"`).
 
 ## Value
 
