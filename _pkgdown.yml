@@ -1,5 +1,9 @@
 url: https://malouche.github.io/fr2027/
 
+authors:
+  Dhafer Malouche:
+    href: https://dhafermalouche.net
+
 template:
   bootstrap: 5
 
