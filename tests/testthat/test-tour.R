@@ -34,3 +34,15 @@ test_that("the update message says what was loaded, where, and warns when real d
   expect_message(fr_update(fr_demo()), "replaced the real data")
   expect_output(print(fr_info()), "Fictional demo data")
 })
+
+test_that("fr_tour uses real data already in the folder, read only", {
+  local_fr_cache()
+  # pretend the folder holds real data
+  f <- file.path(fr_data_dir(), "metadata.json")
+  m <- jsonlite::fromJSON(f); m$synthetic <- FALSE
+  writeLines(jsonlite::toJSON(m, auto_unbox = TRUE), f)
+  before <- tools::md5sum(list.files(fr_data_dir(), full.names = TRUE))
+  pdf(NULL); on.exit(dev.off())
+  expect_output(fr_tour(pause = FALSE), "real data in your folder")
+  expect_identical(tools::md5sum(list.files(fr_data_dir(), full.names = TRUE)), before)
+})

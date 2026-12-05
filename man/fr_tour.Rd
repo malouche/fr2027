@@ -17,13 +17,15 @@ language (\code{\link[=fr_language]{fr_language()}}).}
 Nothing (called for what it shows).
 }
 \description{
-Shows the main features one after the other on the fictional demo data: the
+Shows the main features one after the other: the
 race at a glance, a comparison of candidates, charts, and a scenario. Each
 step prints the line of code it runs, so you can reuse it on the real data.
 }
 \details{
-The tour works on a temporary copy of the demo data: your own data, and the
-folder they are kept in (\code{\link[=fr_data_dir]{fr_data_dir()}}), are left exactly as they were.
+If the real data are already on your computer (\code{\link[=fr_update]{fr_update()}}), the tour uses
+them, so you see the real candidates. Otherwise it runs on a temporary copy
+of the fictional demo data. Either way, your data and the folder they are
+kept in (\code{\link[=fr_data_dir]{fr_data_dir()}}) are left exactly as they were.
 }
 \examples{
 fr_tour(pause = FALSE)

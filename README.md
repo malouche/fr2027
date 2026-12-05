@@ -12,10 +12,10 @@ The data come from the [FR2027 Electoral Climate](https://fr2027-electoral-clima
 project (published national polls, a poll average and a forecast, updated
 weekly). Documentation: <https://malouche.github.io/fr2027/>.
 
-> **Status: development version.** The real data are not public yet:
-> `fr_update()` will download them once the first release is out at
-> [fr2027-data](https://github.com/malouche/fr2027-data/releases). Until then you
-> can try everything on the fictional demo data that ships with the package.
+> **Status: development version.** The first data release is out
+> ([fr2027-data](https://github.com/malouche/fr2027-data/releases), polls
+> model only): `fr_update()` downloads it, and a new one follows every week.
+> No internet, or want to try it first? `fr_tour()` runs on fictional demo data.
 
 ## Install
 

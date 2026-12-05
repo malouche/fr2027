@@ -2,6 +2,11 @@
 
 ## For readers, in French or English
 
+* The first data release is published at
+  <https://github.com/malouche/fr2027-data/releases>: `fr_update()` with no
+  argument downloads it (polls model only, no market estimates).
+* `fr_tour()` uses the real data when they are already on your computer
+  (read only), and the fictional demo otherwise.
 * `fr_tour()`: a quick tour of the main features on the demo data, step by
   step, on a temporary copy that leaves your own data alone.
 * `fr_data_dir("path")` chooses the folder where the data are kept.
