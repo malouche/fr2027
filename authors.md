@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/malouche/fr2027/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/malouche/fr2027/blob/v0.1.0/inst/CITATION)
 
 Malouche, D. fr2027: Polls, Forecasts, Comparisons and Scenarios for the
 2027 French Presidential Election. R package,

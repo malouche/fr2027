@@ -23,14 +23,14 @@ A path (character), to pass to
 old <- options(fr2027.cache = tempfile("fr2027_demo_"))
 fr_update(fr_demo())
 #> fr2027: fictional demo data loaded (candidates A to K, not real results; as of 30 November 2026). For a quick tour of the package: fr_tour(). For the real data: fr_update().
-#> Stored in: /tmp/RtmpMc2cI7/fr2027_demo_1b5e25f0edac (choose another folder with fr_data_dir("...")).
+#> Stored in: /tmp/RtmpVYDF1Y/fr2027_demo_1b3a64c0a0b2 (choose another folder with fr_data_dir("...")).
 fr_info()
 #> !! DEMO DATA: fictional candidates and polls, not real results.
 #>   fr2027                                                  
 #>   source          Fictional demo data                     
 #>   forecast as of  30 November 2026 (5 days ago)           
-#>   retrieved       2026-12-05T14:33:39+0000                
-#>   folder          /tmp/RtmpMc2cI7/fr2027_demo_1b5e25f0edac
+#>   retrieved       2026-12-05T14:37:07+0000                
+#>   folder          /tmp/RtmpVYDF1Y/fr2027_demo_1b3a64c0a0b2
 #>   scenarios       available                               
 options(old)
 ```
