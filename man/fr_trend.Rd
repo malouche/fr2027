@@ -11,7 +11,9 @@ fr_trend(candidate = NULL, n = 6)
 }
 \arguments{
 \item{candidate}{Optional candidates (identifiers, names or short names).
-The default keeps the \code{n} highest in the poll average.}
+The default keeps the \code{n} highest in the poll average. Speed and order
+are computed for the reference line-up only; a candidate whom only
+some polls include appears in the table of changes, with a note.}
 
 \item{n}{How many candidates to keep when \code{candidate} is not given.}
 

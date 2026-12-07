@@ -64,3 +64,23 @@ test_that("fr_trend reads one window and one switch variant when the release has
   expect_true(all(tr$speed$window_days == 14))
   expect_output(print(tr), "Momentum")
 })
+
+test_that("a candidate outside the reference line-up is shown, ranked, and does not crash", {
+  local_fr_cache()
+  d <- fr_data_dir()
+  rd <- function(f) utils::read.csv(file.path(d, f), stringsAsFactors = FALSE)
+  wr <- function(x, f) utils::write.csv(x, file.path(d, f), row.names = FALSE)
+  sp <- rd("dynamics_speed.csv")
+  top <- sp$candidate_id[which.max(sp$level)]
+  wr(sp[sp$candidate_id != top, ], "dynamics_speed.csv")
+  for (f in c("dynamics_chances.csv", "dynamics_switch.csv")) {
+    x <- rd(f)
+    keep <- if ("ahead" %in% names(x)) x$ahead != top & x$behind != top else x$candidate_id != top
+    wr(x[keep, ], f)
+  }
+  tr <- fr_trend()
+  expect_true(top %in% tr$candidates)
+  expect_output(print(tr), "No speed or order")
+  expect_output(print(fr_trend(top)), "No speed or order")
+  expect_error(plot(fr_trend(top)), "No speed or order")
+})

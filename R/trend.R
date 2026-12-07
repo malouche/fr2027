@@ -14,7 +14,9 @@
 #' the polling noise; most week-to-week moves are not.
 #'
 #' @param candidate Optional candidates (identifiers, names or short names).
-#'   The default keeps the `n` highest in the poll average.
+#'   The default keeps the `n` highest in the poll average. Speed and order
+#'   are computed for the reference line-up only; a candidate whom only
+#'   some polls include appears in the table of changes, with a note.
 #' @param n How many candidates to keep when `candidate` is not given.
 #' @return An object of class `fr_trend`: a list with the data frames `speed`,
 #'   `chances`, `switch` and `changes`. It prints as a short report and has a
@@ -33,11 +35,16 @@ fr_trend <- function(candidate = NULL, n = 6) {
     x[x$window_days == w, ]
   }
   sp <- win(.fr_read_new("dynamics_speed", "through"))
-  ids <- .fr_ids(candidate) %||% utils::head(sp$candidate_id[order(-sp$level)], n)
   sw <- .fr_read_new("dynamics_switch", "date")
   if ("with_error" %in% names(sw)) sw <- sw[as.logical(sw$with_error), ]
   ch <- .fr_read_new("changes", c("date_from", "date_to"))
   ch <- ch[ch$metric == "poll_average", ]
+  # rank on the poll average, which covers every candidate; speed, chances and
+  # order exist only for the reference line-up
+  now <- ch[ch$window_days == min(ch$window_days), ]
+  now <- now$candidate_id[order(-now$value_to)]
+  ids <- .fr_ids(candidate) %||% utils::head(now, n)
+  ids <- c(intersect(now, ids), setdiff(ids, now))
   structure(list(
     speed = .fr_keep(sp, ids)[order(-.fr_keep(sp, ids)$level), ],
     chances = .fr_keep(win(.fr_read_new("dynamics_chances", "date")), ids),
@@ -54,7 +61,7 @@ print.fr_trend <- function(x, ...) {
   ch <- x$changes
   if (nrow(ch)) {
     wins <- sort(unique(ch$window_days))
-    ord <- x$speed$candidate_id
+    ord <- x$candidates
     .fr_rule(.tr("trd_changes"))
     out <- data.frame(.fr_label(ord), stringsAsFactors = FALSE)
     for (w in wins) {
@@ -67,23 +74,30 @@ print.fr_trend <- function(x, ...) {
     .fr_print_table(out)
   }
 
-  s <- x$speed
-  .fr_rule(.tr("trd_speed", s$window_days[1], .fmt_date(max(s$through))))
-  .fr_print_table(stats::setNames(
-    data.frame(.fr_label(s$candidate_id), .fmt_pct(s$level), .fmt_pts(s$speed, 2),
-               .fmt_interval(s$speed_lo, s$speed_hi, 2), .fmt_prob(s$p_rising)),
-    c(.tr("h_candidate"), .tr("h_level"), .tr("h_speed"), .tr("h_interval"), .tr("h_rising"))))
+  outside <- setdiff(x$candidates, x$speed$candidate_id)
+  if (length(outside)) cat("\n", .tr("trd_outside", paste(.fr_label(outside), collapse = ", ")), "\n", sep = "")
 
-  c2 <- x$chances
-  .fr_rule(.tr("trd_pace"))
-  c2 <- c2[c2$pace != "usual", ]
-  if (nrow(c2)) {
-    c2 <- c2[order(c2$quantity, -c2$p_now), ]
+  if (nrow(x$speed)) {
+    s <- x$speed
+    .fr_rule(.tr("trd_speed", s$window_days[1], .fmt_date(max(s$through))))
     .fr_print_table(stats::setNames(
-      data.frame(.fr_label(c2$candidate_id), vapply(c2$quantity, function(q) .tr(paste0("q_", q)), ""),
-                 .fmt_prob(c2$p_now), vapply(c2$pace, function(p) .tr(paste0("pace_", gsub(" ", "_", p))), "")),
-      c(.tr("h_candidate"), .tr("h_quantity"), .tr("h_chance"), .tr("h_pace"))))
-  } else cat(.tr("trd_pace_none"), "\n", sep = "")
+      data.frame(.fr_label(s$candidate_id), .fmt_pct(s$level), .fmt_pts(s$speed, 2),
+                 .fmt_interval(s$speed_lo, s$speed_hi, 2), .fmt_prob(s$p_rising)),
+      c(.tr("h_candidate"), .tr("h_level"), .tr("h_speed"), .tr("h_interval"), .tr("h_rising"))))
+  }
+
+  if (nrow(x$chances)) {
+    c2 <- x$chances
+    .fr_rule(.tr("trd_pace"))
+    c2 <- c2[c2$pace != "usual", ]
+    if (nrow(c2)) {
+      c2 <- c2[order(c2$quantity, -c2$p_now), ]
+      .fr_print_table(stats::setNames(
+        data.frame(.fr_label(c2$candidate_id), vapply(c2$quantity, function(q) .tr(paste0("q_", q)), ""),
+                   .fmt_prob(c2$p_now), vapply(c2$pace, function(p) .tr(paste0("pace_", gsub(" ", "_", p))), "")),
+        c(.tr("h_candidate"), .tr("h_quantity"), .tr("h_chance"), .tr("h_pace"))))
+    } else cat(.tr("trd_pace_none"), "\n", sep = "")
+  }
 
   w <- x$switch
   if (nrow(w)) {
@@ -105,6 +119,7 @@ print.fr_trend <- function(x, ...) {
 #' @export
 plot.fr_trend <- function(x, ...) {
   s <- x$speed
+  if (!nrow(s)) stop(.tr("trd_outside", paste(.fr_label(x$candidates), collapse = ", ")), call. = FALSE)
   s$candidate <- factor(.fr_label(s$candidate_id), levels = rev(.fr_label(s$candidate_id)))
   col <- stats::setNames(.fr_colours(s$candidate_id), as.character(s$candidate))
   ggplot2::ggplot(s, ggplot2::aes(x = .data$speed, y = .data$candidate, colour = .data$candidate)) +

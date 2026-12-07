@@ -41,6 +41,8 @@
   trd_title = c(en = "Momentum: who is moving, and how fast", fr = "Dynamique : qui bouge, et \u00e0 quelle vitesse"),
   trd_changes = c(en = "Change in the poll average, in points (* = clear, beyond the noise)",
                   fr = "\u00c9volution de la moyenne des sondages, en points (* = nette, au-del\u00e0 du bruit)"),
+  trd_outside = c(en = "No speed or order figures for %s. Only some polls include them, and those two sections compare the line-up that all polls share.",
+                  fr = "Pas de vitesse ni d'ordre pour %s. Seuls certains sondages les proposent, et ces deux sections comparent l'offre commune \u00e0 tous."),
   trd_win = c(en = "%d days", fr = "%d jours"),
   trd_speed = c(en = "Speed over the last %d days, up to %s", fr = "Vitesse sur les %d derniers jours, jusqu'au %s"),
   trd_pace = c(en = "Chances that are moving faster than usual", fr = "Chances qui bougent plus vite que d'habitude"),
