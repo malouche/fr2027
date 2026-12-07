@@ -45,3 +45,22 @@ test_that("an older local copy without the new tables says what to do", {
   expect_error(fr_attention(), "fr_update")
   expect_no_error(fr_polls())            # the rest still works
 })
+
+test_that("fr_trend reads one window and one switch variant when the release has several", {
+  local_fr_cache()
+  d <- fr_data_dir()
+  rd <- function(f) utils::read.csv(file.path(d, f), stringsAsFactors = FALSE)
+  wr <- function(x, f) utils::write.csv(x, file.path(d, f), row.names = FALSE)
+  sp <- rd("dynamics_speed.csv"); sp30 <- sp; sp30$window_days <- 30; sp30$speed <- sp30$speed + 1
+  wr(rbind(sp, sp30), "dynamics_speed.csv")
+  ch <- rd("dynamics_chances.csv"); ch30 <- ch; ch30$window_days <- 30
+  wr(rbind(ch, ch30), "dynamics_chances.csv")
+  sw <- rd("dynamics_switch.csv"); sw$with_error <- TRUE; sw2 <- sw; sw2$with_error <- FALSE
+  wr(rbind(sw, sw2), "dynamics_switch.csv")
+  tr <- fr_trend()
+  expect_false(anyDuplicated(tr$speed$candidate_id) > 0)
+  expect_false(anyDuplicated(tr$chances[c("candidate_id", "quantity")]) > 0)
+  expect_false(anyDuplicated(tr$switch[c("ahead", "behind")]) > 0)
+  expect_true(all(tr$speed$window_days == 14))
+  expect_output(print(tr), "Momentum")
+})

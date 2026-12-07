@@ -25,14 +25,22 @@
 #' fr_trend(c("cand_a", "cand_b"))
 #' @export
 fr_trend <- function(candidate = NULL, n = 6) {
-  sp <- .fr_read_new("dynamics_speed", "through")
+  # the release holds several windows (and a with/without-error variant of the
+  # switch table); the report uses the 14-day window and the with-error odds
+  win <- function(x) {
+    if (!"window_days" %in% names(x)) return(x)
+    w <- if (14 %in% x$window_days) 14 else min(x$window_days)
+    x[x$window_days == w, ]
+  }
+  sp <- win(.fr_read_new("dynamics_speed", "through"))
   ids <- .fr_ids(candidate) %||% utils::head(sp$candidate_id[order(-sp$level)], n)
   sw <- .fr_read_new("dynamics_switch", "date")
+  if ("with_error" %in% names(sw)) sw <- sw[as.logical(sw$with_error), ]
   ch <- .fr_read_new("changes", c("date_from", "date_to"))
   ch <- ch[ch$metric == "poll_average", ]
   structure(list(
     speed = .fr_keep(sp, ids)[order(-.fr_keep(sp, ids)$level), ],
-    chances = .fr_keep(.fr_read_new("dynamics_chances", "date"), ids),
+    chances = .fr_keep(win(.fr_read_new("dynamics_chances", "date")), ids),
     switch = sw[sw$ahead %in% ids & sw$behind %in% ids, ],
     changes = .fr_keep(ch, ids),
     candidates = ids), class = "fr_trend")
