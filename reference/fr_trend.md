@@ -21,7 +21,9 @@ plot(x, ...)
 - candidate:
 
   Optional candidates (identifiers, names or short names). The default
-  keeps the `n` highest in the poll average.
+  keeps the `n` highest in the poll average. Speed and order are
+  computed for the reference line-up only; a candidate whom only some
+  polls include appears in the table of changes, with a note.
 
 - n:
 
