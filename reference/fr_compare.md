@@ -37,7 +37,8 @@ It is a list of data frames you can use directly:
 - `polls`: polls in the window: number, mean, minimum, maximum, and the
   latest poll (date, pollster, share);
 
-- `forecast`: election-day forecast (share and 90% interval, chances of
+- `forecast`: election-day forecast (`extended` marks a candidate
+  outside the reference line-up; share and 90% interval, chances of
   finishing first, reaching the run-off and being elected);
 
 - `head_to_head`: one row per pair: `p_a_ahead` (share of simulations in
