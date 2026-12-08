@@ -78,27 +78,11 @@ fr_compare <- function(candidates, days = 30) {
   rownames(polls) <- NULL
 
   # election-day forecast
-  fw <- .fr_forecast_wide()
+  fw <- .fr_forecast_wide(extended = TRUE)
   forecast <- fw[match(ids, fw$candidate_id), ]
   forecast$candidate_id <- ids
+  forecast$extended <- forecast$extended %in% TRUE
   rownames(forecast) <- NULL
-  # a candidate outside the reference line-up is forecast in the line-up that
-  # adds them to it ("core+<id>")
-  forecast$extended <- FALSE
-  all_fc <- fr_forecast(source = "polls")
-  for (k in which(is.na(forecast$share))) {
-    y <- all_fc[all_fc$candidate_id == ids[k] & all_fc$lineup == paste0("core+", ids[k]), ]
-    if (!nrow(y)) next
-    v <- function(t, col = "value") { z <- y[[col]][y$target == t]; if (length(z)) z[1] else NA_real_ }
-    forecast$share[k] <- v("share")
-    forecast$share_q05[k] <- v("share", "q05")
-    forecast$share_q95[k] <- v("share", "q95")
-    forecast$p_first[k] <- v("first")
-    forecast$p_qualify[k] <- v("qualify")
-    forecast$p_win[k] <- v("win")
-    forecast$forecast_date[k] <- max(y$forecast_date)
-    forecast$extended[k] <- TRUE
-  }
 
   # pairs
   pairs <- utils::combn(ids, 2, simplify = FALSE)
@@ -176,11 +160,11 @@ print.fr_compare <- function(x, ...) {
 
   f <- x$forecast
   .fr_rule(.tr("cmp_forecast"))
-  out <- data.frame(lab(f$candidate_id), .fmt_pct(f$share), .fmt_interval(f$share_q05, f$share_q95),
+  out <- data.frame(.fr_star(f), .fmt_pct(f$share), .fmt_interval(f$share_q05, f$share_q95),
                     .fmt_prob(f$p_first), .fmt_prob(f$p_qualify), .fmt_prob(f$p_win))
   names(out) <- c(.tr("h_candidate"), .tr("h_share"), .tr("h_interval"), .tr("h_first"), .tr("h_qualify"), .tr("h_win"))
   .fr_print_table(out)
-  if (any(f$extended)) cat(.tr("cmp_extended", paste(lab(f$candidate_id[f$extended]), collapse = ", ")), "\n", sep = "")
+  if (any(f$extended)) cat(.fr_star_note(f), "\n", sep = "")
 
   h <- x$head_to_head
   .fr_rule(.tr("cmp_h2h"))

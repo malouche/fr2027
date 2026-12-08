@@ -98,3 +98,23 @@ test_that("fr_compare shows the forecast of a candidate outside the reference li
   expect_false(anyNA(cmp$forecast$share))
   expect_output(print(cmp), "not directly comparable")
 })
+
+test_that("snapshot and forecast charts keep a candidate outside the reference line-up, starred", {
+  local_fr_cache()
+  f <- file.path(fr_data_dir(), "forecast_latest.csv")
+  x <- utils::read.csv(f, stringsAsFactors = FALSE)
+  s <- x[x$lineup == "core" & x$target == "share", ]
+  id <- s$candidate_id[which.max(s$value)]
+  x$lineup[x$candidate_id == id & x$lineup == "core"] <- paste0("core+", id)
+  utils::write.csv(x, f, row.names = FALSE, na = "")
+  snap <- fr_snapshot()
+  expect_true(id %in% snap$forecast$candidate_id)
+  expect_output(print(snap), "not directly comparable")
+  pdf(NULL); on.exit(dev.off())
+  for (t in c("share", "win")) {
+    g <- fr_plot_forecast(t)
+    expect_true(any(grepl("*", levels(g$data$candidate), fixed = TRUE)))
+    expect_match(g$labels$caption, "not directly")
+    print(g)
+  }
+})

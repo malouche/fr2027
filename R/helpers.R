@@ -83,18 +83,36 @@
 }
 
 # latest polls-model forecast, one line-up, wide: one row per candidate
-.fr_forecast_wide <- function() {
-  x <- fr_forecast(source = "polls")
-  x <- x[x$lineup == .fr_lineup(x), ]
-  g <- function(t, col = "value") {
-    y <- x[x$target == t, ]
-    stats::setNames(y[[col]], y$candidate_id)
+.fr_forecast_wide <- function(extended = FALSE) {
+  all <- fr_forecast(source = "polls")
+  wide <- function(x, ids) {
+    g <- function(t, col = "value") {
+      y <- x[x$target == t, ]
+      stats::setNames(y[[col]], y$candidate_id)
+    }
+    data.frame(candidate_id = ids, share = unname(g("share")[ids]), share_q05 = unname(g("share", "q05")[ids]),
+               share_q95 = unname(g("share", "q95")[ids]), p_first = unname(g("first")[ids]),
+               p_qualify = unname(g("qualify")[ids]), p_win = unname(g("win")[ids]),
+               forecast_date = rep(max(x$forecast_date), length(ids)), stringsAsFactors = FALSE)
   }
-  ids <- unique(x$candidate_id[x$target == "share"])
-  data.frame(candidate_id = ids, share = g("share")[ids], share_q05 = g("share", "q05")[ids],
-             share_q95 = g("share", "q95")[ids], p_first = g("first")[ids], p_qualify = g("qualify")[ids],
-             p_win = g("win")[ids], forecast_date = max(x$forecast_date), row.names = NULL,
-             stringsAsFactors = FALSE)
+  x <- all[all$lineup == .fr_lineup(all), ]
+  out <- wide(x, unique(x$candidate_id[x$target == "share"]))
+  out$extended <- FALSE
+  if (!extended) return(out)
+  # a candidate outside the reference line-up is forecast in the line-up that
+  # adds them to it ("core+<id>")
+  y <- all[all$lineup == paste0("core+", all$candidate_id) & !all$candidate_id %in% out$candidate_id, ]
+  if (!nrow(y)) return(out)
+  more <- wide(y, unique(y$candidate_id[y$target == "share"]))
+  more$extended <- TRUE
+  rbind(out, more)
+}
+
+# names with a star for the candidates outside the reference line-up, and the
+# sentence that explains the star
+.fr_star <- function(f) paste0(.fr_label(f$candidate_id), ifelse(f$extended, " *", ""))
+.fr_star_note <- function(f) {
+  .tr("ext_note", paste(.fr_label(f$candidate_id[f$extended]), collapse = ", "))
 }
 
 # caption under every chart: source, licence, as-of date, demo warning

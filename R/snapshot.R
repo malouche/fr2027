@@ -2,7 +2,8 @@
 #'
 #' A short brief, like the "In short" panel of the project's dashboard: days to
 #' the vote, the forecast for the leading candidates, the most likely run-off,
-#' who moved in the poll average, and how many polls came out recently. Printed
+#' who moved in the poll average, and how many polls came out recently. A
+#' candidate whom only some polls include is marked with a star. Printed
 #' in the language set by [fr_language()].
 #'
 #' @param n Number of candidates to show, by projected first-round share.
@@ -17,7 +18,7 @@
 #' options(old)
 #' @export
 fr_snapshot <- function(n = 6, days = 14) {
-  fw <- .fr_forecast_wide()
+  fw <- .fr_forecast_wide(extended = TRUE)
   fw <- fw[order(-fw$share), ]
   as_of <- max(fw$forecast_date)
 
@@ -45,10 +46,11 @@ print.fr_snapshot <- function(x, ...) {
 
   .fr_rule(.tr("snap_forecast"))
   f <- x$forecast
-  out <- data.frame(.fr_label(f$candidate_id), .fmt_pct(f$share), .fmt_interval(f$share_q05, f$share_q95),
+  out <- data.frame(.fr_star(f), .fmt_pct(f$share), .fmt_interval(f$share_q05, f$share_q95),
                     .fmt_prob(f$p_qualify), .fmt_prob(f$p_win))
   names(out) <- c(.tr("h_candidate"), .tr("h_share"), .tr("h_interval"), .tr("h_qualify"), .tr("h_win"))
   .fr_print_table(out)
+  if (any(f$extended)) cat(.fr_star_note(f), "\n", sep = "")
 
   r <- x$runoff
   if (nrow(r)) {

@@ -74,11 +74,12 @@ fr_plot_polls <- function(candidates = NULL, since = NULL, until = NULL, points 
 #' @export
 fr_plot_forecast <- function(target = c("share", "qualify", "win", "first"), n = 12) {
   target <- match.arg(target)
-  fw <- .fr_forecast_wide()
+  fw <- .fr_forecast_wide(extended = TRUE)
+  cap <- function(f) paste(c(.fr_caption(), if (any(f$extended)) strwrap(.fr_star_note(f), 110)), collapse = "\n")
   if (target == "share") {
     fw <- utils::head(fw[order(-fw$share), ], n)
-    fw$candidate <- factor(.fr_label(fw$candidate_id), levels = rev(.fr_label(fw$candidate_id)))
-    col <- stats::setNames(.fr_colours(fw$candidate_id), .fr_label(fw$candidate_id))
+    fw$candidate <- factor(.fr_star(fw), levels = rev(.fr_star(fw)))
+    col <- stats::setNames(.fr_colours(fw$candidate_id), .fr_star(fw))
     return(ggplot2::ggplot(fw, ggplot2::aes(y = .data$candidate, colour = .data$candidate)) +
       ggplot2::geom_linerange(ggplot2::aes(xmin = .data$share_q05, xmax = .data$share_q95), linewidth = 3, alpha = 0.35) +
       ggplot2::geom_point(ggplot2::aes(x = .data$share), size = 3) +
@@ -87,21 +88,21 @@ fr_plot_forecast <- function(target = c("share", "qualify", "win", "first"), n =
       ggplot2::scale_colour_manual(values = col, guide = "none") +
       ggplot2::scale_x_continuous(labels = .lab_pct, expand = ggplot2::expansion(mult = c(0.02, 0.12))) +
       ggplot2::labs(title = .tr("p_fc_share"), subtitle = .tr("p_fc_share_sub"), x = .tr("p_y_share"), y = NULL,
-                    caption = .fr_caption()) +
+                    caption = cap(fw)) +
       .fr_theme())
   }
   col_p <- c(first = "p_first", qualify = "p_qualify", win = "p_win")[[target]]
   fw$p <- fw[[col_p]]
   fw <- utils::head(fw[order(-fw$p), ], n)
-  fw$candidate <- factor(.fr_label(fw$candidate_id), levels = rev(.fr_label(fw$candidate_id)))
-  col <- stats::setNames(.fr_colours(fw$candidate_id), .fr_label(fw$candidate_id))
+  fw$candidate <- factor(.fr_star(fw), levels = rev(.fr_star(fw)))
+  col <- stats::setNames(.fr_colours(fw$candidate_id), .fr_star(fw))
   ggplot2::ggplot(fw, ggplot2::aes(x = .data$p, y = .data$candidate, fill = .data$candidate)) +
     ggplot2::geom_col(width = 0.7) +
     ggplot2::geom_text(ggplot2::aes(label = .fmt_prob(.data$p)), hjust = -0.15, size = 3.3, colour = "grey20") +
     ggplot2::scale_fill_manual(values = col, guide = "none") +
     ggplot2::scale_x_continuous(labels = .lab_prob, limits = c(0, 1.1), breaks = seq(0, 1, 0.25)) +
     ggplot2::labs(title = .tr(paste0("p_fc_", target)), subtitle = .tr("p_fc_prob_sub"), x = .tr("p_prob"), y = NULL,
-                  caption = .fr_caption()) +
+                  caption = cap(fw)) +
     .fr_theme()
 }
 
