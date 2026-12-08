@@ -17,7 +17,8 @@
 #'   The default keeps the `n` highest in the poll average. Speed and order
 #'   are computed for the reference line-up only; a candidate whom only
 #'   some polls include appears in the table of changes, with a note.
-#' @param n How many candidates to keep when `candidate` is not given.
+#' @param n How many candidates to keep when `candidate` is not given. The one
+#'   whose poll average rose most in 30 days is always kept.
 #' @return An object of class `fr_trend`: a list with the data frames `speed`,
 #'   `chances`, `switch` and `changes`. It prints as a short report and has a
 #'   [plot()] method.
@@ -26,7 +27,7 @@
 #' fr_trend()
 #' fr_trend(c("cand_a", "cand_b"))
 #' @export
-fr_trend <- function(candidate = NULL, n = 6) {
+fr_trend <- function(candidate = NULL, n = 10) {
   # the release holds several windows (and a with/without-error variant of the
   # switch table); the report uses the 14-day window and the with-error odds
   win <- function(x) {
@@ -43,7 +44,7 @@ fr_trend <- function(candidate = NULL, n = 6) {
   # order exist only for the reference line-up
   now <- ch[ch$window_days == min(ch$window_days), ]
   now <- now$candidate_id[order(-now$value_to)]
-  ids <- .fr_ids(candidate) %||% utils::head(now, n)
+  ids <- .fr_ids(candidate) %||% .fr_leading(now, n)
   ids <- c(intersect(now, ids), setdiff(ids, now))
   structure(list(
     speed = .fr_keep(sp, ids)[order(-.fr_keep(sp, ids)$level), ],

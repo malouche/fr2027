@@ -6,7 +6,8 @@
 #' candidate whom only some polls include is marked with a star. Printed
 #' in the language set by [fr_language()].
 #'
-#' @param n Number of candidates to show, by projected first-round share.
+#' @param n Number of candidates to show, by projected first-round share. The
+#'   one whose poll average rose most in 30 days is always shown.
 #' @param days Window, in days, for the movers and the recent polls.
 #' @return An object of class `fr_snapshot` (a list: `as_of`, `days_left`,
 #'   `forecast`, `runoff`, `moves`, `polls`), printed as a brief.
@@ -17,7 +18,7 @@
 #' fr_language("fr"); fr_snapshot(); fr_language("en")
 #' options(old)
 #' @export
-fr_snapshot <- function(n = 6, days = 14) {
+fr_snapshot <- function(n = 10, days = 14) {
   fw <- .fr_forecast_wide(extended = TRUE)
   fw <- fw[order(-fw$share), ]
   as_of <- max(fw$forecast_date)
@@ -34,7 +35,7 @@ fr_snapshot <- function(n = 6, days = 14) {
                 latest = if (nrow(po)) max(po$fieldwork_end) else as.Date(NA))
 
   structure(list(as_of = as_of, days_left = as.integer(.fr_first_round - Sys.Date()),
-                 forecast = utils::head(fw, n), runoff = ro, moves = moves, polls = polls, days = days),
+                 forecast = fw[fw$candidate_id %in% .fr_leading(fw$candidate_id, n), ], runoff = ro, moves = moves, polls = polls, days = days),
             class = "fr_snapshot")
 }
 

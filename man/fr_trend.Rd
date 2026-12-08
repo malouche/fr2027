@@ -5,7 +5,7 @@
 \alias{plot.fr_trend}
 \title{Momentum: who is rising, who is falling, and how fast}
 \usage{
-fr_trend(candidate = NULL, n = 6)
+fr_trend(candidate = NULL, n = 10)
 
 \method{plot}{fr_trend}(x, ...)
 }
@@ -15,7 +15,8 @@ The default keeps the \code{n} highest in the poll average. Speed and order
 are computed for the reference line-up only; a candidate whom only
 some polls include appears in the table of changes, with a note.}
 
-\item{n}{How many candidates to keep when \code{candidate} is not given.}
+\item{n}{How many candidates to keep when \code{candidate} is not given. The one
+whose poll average rose most in 30 days is always kept.}
 
 \item{x}{A \code{fr_trend} object.}
 

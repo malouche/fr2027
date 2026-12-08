@@ -4,10 +4,11 @@
 \alias{fr_snapshot}
 \title{The race at a glance}
 \usage{
-fr_snapshot(n = 6, days = 14)
+fr_snapshot(n = 10, days = 14)
 }
 \arguments{
-\item{n}{Number of candidates to show, by projected first-round share.}
+\item{n}{Number of candidates to show, by projected first-round share. The
+one whose poll average rose most in 30 days is always shown.}
 
 \item{days}{Window, in days, for the movers and the recent polls.}
 }

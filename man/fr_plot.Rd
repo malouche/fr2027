@@ -13,7 +13,7 @@ fr_plot_polls(
   since = NULL,
   until = NULL,
   points = TRUE,
-  n = 6
+  n = 8
 )
 
 fr_plot_forecast(target = c("share", "qualify", "win", "first"), n = 12)
@@ -36,7 +36,8 @@ fr_plot_runoff(n = 8)
 
 \item{points}{Show the individual polls as dots?}
 
-\item{n}{Number of candidates (or pairings) shown when \code{candidates} is \code{NULL}.}
+\item{n}{Number of candidates (or pairings) shown when \code{candidates} is \code{NULL}.
+\code{fr_plot_polls()} also keeps the candidate who rose most in 30 days.}
 
 \item{target}{For \code{fr_plot_forecast()}: \code{"share"} (first-round share),
 \code{"first"}, \code{"qualify"} (reach the run-off) or \code{"win"} (be elected). For

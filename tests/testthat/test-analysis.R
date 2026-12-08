@@ -18,7 +18,7 @@ test_that("fr_trend reports speed, pace, order changes and moves", {
   local_fr_cache()
   tr <- fr_trend()
   expect_s3_class(tr, "fr_trend")
-  expect_true(nrow(tr$speed) <= 6)
+  expect_true(nrow(tr$speed) <= 11)
   expect_true(all(tr$changes$metric == "poll_average"))
   expect_output(print(tr), "Momentum")
   expect_output(print(tr), "Could the order change")
@@ -118,3 +118,12 @@ test_that("snapshot and forecast charts keep a candidate outside the reference l
     print(g)
   }
 })
+
+test_that("the leading candidates always include the strongest riser", {
+  pa <- data.frame(date = rep(as.Date(c("2026-11-01", "2026-12-01")), each = 3),
+                   candidate_id = rep(c("a", "b", "c"), 2), mean = c(30, 10, 2, 30, 10, 8))
+  expect_equal(.fr_leading(c("a", "b", "c"), 2, pa), c("a", "b", "c"))
+  pa$mean[6] <- 2
+  expect_equal(.fr_leading(c("a", "b", "c"), 2, pa), c("a", "b"))
+})
+

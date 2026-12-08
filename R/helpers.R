@@ -154,3 +154,14 @@
 .fr_demo_banner <- function() {
   if (.fr_is_demo()) cat("!! ", .tr("demo_banner"), "\n", sep = "")
 }
+
+# the first n of `ranked` (identifiers, best first), plus the candidate whose
+# poll average rose most over the last `days`, if it is not already among them
+.fr_leading <- function(ranked, n, pa = fr_poll_average(), days = 30) {
+  top <- utils::head(ranked, n)
+  last <- pa[pa$date == max(pa$date), ]
+  then <- pa[pa$date == max(pa$date) - days, ]
+  rise <- last$mean - then$mean[match(last$candidate_id, then$candidate_id)]
+  if (any(rise > 0, na.rm = TRUE)) union(top, intersect(last$candidate_id[which.max(rise)], ranked)) else top
+}
+

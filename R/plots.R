@@ -21,6 +21,7 @@
 #' @param since,until Optional dates bounding the period shown.
 #' @param points Show the individual polls as dots?
 #' @param n Number of candidates (or pairings) shown when `candidates` is `NULL`.
+#'   `fr_plot_polls()` also keeps the candidate who rose most in 30 days.
 #' @param target For `fr_plot_forecast()`: `"share"` (first-round share),
 #'   `"first"`, `"qualify"` (reach the run-off) or `"win"` (be elected). For
 #'   `fr_plot_history()` the same choices.
@@ -40,11 +41,11 @@ NULL
 
 #' @rdname fr_plot
 #' @export
-fr_plot_polls <- function(candidates = NULL, since = NULL, until = NULL, points = TRUE, n = 6) {
+fr_plot_polls <- function(candidates = NULL, since = NULL, until = NULL, points = TRUE, n = 8) {
   pa <- fr_poll_average(since = since, until = until)
   ids <- .fr_ids(candidates) %||% {
     last <- pa[pa$date == max(pa$date), ]
-    utils::head(last$candidate_id[order(-last$mean)], n)
+    .fr_leading(last$candidate_id[order(-last$mean)], n, pa)
   }
   pa <- pa[pa$candidate_id %in% ids, ]
   lev <- .fr_label(ids)
