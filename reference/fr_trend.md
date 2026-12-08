@@ -10,7 +10,7 @@ candidates could still change before the election.
 ## Usage
 
 ``` r
-fr_trend(candidate = NULL, n = 6)
+fr_trend(candidate = NULL, n = 10)
 
 # S3 method for class 'fr_trend'
 plot(x, ...)
@@ -27,7 +27,8 @@ plot(x, ...)
 
 - n:
 
-  How many candidates to keep when `candidate` is not given.
+  How many candidates to keep when `candidate` is not given. The one
+  whose poll average rose most in 30 days is always kept.
 
 - x:
 
@@ -65,6 +66,10 @@ fr_trend()
 #>   D          0.0     0.0      +0.3   
 #>   E          -0.1    -0.1     -0.1   
 #>   F          0.0     -0.1     0.0    
+#>   G          -0.2    +0.1     -0.2   
+#>   H          0.0     0.0      0.0    
+#>   I          0.0     +0.1     +0.1   
+#>   J          +0.1    -0.1     +0.1   
 #> 
 #> Speed over the last 14 days, up to 25 November 2026
 #> ---------------------------------------------------
@@ -75,13 +80,21 @@ fr_trend()
 #>   D          12.0%  0.00                 -0.98 to 0.97  50%                
 #>   E          7.0%   -0.04                -0.85 to 0.77  47%                
 #>   F          5.0%   -0.04                -0.78 to 0.70  47%                
+#>   G          4.0%   +0.05                -0.66 to 0.75  54%                
+#>   H          3.0%   -0.01                -0.68 to 0.66  49%                
+#>   I          2.0%   +0.04                -0.60 to 0.68  54%                
+#>   J          1.0%   -0.08                -0.69 to 0.53  42%                
 #> 
 #> Chances that are moving faster than usual
 #> -----------------------------------------
 #>   candidate  Chance of             Chance now  Pace
 #>   F          reaching the run-off  0%          fast
+#>   G          reaching the run-off  0%          fast
+#>   H          reaching the run-off  0%          fast
+#>   J          reaching the run-off  0%          fast
 #>   B          being elected         43%         fast
 #>   D          being elected         2%          fast
+#>   J          being elected         0%          fast
 #> 
 #> Could the order change before the election?
 #> -------------------------------------------

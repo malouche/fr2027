@@ -58,7 +58,7 @@ the data, as the licence requires. Print it to see it, save it with
 <span>  since <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  until <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  points <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  n <span class="op">=</span> <span class="fl">6</span></span>
+<span>  n <span class="op">=</span> <span class="fl">8</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">fr_plot_forecast</span><span class="op">(</span>target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"share"</span>, <span class="st">"qualify"</span>, <span class="st">"win"</span>, <span class="st">"first"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">12</span><span class="op">)</span></span>
@@ -92,7 +92,8 @@ the data, as the licence requires. Print it to see it, save it with
 
 
 <dt id="arg-n">n<a class="anchor" aria-label="anchor" href="#arg-n"></a></dt>
-<dd><p>Number of candidates (or pairings) shown when <code>candidates</code> is <code>NULL</code>.</p></dd>
+<dd><p>Number of candidates (or pairings) shown when <code>candidates</code> is <code>NULL</code>.
+<code>fr_plot_polls()</code> also keeps the candidate who rose most in 30 days.</p></dd>
 
 
 <dt id="arg-target">target<a class="anchor" aria-label="anchor" href="#arg-target"></a></dt>

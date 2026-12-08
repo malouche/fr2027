@@ -18,7 +18,7 @@ fr_plot_polls(
   since = NULL,
   until = NULL,
   points = TRUE,
-  n = 6
+  n = 8
 )
 
 fr_plot_forecast(target = c("share", "qualify", "win", "first"), n = 12)
@@ -53,6 +53,7 @@ fr_plot_runoff(n = 8)
 - n:
 
   Number of candidates (or pairings) shown when `candidates` is `NULL`.
+  `fr_plot_polls()` also keeps the candidate who rose most in 30 days.
 
 - target:
 

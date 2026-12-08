@@ -59,6 +59,10 @@ fr_tour(pause = FALSE)
 #>   D          12.1%        7.7 to 17.3   4%       2%     
 #>   E          7.1%         4.5 to 10.2   <1%      <1%    
 #>   F          5.1%         3.2 to 7.6    0%       0%     
+#>   G          4.0%         2.5 to 5.9    0%       0%     
+#>   H          3.0%         1.9 to 4.4    0%       0%     
+#>   I          2.0%         1.2 to 3.0    0%       0%     
+#>   J          1.0%         0.6 to 1.5    0%       0%     
 #> 
 #> Most likely run-off: A vs B (probability 52%). If it happens, B is favoured (72%).
 #> 
@@ -168,6 +172,10 @@ fr_tour(pause = FALSE, lang = "fr")
 #>   D         12,1 %    7,7 à 17,3       4 %       2 % 
 #>   E         7,1 %     4,5 à 10,2       <1 %      <1 %
 #>   F         5,1 %     3,2 à 7,6        0 %       0 % 
+#>   G         4,0 %     2,5 à 5,9        0 %       0 % 
+#>   H         3,0 %     1,9 à 4,4        0 %       0 % 
+#>   I         2,0 %     1,2 à 3,0        0 %       0 % 
+#>   J         1,0 %     0,6 à 1,5        0 %       0 % 
 #> 
 #> Second tour le plus probable : A contre B (probabilité 52 %). Dans ce cas, B est favori (72 %).
 #> 
