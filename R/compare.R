@@ -22,7 +22,8 @@
 #'     `days` (`change`, points);
 #'   * `polls`: polls in the window: number, mean, minimum, maximum, and the
 #'     latest poll (date, pollster, share);
-#'   * `forecast`: election-day forecast (share and 90% interval, chances of
+#'   * `forecast`: election-day forecast (`extended` marks a candidate outside the
+#'     reference line-up; share and 90% interval, chances of
 #'     finishing first, reaching the run-off and being elected);
 #'   * `head_to_head`: one row per pair: `p_a_ahead` (share of simulations in
 #'     which `a` finishes ahead of `b`), the election-day gap in points (`gap`,
@@ -81,6 +82,23 @@ fr_compare <- function(candidates, days = 30) {
   forecast <- fw[match(ids, fw$candidate_id), ]
   forecast$candidate_id <- ids
   rownames(forecast) <- NULL
+  # a candidate outside the reference line-up is forecast in the line-up that
+  # adds them to it ("core+<id>")
+  forecast$extended <- FALSE
+  all_fc <- fr_forecast(source = "polls")
+  for (k in which(is.na(forecast$share))) {
+    y <- all_fc[all_fc$candidate_id == ids[k] & all_fc$lineup == paste0("core+", ids[k]), ]
+    if (!nrow(y)) next
+    v <- function(t, col = "value") { z <- y[[col]][y$target == t]; if (length(z)) z[1] else NA_real_ }
+    forecast$share[k] <- v("share")
+    forecast$share_q05[k] <- v("share", "q05")
+    forecast$share_q95[k] <- v("share", "q95")
+    forecast$p_first[k] <- v("first")
+    forecast$p_qualify[k] <- v("qualify")
+    forecast$p_win[k] <- v("win")
+    forecast$forecast_date[k] <- max(y$forecast_date)
+    forecast$extended[k] <- TRUE
+  }
 
   # pairs
   pairs <- utils::combn(ids, 2, simplify = FALSE)
@@ -162,12 +180,16 @@ print.fr_compare <- function(x, ...) {
                     .fmt_prob(f$p_first), .fmt_prob(f$p_qualify), .fmt_prob(f$p_win))
   names(out) <- c(.tr("h_candidate"), .tr("h_share"), .tr("h_interval"), .tr("h_first"), .tr("h_qualify"), .tr("h_win"))
   .fr_print_table(out)
+  if (any(f$extended)) cat(.tr("cmp_extended", paste(lab(f$candidate_id[f$extended]), collapse = ", ")), "\n", sep = "")
 
   h <- x$head_to_head
   .fr_rule(.tr("cmp_h2h"))
   for (i in seq_len(nrow(h))) {
     r <- h[i, ]
-    if (is.na(r$p_a_ahead)) { cat(.tr("cmp_h2h_none"), "\n", sep = ""); next }
+    if (is.na(r$p_a_ahead)) {
+      cat(if (any(f$extended)) .tr("cmp_h2h_outside", lab(r$a), lab(r$b)) else .tr("cmp_h2h_none"), "\n", sep = "")
+      next
+    }
     # say it from the side of the one more often ahead
     if (r$p_a_ahead < 0.5) {
       r <- data.frame(a = r$b, b = r$a, p_a_ahead = 1 - r$p_a_ahead, gap = -r$gap,

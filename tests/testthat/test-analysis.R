@@ -84,3 +84,17 @@ test_that("a candidate outside the reference line-up is shown, ranked, and does 
   expect_output(print(fr_trend(top)), "No speed or order")
   expect_error(plot(fr_trend(top)), "No speed or order")
 })
+
+test_that("fr_compare shows the forecast of a candidate outside the reference line-up", {
+  local_fr_cache()
+  f <- file.path(fr_data_dir(), "forecast_latest.csv")
+  x <- utils::read.csv(f, stringsAsFactors = FALSE)
+  core <- unique(x$candidate_id[x$lineup == "core"])
+  id <- core[1]
+  x$lineup[x$candidate_id == id & x$lineup == "core"] <- paste0("core+", id)
+  utils::write.csv(x, f, row.names = FALSE, na = "")
+  cmp <- fr_compare(c(id, core[2]))
+  expect_identical(cmp$forecast$extended, c(TRUE, FALSE))
+  expect_false(anyNA(cmp$forecast$share))
+  expect_output(print(cmp), "not directly comparable")
+})

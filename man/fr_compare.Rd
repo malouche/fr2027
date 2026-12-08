@@ -22,7 +22,8 @@ use directly:
 \code{days} (\code{change}, points);
 \item \code{polls}: polls in the window: number, mean, minimum, maximum, and the
 latest poll (date, pollster, share);
-\item \code{forecast}: election-day forecast (share and 90\% interval, chances of
+\item \code{forecast}: election-day forecast (\code{extended} marks a candidate outside the
+reference line-up; share and 90\% interval, chances of
 finishing first, reaching the run-off and being elected);
 \item \code{head_to_head}: one row per pair: \code{p_a_ahead} (share of simulations in
 which \code{a} finishes ahead of \code{b}), the election-day gap in points (\code{gap},
