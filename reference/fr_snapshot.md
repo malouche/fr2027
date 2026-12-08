@@ -3,7 +3,8 @@
 A short brief, like the "In short" panel of the project's dashboard:
 days to the vote, the forecast for the leading candidates, the most
 likely run-off, who moved in the poll average, and how many polls came
-out recently. Printed in the language set by
+out recently. A candidate whom only some polls include is marked with a
+star. Printed in the language set by
 [`fr_language()`](https://malouche.github.io/fr2027/reference/fr_language.md).
 
 ## Usage
