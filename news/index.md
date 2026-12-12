@@ -8,7 +8,8 @@
   how to switch language, and prints the version and date of the
   installed package, the address of the project’s website and
   copy-and-paste examples (candidate identifiers, comparison, charts,
-  scenario).
+  scenario), and the links to the guide (vignette) in the language in
+  use and to the package website.
 
 ## fr2027 0.1.0
 
