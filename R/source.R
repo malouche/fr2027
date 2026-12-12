@@ -49,6 +49,7 @@ fr_data_dir <- function(path = NULL) {
 # The project's public data releases (https://github.com/malouche/fr2027-data):
 # `latest` always points at the most recent release.
 .fr_default_source <- "https://github.com/malouche/fr2027-data/releases/latest/download"
+.fr_site <- "https://fr2027-electoral-climate.netlify.app/"
 .fr_releases_page <- "https://github.com/malouche/fr2027-data/releases"
 
 # The data are released every Monday: the first Monday after the release in the
@@ -175,8 +176,12 @@ fr_update <- function(source = NULL, quiet = FALSE) {
     if (had_real && demo) msg <- paste0(msg, "\n", .tr("upd_replaced"))
     message(msg, if (!manifest$scenarios) .tr("upd_nosample"))
     if (!demo) message(.tr("upd_next", .fmt_date(.fr_next_release(manifest$as_of))))
+    if (!demo) {
+      pd <- utils::packageDescription("fr2027", fields = c("Version", "Date"))
+      message(.tr("upd_pkg", pd$Version, if (is.na(pd$Date)) "-" else .fmt_date(pd$Date), .fr_site))
+    }
     message(.tr("upd_where", dir))
-    if (!demo) message(.tr("upd_tip_dir"), "\n", .tr("upd_tip_lang"), "\n", .tr("upd_start"))
+    if (!demo) message(.tr("upd_tip_dir"), "\n", .tr("upd_tip_lang"), "\n\n", .tr("upd_examples"))
   }
   invisible(file.path(dir, files))
 }

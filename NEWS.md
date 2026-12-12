@@ -1,3 +1,11 @@
+# fr2027 0.1.1
+
+* `fr_update()` now says which data the package holds (forecast date), when the
+  next weekly release is expected, how to keep the data in another folder and
+  how to switch language, and prints the version and date of the installed
+  package, the address of the project's website and copy-and-paste examples
+  (candidate identifiers, comparison, charts, scenario).
+
 # fr2027 0.1.0
 
 ## For readers, in French or English
