@@ -48,7 +48,7 @@ fr_tour(pause = FALSE)
 #> 
 #> !! DEMO DATA: fictional candidates and polls, not real results.
 #> The 2027 presidential election at a glance - Data as of 30 November 2026
-#> First round 18 April 2027 (in 131 days), run-off 2 May 2027.
+#> First round 18 April 2027 (in 127 days), run-off 2 May 2027.
 #> 
 #> Forecast for election day, according to the polls (90% interval):
 #> -----------------------------------------------------------------
@@ -161,7 +161,7 @@ fr_tour(pause = FALSE, lang = "fr")
 #> 
 #> !! DONNÉES DE DÉMONSTRATION : candidats et sondages fictifs, pas de vrais résultats.
 #> La présidentielle 2027 en bref - Données au 30 novembre 2026
-#> Premier tour le 18 avril 2027 (dans 131 jours), second tour le 2 mai 2027.
+#> Premier tour le 18 avril 2027 (dans 127 jours), second tour le 2 mai 2027.
 #> 
 #> Prévision pour le jour du vote, selon les sondages (intervalle à 90 %) :
 #> ------------------------------------------------------------------------
