@@ -158,6 +158,8 @@ fr_language <- function(lang = NULL) {
     "  fr_scenario(drop = \"philippe_edouard\")  # et si Philippe ne se pr\u00e9sente pas ?",
     "  fr_info()                      # les donn\u00e9es que vous avez, et depuis quand",
     "  fr_tour()                      # visite guid\u00e9e (donn\u00e9es fictives)", sep = "\n")),
+  upd_guide = c(en = "Step-by-step guide (vignette): %s\nAll functions: %s",
+                fr = "Guide pas \u00e0 pas (vignette) : %s\nToutes les fonctions : %s"),
   upd_next = c(en = "Next update: expected on %s (new data are released every Monday). Run fr_update() again then.",
                fr = "Prochaine mise \u00e0 jour : pr\u00e9vue le %s (nouvelles donn\u00e9es chaque lundi). Relancez alors fr_update()."),
   upd_replaced = c(en = "Note: this replaced the real data in your folder; fr_update() brings them back. To try the package without touching your data, use fr_tour().",

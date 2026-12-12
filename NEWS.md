@@ -4,7 +4,8 @@
   next weekly release is expected, how to keep the data in another folder and
   how to switch language, and prints the version and date of the installed
   package, the address of the project's website and copy-and-paste examples
-  (candidate identifiers, comparison, charts, scenario).
+  (candidate identifiers, comparison, charts, scenario), and the links to the
+  guide (vignette) in the language in use and to the package website.
 
 # fr2027 0.1.0
 

@@ -49,6 +49,9 @@ fr_data_dir <- function(path = NULL) {
 # The project's public data releases (https://github.com/malouche/fr2027-data):
 # `latest` always points at the most recent release.
 .fr_default_source <- "https://github.com/malouche/fr2027-data/releases/latest/download"
+.fr_pkgsite <- "https://malouche.github.io/fr2027/"
+.fr_guide <- c(en = "https://malouche.github.io/fr2027/articles/fr2027.html",
+               fr = "https://malouche.github.io/fr2027/articles/fr2027-fr.html")
 .fr_site <- "https://fr2027-electoral-climate.netlify.app/"
 .fr_releases_page <- "https://github.com/malouche/fr2027-data/releases"
 
@@ -179,6 +182,7 @@ fr_update <- function(source = NULL, quiet = FALSE) {
     if (!demo) {
       pd <- utils::packageDescription("fr2027", fields = c("Version", "Date"))
       message(.tr("upd_pkg", pd$Version, if (is.na(pd$Date)) "-" else .fmt_date(pd$Date), .fr_site))
+      message(.tr("upd_guide", .fr_guide[[.fr_lang()]], .fr_pkgsite))
     }
     message(.tr("upd_where", dir))
     if (!demo) message(.tr("upd_tip_dir"), "\n", .tr("upd_tip_lang"), "\n\n", .tr("upd_examples"))
