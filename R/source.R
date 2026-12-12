@@ -51,6 +51,15 @@ fr_data_dir <- function(path = NULL) {
 .fr_default_source <- "https://github.com/malouche/fr2027-data/releases/latest/download"
 .fr_releases_page <- "https://github.com/malouche/fr2027-data/releases"
 
+# The data are released every Monday: the first Monday after the release in the
+# cache, or after today if that one has already gone by without a new release.
+.fr_next_release <- function(as_of, today = Sys.Date()) {
+  wd <- function(d) as.integer(format(d, "%u"))        # 1 = Monday
+  d <- as.Date(as_of); d <- d + (8L - wd(d))           # Monday after the release
+  if (d < today) d <- today + (8L - wd(today)) %% 7L   # already past: next Monday on or after today
+  d
+}
+
 #' Resolve the data source
 #'
 #' A source is either a folder (for example the `dashboard/data` folder of the
@@ -160,10 +169,14 @@ fr_update <- function(source = NULL, quiet = FALSE) {
   writeLines(jsonlite::toJSON(manifest, auto_unbox = TRUE, pretty = TRUE),
              file.path(dir, "manifest.json"))
   if (!quiet) {
-    msg <- if (.fr_is_demo()) .tr("upd_demo", .fmt_date(manifest$as_of)) else
+    demo <- .fr_is_demo()
+    msg <- if (demo) .tr("upd_demo", .fmt_date(manifest$as_of)) else
       .tr("upd_real", length(files), .fmt_date(manifest$as_of))
-    if (had_real && .fr_is_demo()) msg <- paste0(msg, "\n", .tr("upd_replaced"))
-    message(msg, if (!manifest$scenarios) .tr("upd_nosample"), "\n", .tr("upd_where", dir))
+    if (had_real && demo) msg <- paste0(msg, "\n", .tr("upd_replaced"))
+    message(msg, if (!manifest$scenarios) .tr("upd_nosample"))
+    if (!demo) message(.tr("upd_next", .fmt_date(.fr_next_release(manifest$as_of))))
+    message(.tr("upd_where", dir))
+    if (!demo) message(.tr("upd_tip_dir"), "\n", .tr("upd_tip_lang"), "\n", .tr("upd_start"))
   }
   invisible(file.path(dir, files))
 }
