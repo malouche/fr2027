@@ -23,9 +23,11 @@
 #'   `chances`, `switch` and `changes`. It prints as a short report and has a
 #'   [plot()] method.
 #' @examples
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
 #' fr_update(fr_demo(), quiet = TRUE)
 #' fr_trend()
 #' fr_trend(c("cand_a", "cand_b"))
+#' options(old)
 #' @export
 fr_trend <- function(candidate = NULL, n = 10) {
   # the release holds several windows (and a with/without-error variant of the

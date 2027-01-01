@@ -30,6 +30,8 @@ Source: Wikimedia pageviews (CC0). Needs the \code{attention} table of the data
 release; run \code{\link[=fr_update]{fr_update()}} if it is missing.
 }
 \examples{
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 head(fr_attention("cand_a"))
+options(old)
 }

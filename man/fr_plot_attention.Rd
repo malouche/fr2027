@@ -25,6 +25,8 @@ The 7-day average of the daily views of each candidate's French Wikipedia
 article, as a ready-to-publish chart.
 }
 \examples{
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 fr_plot_attention()
+options(old)
 }

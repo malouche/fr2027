@@ -39,6 +39,8 @@ pollster tables of the data release, so run \code{\link[=fr_update]{fr_update()}
 that a table is missing.
 }
 \examples{
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 fr_pollsters()
+options(old)
 }

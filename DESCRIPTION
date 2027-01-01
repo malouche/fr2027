@@ -1,14 +1,15 @@
 Package: fr2027
 Title: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election
-Version: 0.1.1
-Date: 2026-12-12
+Version: 0.1.2
+Date: 2027-01-01
 Authors@R:
     person("Dhafer", "Malouche", , "dhafer.malouche@qu.edu.qa", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-0494-7141"))
 Description: A client for the FR2027 Electoral Climate project. It downloads
     the published tables (national voting-intention polls, the state-space poll
     average, daily first-round and run-off forecasts, candidate metadata and the
-    event calendar) into a local cache and helps journalists, students and
+    event calendar; <https://github.com/malouche/fr2027-data>) into a local
+    cache and helps journalists, students and
     citizens read them: a brief of the race, side-by-side comparisons of
     candidates, charts ready for publication with the required credit line,
     and exports for spreadsheets. A scenario engine conditions a joint sample

@@ -15,8 +15,10 @@
 #'   `share_fr` (share of the French views among the tracked candidates, 0 to 1)
 #'   and `spike_fr` (`TRUE` on an unusual day).
 #' @examples
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
 #' fr_update(fr_demo(), quiet = TRUE)
 #' head(fr_attention("cand_a"))
+#' options(old)
 #' @export
 fr_attention <- function(candidate = NULL, since = NULL, until = NULL) {
   x <- .fr_read_new("attention", "date")
@@ -37,8 +39,10 @@ fr_attention <- function(candidate = NULL, since = NULL, until = NULL) {
 #'   not given.
 #' @return A `ggplot` object.
 #' @examples
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
 #' fr_update(fr_demo(), quiet = TRUE)
 #' fr_plot_attention()
+#' options(old)
 #' @export
 fr_plot_attention <- function(candidate = NULL, since = NULL, until = NULL, n = 6) {
   a <- fr_attention(candidate, since, until)

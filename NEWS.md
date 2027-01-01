@@ -1,3 +1,12 @@
+# fr2027 0.1.2
+
+* The examples of `fr_attention()`, `fr_plot_attention()`, `fr_pollsters()` and
+  `fr_trend()` now work in a temporary folder. Before, running one of them (for
+  instance with `example(fr_trend)`) replaced the real data on your computer
+  with the fictional demo data; if that happened, run `fr_update()` again.
+* The example of `fr_data_dir()` and the tests no longer create the default
+  data folder.
+
 # fr2027 0.1.1
 
 * `fr_update()` now says which data the package holds (forecast date), when the
