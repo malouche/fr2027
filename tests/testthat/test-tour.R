@@ -11,6 +11,7 @@ test_that("fr_tour runs on a temporary copy and leaves the user's data alone", {
 })
 
 test_that("fr_data_dir sets the folder for the session", {
+  withr::local_envvar(R_USER_CACHE_DIR = withr::local_tempdir())   # never the real cache
   withr::local_options(fr2027.cache = NULL, fr2027.lang = "en")
   d <- file.path(withr::local_tempdir(), "my", "data")
   old <- fr_data_dir(d)

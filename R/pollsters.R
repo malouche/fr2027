@@ -28,8 +28,10 @@
 #'   `house`, `agreement`, `dispersion` and `latest`. It prints as a short
 #'   report and has a [plot()] method.
 #' @examples
+#' old <- options(fr2027.cache = tempfile("fr2027_"))
 #' fr_update(fr_demo(), quiet = TRUE)
 #' fr_pollsters()
+#' options(old)
 #' @export
 fr_pollsters <- function(candidate = NULL) {
   ids <- .fr_ids(candidate)
