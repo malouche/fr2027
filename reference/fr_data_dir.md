@@ -37,7 +37,8 @@ with `usethis::edit_r_profile()`).
 ``` r
 fr_data_dir()                                  # where the data are now
 #> [1] "/home/runner/.cache/R/fr2027"
-old <- fr_data_dir(file.path(tempdir(), "fr2027-data"))
+old <- options("fr2027.cache")                 # remember the current setting
+fr_data_dir(file.path(tempdir(), "fr2027-data"))
 fr_update(fr_demo(), quiet = TRUE)
 list.files(fr_data_dir())
 #>  [1] "attention.csv"           "candidates.csv"         
@@ -51,5 +52,5 @@ list.files(fr_data_dir())
 #> [17] "pollster_latest.csv"     "runoff_scenarios.csv"   
 #> [19] "runoff_share.csv"        "sample_meta.json"       
 #> [21] "simulation_sample.csv"  
-fr_data_dir(old)                               # back to the previous folder
+options(old)                                   # back to the previous folder
 ```

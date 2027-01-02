@@ -53,6 +53,7 @@ if you get a message that a table is missing.
 ## Examples
 
 ``` r
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 fr_pollsters()
 #> !! DEMO DATA: fictional candidates and polls, not real results.
@@ -97,4 +98,5 @@ fr_pollsters()
 #> Epsilon Survey (28 November 2026, n=1543): A 24%, B 19%, C 17%
 #> 
 #> Plot it: plot(x).
+options(old)
 ```

@@ -52,6 +52,7 @@ beyond the polling noise; most week-to-week moves are not.
 ## Examples
 
 ``` r
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 fr_trend()
 #> !! DEMO DATA: fictional candidates and polls, not real results.
@@ -130,4 +131,5 @@ fr_trend(c("cand_a", "cand_b"))
 #> A leads B by 7.0 points: <1% chance B ends ahead; the gap is not closing
 #> 
 #> Plot it: plot(x).
+options(old)
 ```

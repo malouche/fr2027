@@ -20,7 +20,7 @@ In R, fr_cite() gives the reference of the data release you are using.
     @Manual{,
       title = {fr2027: Polls, Forecasts, Comparisons and Scenarios for the 2027 French Presidential Election},
       author = {Dhafer Malouche},
-      year = {2026},
+      year = {2027},
       note = {R package. Data: FR2027 Electoral Climate project, CC BY-SA 4.0 (poll tables compiled by Wikipedia contributors)},
       url = {https://malouche.github.io/fr2027/},
       doi = {10.5281/zenodo.24865572},

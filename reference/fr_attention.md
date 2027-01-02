@@ -42,6 +42,7 @@ if it is missing.
 ## Examples
 
 ``` r
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 head(fr_attention("cand_a"))
 #>         date candidate_id views_fr views_en share_fr spike_fr
@@ -51,4 +52,5 @@ head(fr_attention("cand_a"))
 #> 4 2026-08-05       cand_a     6684     1337 0.261820    FALSE
 #> 5 2026-08-06       cand_a     4314      863 0.169031    FALSE
 #> 6 2026-08-07       cand_a     5824     1165 0.208111    FALSE
+options(old)
 ```

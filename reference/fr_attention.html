@@ -18,7 +18,7 @@ attention is not voting intention, and a spike is often a news event."><!-- Goog
 
     <a class="navbar-brand me-2" href="../index.html">fr2027</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,7 +87,8 @@ release; run <code><a href="fr_update.html">fr_update()</a></code> if it is miss
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="fr_update.html">fr_update</a></span><span class="op">(</span><span class="fu"><a href="fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>fr2027.cache <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="st">"fr2027_"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="fr_update.html">fr_update</a></span><span class="op">(</span><span class="fu"><a href="fr_demo.html">fr_demo</a></span><span class="op">(</span><span class="op">)</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">fr_attention</span><span class="op">(</span><span class="st">"cand_a"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date candidate_id views_fr views_en share_fr spike_fr</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-08-02       cand_a     7138     1428 0.310213    FALSE</span>
@@ -96,6 +97,7 @@ release; run <code><a href="fr_update.html">fr_update()</a></code> if it is miss
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4 2026-08-05       cand_a     6684     1337 0.261820    FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 5 2026-08-06       cand_a     4314      863 0.169031    FALSE</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 6 2026-08-07       cand_a     5824     1165 0.208111    FALSE</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -35,6 +35,9 @@ A `ggplot` object.
 ## Examples
 
 ``` r
+old <- options(fr2027.cache = tempfile("fr2027_"))
 fr_update(fr_demo(), quiet = TRUE)
 fr_plot_attention()
+
+options(old)
 ```

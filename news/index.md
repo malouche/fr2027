@@ -1,5 +1,22 @@
 # Changelog
 
+## fr2027 0.1.2
+
+- The examples of
+  [`fr_attention()`](https://malouche.github.io/fr2027/reference/fr_attention.md),
+  [`fr_plot_attention()`](https://malouche.github.io/fr2027/reference/fr_plot_attention.md),
+  [`fr_pollsters()`](https://malouche.github.io/fr2027/reference/fr_pollsters.md)
+  and
+  [`fr_trend()`](https://malouche.github.io/fr2027/reference/fr_trend.md)
+  now work in a temporary folder. Before, running one of them (for
+  instance with `example(fr_trend)`) replaced the real data on your
+  computer with the fictional demo data; if that happened, run
+  [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
+  again.
+- The example of
+  [`fr_data_dir()`](https://malouche.github.io/fr2027/reference/fr_data_dir.md)
+  and the tests no longer create the default data folder.
+
 ## fr2027 0.1.1
 
 - [`fr_update()`](https://malouche.github.io/fr2027/reference/fr_update.md)
