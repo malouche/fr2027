@@ -27,8 +27,9 @@ in your \code{.Rprofile} (open it with \code{usethis::edit_r_profile()}).
 }
 \examples{
 fr_data_dir()                                  # where the data are now
+old <- options("fr2027.cache")                 # remember the current setting
 fr_data_dir(file.path(tempdir(), "fr2027-data"))
 fr_update(fr_demo(), quiet = TRUE)
 list.files(fr_data_dir())
-options(fr2027.cache = NULL)                   # back to the default folder
+options(old)                                   # back to the previous folder
 }
